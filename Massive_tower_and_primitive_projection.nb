@@ -5,18 +5,6 @@
 
 (* CreatedBy='Wolfram 15.0' *)
 
-(*CacheID: 234*)
-(* Internal cache information:
-NotebookFileLineBreakTest
-NotebookFileLineBreakTest
-NotebookDataPosition[       154,          7]
-NotebookDataLength[    139810,       3133]
-NotebookOptionsPosition[    132639,       3014]
-NotebookOutlinePosition[    133263,       3035]
-CellTagsIndexPosition[    133220,       3032]
-WindowTitle->Massive tower and primitive projection
-WindowFrame->Normal*)
-
 (* Beginning of Notebook Content *)
 Notebook[{
 
@@ -31,6 +19,70 @@ decaying Bessel profile, and ask which waves survive an arithmetic filter. \
   4.0044287691744967`*^9, {4.004428831251598*^9, 
    4.004428842983609*^9}},ExpressionUUID->"4437d0c6-2970-448a-aeb0-\
 6005b3286a19"],
+
+Cell[TextData[{
+ "These waves make up ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["E", "^"], TraditionalForm]],ExpressionUUID->
+  "12a10405-21ee-4f0e-8b13-b8610f3dddba"],
+ ", the oscillatory part of the SL(3) lattice Eisenstein series. It is a \
+tower: for each nonzero integer ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ " there is a member with mass ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["n", "2"], TraditionalForm]],ExpressionUUID->
+  "47dbb5d0-b44e-43ac-955d-881a4e4a62aa"],
+ " \[Mu]. Section 2 shows that the members landing on one frequency (",
+ StyleBox["p,r",
+  FontSlant->"Italic"],
+ ") add up to a divisor sum. Section 3 builds the primitive projector, which \
+keeps only the frequencies with coprime labels. The result is"
+}], "Text",ExpressionUUID->"694b8cc4-b371-4361-b7b9-e1d0bac738f1"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    SubscriptBox["\[CapitalPi]", "prim"], "(", 
+    OverscriptBox["E", "^"], ")"}], "\[LongEqual]", 
+   RowBox[{"2", " ", 
+    RowBox[{
+     UnderscriptBox["\[Sum]", 
+      RowBox[{
+       RowBox[{"gcd", "(", 
+        RowBox[{
+         TemplateBox[{"p"},
+          "Abs"], ",", 
+         TemplateBox[{"r"},
+          "Abs"]}], ")"}], "=", "1"}]], 
+     RowBox[{
+      RowBox[{"b", "(", 
+       RowBox[{
+        SuperscriptBox["s", "\[Prime]"], ",", "\[Mu]", ",", 
+        SubscriptBox["u", 
+         RowBox[{"p", ",", "r"}]]}], ")"}], " ", 
+      SubscriptBox["\[Chi]", 
+       RowBox[{"p", ",", "r"}]]}]}]}]}], TraditionalForm]], "DisplayFormula",E\
+xpressionUUID->"633a6234-c092-468c-a9d4-1f13e5118ac1"],
+
+Cell[TextData[{
+ "Here ",
+ StyleBox["b",
+  FontSlant->"Italic"],
+ " is the Bessel profile, ",
+ StyleBox["u",
+  FontSlant->"Italic"],
+ " the norm and \[Chi] the character of section 1, and ",
+ StyleBox["s'",
+  FontSlant->"Italic"],
+ " is the order of the Bessel function. Up to normalization this is the \
+paper's primitive massive Eisenstein series. Section 4 checks it numerically. \
+In the paper the tower is eq. (35), its divisor-sum form (36), the projector \
+(37), the result (38) and the mass equation (39)."
+}], "Text",ExpressionUUID->"0b0aae43-07c6-4502-8fc1-df8258be5d76"],
 
 Cell[TextData[{
  StyleBox["Conventions",
@@ -60,51 +112,7 @@ positive imaginary part. The massive order is called order in the inputs and ",
 
 Cell[CellGroupData[{
 
-Cell["1. A wave with a Bessel envelope", "Section",ExpressionUUID->"af695488-8410-4da9-9ef2-bf7b50aa920a"],
-
-Cell[TextData[{
- "Start with the square torus. The quantity ",
- StyleBox["u",
-  FontSlant->"Italic"],
- " measures the squared length of the reciprocal lattice vector. The \
-character is periodic in both ",
- Cell[BoxData[
-  FormBox[
-   SubscriptBox["x", "2"], TraditionalForm]],
-  FormatType->TraditionalForm,ExpressionUUID->
-  "e31e864a-e6c8-4249-858c-91ea41f152d2"],
- " and ",
- Cell[BoxData[
-  FormBox[
-   SubscriptBox["x", "3"], TraditionalForm]],
-  FormatType->TraditionalForm,ExpressionUUID->
-  "1a0dad09-e268-4dc3-8876-f53fa8078a14"],
- ". The elliptic coordinate ",
- StyleBox["z",
-  FontSlant->"Italic"],
- " = ",
- Cell[BoxData[
-  FormBox[
-   SubscriptBox["x", "3"], TraditionalForm]],
-  FormatType->TraditionalForm,ExpressionUUID->
-  "3cbc469f-f96b-48ee-91e2-dc1e31906e09"],
- " \[Dash] ",
- Cell[BoxData[
-  FormBox[
-   SubscriptBox["x", "2"], TraditionalForm]],
-  FormatType->TraditionalForm,ExpressionUUID->
-  "c714d73c-8b07-4454-acb3-09e713933f65"],
- " \[Tau]  translates those two real coordinates into the paper's complex \
-notation."
-}], "Text",
- CellChangeTimes->{{4.0044288190659103`*^9, 4.0044288226500874`*^9}, {
-  4.004428866965995*^9, 4.004428892511451*^9}, {4.004429053086774*^9, 
-  4.00442905513306*^9}},ExpressionUUID->"7bf31075-33cd-45cf-bd4f-\
-a89102ba2ca0"],
-
-Cell[CellGroupData[{
-
-Cell["[This is an initialization cell]", "Text",
+Cell["Setup [initialization cell: clears all Global` symbols and defines the subscript notation]", "Text",
  CellGroupingRules->{"GroupTogetherGrouping", 10000.},
  CellChangeTimes->{{4.0044292817606907`*^9, 
   4.0044292885126*^9}},ExpressionUUID->"6a46a9b1-0e6d-4193-aaac-cab5f50d8b23"],
@@ -158,6 +166,50 @@ Cell[BoxData[{
  CellLabel->
   "In[357]:=",ExpressionUUID->"0d302232-5d16-4e73-988a-7912c406b7f7"]
 }, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["1. A wave with a Bessel envelope", "Section",ExpressionUUID->"af695488-8410-4da9-9ef2-bf7b50aa920a"],
+
+Cell[TextData[{
+ "Start with the square torus. The quantity ",
+ StyleBox["u",
+  FontSlant->"Italic"],
+ " measures the squared length of the reciprocal lattice vector. The \
+character is periodic in both ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "2"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "e31e864a-e6c8-4249-858c-91ea41f152d2"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "3"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "1a0dad09-e268-4dc3-8876-f53fa8078a14"],
+ ". The elliptic coordinate ",
+ StyleBox["z",
+  FontSlant->"Italic"],
+ " = ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "3"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "3cbc469f-f96b-48ee-91e2-dc1e31906e09"],
+ " \[Dash] ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "2"], TraditionalForm]],
+  FormatType->TraditionalForm,ExpressionUUID->
+  "c714d73c-8b07-4454-acb3-09e713933f65"],
+ " \[Tau]  translates those two real coordinates into the paper's complex \
+notation."
+}], "Text",
+ CellChangeTimes->{{4.0044288190659103`*^9, 4.0044288226500874`*^9}, {
+  4.004428866965995*^9, 4.004428892511451*^9}, {4.004429053086774*^9, 
+  4.00442905513306*^9}},ExpressionUUID->"7bf31075-33cd-45cf-bd4f-\
+a89102ba2ca0"],
 
 Cell[BoxData[
  RowBox[{
@@ -228,6 +280,24 @@ Cell[BoxData[
  CellLabel->
   "Out[364]=",ExpressionUUID->"2180ddac-6556-4d62-ae77-f56251354b9d"]
 }, Open  ]],
+
+Cell[TextData[{
+ "In the complex notation the character is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"exp", "(", 
+    RowBox[{
+     RowBox[{"2", " ", "\[Pi]", " ", "\[ImaginaryI]", " ", 
+      RowBox[{"Im", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"p", "+", 
+          RowBox[{"r", " ", "\[Tau]"}]}], ")"}], " ", 
+        OverscriptBox["z", "_"]}], "]"}]}], "/", 
+     SubscriptBox["\[Tau]", "2"]}], ")"}], TraditionalForm]],ExpressionUUID->
+  "5a86bfed-907b-4aa8-b606-d2a4d9eadf93"],
+ ". The next cell computes this phase in the real coordinates."
+}], "Text",ExpressionUUID->"2f15809c-3cd0-4345-97d4-8c14716f8921"],
 
 Cell[TextData[{
  "Write \[Tau] = \[Tau]1 + i \[Tau]2, with \[Tau]2 > 0 and real \[Tau]1, x2, \
@@ -1990,6 +2060,51 @@ Cell[CellGroupData[{
 Cell["2. The tower leaves divisor weights", "Section",ExpressionUUID->"9b0d37ec-00db-4fe8-b7c7-db5355843922"],
 
 Cell[TextData[{
+ "The normalized oscillatory series is a double sum, over the tower label ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ " and over the input mode (",
+ StyleBox["p,r",
+  FontSlant->"Italic"],
+ "). The character at argument ",
+ StyleBox["n z",
+  FontSlant->"Italic"],
+ " has the labels (",
+ StyleBox["n p, n r",
+  FontSlant->"Italic"],
+ "):"
+}], "Text",ExpressionUUID->"70d3d5a9-21f0-4c30-adee-1d79d8174d68"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   OverscriptBox["E", "^"], "\[LongEqual]", 
+   RowBox[{
+    UnderscriptBox["\[Sum]", 
+     RowBox[{"n", "\[NotEqual]", "0"}]], 
+    RowBox[{
+     UnderscriptBox["\[Sum]", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"p", ",", "r"}], ")"}], "\[NotEqual]", 
+       RowBox[{"(", 
+        RowBox[{"0", ",", "0"}], ")"}]}]], 
+     RowBox[{
+      RowBox[{"b", "(", 
+       RowBox[{
+        SuperscriptBox["s", "\[Prime]"], ",", 
+        RowBox[{
+         SuperscriptBox["n", "2"], " ", "\[Mu]"}], ",", 
+        SubscriptBox["u", 
+         RowBox[{"p", ",", "r"}]]}], ")"}], " ", 
+      SubscriptBox["\[Chi]", 
+       RowBox[{
+        RowBox[{"n", " ", "p"}], ",", 
+        RowBox[{"n", " ", "r"}]}]]}]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"e88cce39-904f-41f6-\
+9438-9c24628c71a4"],
+
+Cell[TextData[{
  "The ",
  StyleBox["n",
   FontSlant->"Italic"],
@@ -2129,6 +2244,32 @@ continuation. The convergent Bessel coefficients below are finite there."
   4.004429254474938*^9}},ExpressionUUID->"cd16ce25-faf4-435c-926b-\
 e43ccff0ad0e"],
 
+Cell[TextData[{
+ "The examples use ",
+ StyleBox["s'",
+  FontSlant->"Italic"],
+ " = 1, where both SL(3) Casimir eigenvalues of the parent series vanish. \
+Only the relation of ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["E", "^"], TraditionalForm]],ExpressionUUID->
+  "cf6a18c8-6715-4648-a534-7b8cbe113edb"],
+ " to ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["E", "osc"], TraditionalForm]],ExpressionUUID->
+  "d2f74bdb-4282-430d-be99-55c0639770a7"],
+ " needs the continuation. Every number computed below is finite as it \
+stands. Two factors are invisible at this order, since \[CapitalGamma](1) = 1 \
+and the first-derivative term of the mass equation drops out. Change the \
+order to see them at work."
+}], "Text",ExpressionUUID->"a9dce213-aefe-4980-8df2-a08135fd56be"],
+
+Cell["\<\
+A divisor sum times a K-Bessel function times a phase is also the form of the \
+D-instanton terms of the SL(2) Eisenstein series in type IIB string theory.\
+\>", "Text",ExpressionUUID->"4ca3110c-5b47-4b0e-8854-eda32b7545bb"],
+
 Cell[BoxData[
  RowBox[{
   RowBox[{
@@ -2241,12 +2382,187 @@ Cell[BoxData[
   4.004429088768437*^9, 4.0044291271134243`*^9, 4.0044296169563828`*^9},
  CellLabel->
   "Out[372]=",ExpressionUUID->"fb243e94-bf2a-4fc1-a4a6-0b379bffeb37"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The output mode (2,4) comes from the ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ " = \[PlusMinus]1 tower members at input modes \
+(\[PlusMinus]2,\[PlusMinus]4), and also from ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ " = \[PlusMinus]2 at (\[PlusMinus]1,\[PlusMinus]2). For (2,3), only ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ " = \[PlusMinus]1 contributes. Thus common divisors count the different \
+tower origins of one Fourier mode. The next cell finds these origins in the \
+double sum and adds their profiles on the square torus. Each row lists a \
+tower label ",
+ StyleBox["n",
+  FontSlant->"Italic"],
+ " and its input mode."
+}], "Text",ExpressionUUID->"bb47bfdb-759f-41c1-9da9-6d67435a8092"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"towerOrigins", "[", 
+    RowBox[{"p_Integer", ",", " ", "r_Integer"}], "]"}], " ", ":=", " ", 
+   RowBox[{"Select", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"Flatten", "[", 
+      RowBox[{
+       RowBox[{"Table", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"n", ",", " ", 
+           RowBox[{"{", 
+            RowBox[{"p1", ",", " ", "r1"}], "}"}]}], "}"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"n", ",", " ", 
+           RowBox[{"DeleteCases", "[", 
+            RowBox[{
+             RowBox[{"Range", "[", 
+              RowBox[{
+               RowBox[{"-", "4"}], ",", " ", "4"}], "]"}], ",", " ", "0"}], 
+            "]"}]}], "}"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"p1", ",", " ", 
+           RowBox[{"-", "4"}], ",", " ", "4"}], "}"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"r1", ",", " ", 
+           RowBox[{"-", "4"}], ",", " ", "4"}], "}"}]}], "]"}], ",", " ", 
+       "2"}], "]"}], ",", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+        RowBox[{"#", "[", 
+         RowBox[{"[", "1", "]"}], "]"}], " ", 
+        RowBox[{"#", "[", 
+         RowBox[{"[", "2", "]"}], "]"}]}], " ", "==", " ", 
+       RowBox[{"{", 
+        RowBox[{"p", ",", " ", "r"}], "}"}]}], " ", "&"}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"towerOrigins", "[", 
+  RowBox[{"2", ",", " ", "3"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"towerOrigins", "[", 
+  RowBox[{"2", ",", " ", "4"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"towerSum", " ", "=", " ", 
+  RowBox[{"Total", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"b", "[", 
+      RowBox[{"1", ",", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"#", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], "^", "2"}], " ", "\[Mu]"}], ",", 
+       " ", 
+       RowBox[{"u", "[", 
+        RowBox[{
+         RowBox[{"Sequence", " ", "@@", " ", 
+          RowBox[{"#", "[", 
+           RowBox[{"[", "2", "]"}], "]"}]}], ",", " ", "I"}], "]"}]}], "]"}], 
+     " ", "&"}], " ", "/@", " ", 
+    RowBox[{"towerOrigins", "[", 
+     RowBox[{"2", ",", " ", "4"}], "]"}]}], "]"}]}], "\[IndentingNewLine]", 
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"towerSum", "/", 
+    RowBox[{"b", "[", 
+     RowBox[{"1", ",", " ", "\[Mu]", ",", " ", 
+      RowBox[{"u", "[", 
+       RowBox[{"2", ",", " ", "4", ",", " ", "I"}], "]"}]}], "]"}]}], ",", 
+   " ", 
+   RowBox[{"\[Mu]", " ", ">", " ", "0"}]}], "]"}]}], "Input",ExpressionUUID->\
+"46bf2b7f-7491-453e-b553-ad949d897509"],
+
+Cell[BoxData[
+ FormBox[
+  FormBox[
+   RowBox[{"(", "\[NoBreak]", GridBox[{
+      {
+       RowBox[{"-", "1"}], 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "2"}], ",", 
+         RowBox[{"-", "3"}]}], "}"}]},
+      {"1", 
+       RowBox[{"{", 
+        RowBox[{"2", ",", "3"}], "}"}]}
+     },
+     GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[0.7]}, 
+         Offset[0.27999999999999997`]}, "Rows" -> {
+         Offset[0.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}}], "\[NoBreak]", ")"}],
+   TraditionalForm], TraditionalForm]], "Output",ExpressionUUID->"0b60ff99-\
+ffa5-4cb5-a314-6c3c5f41ec5e"],
+
+Cell[BoxData[
+ FormBox[
+  FormBox[
+   RowBox[{"(", "\[NoBreak]", GridBox[{
+      {
+       RowBox[{"-", "2"}], 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "1"}], ",", 
+         RowBox[{"-", "2"}]}], "}"}]},
+      {
+       RowBox[{"-", "1"}], 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "2"}], ",", 
+         RowBox[{"-", "4"}]}], "}"}]},
+      {"1", 
+       RowBox[{"{", 
+        RowBox[{"2", ",", "4"}], "}"}]},
+      {"2", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", "2"}], "}"}]}
+     },
+     GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+     GridBoxSpacings->{"Columns" -> {
+         Offset[0.27999999999999997`], {
+          Offset[0.7]}, 
+         Offset[0.27999999999999997`]}, "Rows" -> {
+         Offset[0.2], {
+          Offset[0.4]}, 
+         Offset[0.2]}}], "\[NoBreak]", ")"}],
+   TraditionalForm], TraditionalForm]], "Output",ExpressionUUID->"ec7dcfa3-\
+2043-4692-8ea2-9dda36c780db"],
+
+Cell[BoxData[
+ FormBox[
+  FormBox[
+   RowBox[{
+    SqrtBox["5"], " ", 
+    SqrtBox["\[Mu]"], " ", 
+    TemplateBox[{"1", 
+      RowBox[{"4", " ", 
+        SqrtBox["5"], " ", "\[Pi]", " ", 
+        SqrtBox["\[Mu]"]}]},
+     "BesselK"]}],
+   TraditionalForm], TraditionalForm]], "Output",ExpressionUUID->"810d2454-\
+b085-4b54-ac51-cd1c61610812"],
+
+Cell[BoxData[
+ FormBox[
+  FormBox["10",
+   TraditionalForm], TraditionalForm]], "Output",ExpressionUUID->"ea8e5ab3-\
+5daa-452d-940b-6e4428907d18"]
 }, Open  ]]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["3. Average over torsion points, then use Mobius", "Section",ExpressionUUID->"10925d41-3040-4f8b-904d-17e173ea5d98"],
+Cell["3. Average over torsion points, then use M\[ODoubleDot]bius", "Section",ExpressionUUID->"10925d41-3040-4f8b-904d-17e173ea5d98"],
 
 Cell[TextData[{
  "A torsion shift ",
@@ -2259,7 +2575,7 @@ Cell[TextData[{
  StyleBox["a ",
   FontSlant->"Italic"],
  "\[Tau] + ",
- StyleBox["b",
+ StyleBox["c",
   FontSlant->"Italic"],
  ")/",
  StyleBox["d",
@@ -2292,7 +2608,7 @@ Cell[TextData[{
   FormatType->TraditionalForm,ExpressionUUID->
   "80b1760d-4df3-43b5-a4e6-2443d6f46cde"],
  " + ",
- StyleBox["b/d",
+ StyleBox["c/d",
   FontSlant->"Italic"],
  ". Denote by ",
  Cell[BoxData[
@@ -2304,7 +2620,7 @@ Cell[TextData[{
  StyleBox["d",
   FontSlant->"Italic"],
  " squared shifts, with ",
- StyleBox["a,b",
+ StyleBox["a,c",
   FontSlant->"Italic"],
  " = 0, ..., ",
  StyleBox["d\[Dash]",
@@ -2318,6 +2634,47 @@ Cell[TextData[{
   4.004429391393538*^9, 4.0044294250482607`*^9}, {4.004429526721469*^9, 
   4.004429529252473*^9}},ExpressionUUID->"03dbae7d-01ca-41b9-91ac-\
 5535a7fa474b"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     SubscriptBox["A", "d"], "(", "F", ")"}], "(", "z", ")"}], "\[LongEqual]", 
+   RowBox[{
+    FractionBox["1", 
+     SuperscriptBox["d", "2"]], " ", 
+    RowBox[{
+     UnderoverscriptBox["\[Sum]", 
+      RowBox[{
+       RowBox[{"a", ",", "c"}], "=", "0"}], 
+      RowBox[{"d", "-", "1"}]], 
+     RowBox[{"F", "(", 
+      RowBox[{"z", "+", 
+       FractionBox[
+        RowBox[{
+         RowBox[{"a", " ", "\[Tau]"}], "+", "c"}], "d"]}], ")"}]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"9ba197a2-72ca-47b6-\
+bb9e-0598854a8037"],
+
+Cell[TextData[{
+ "The average ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["A", "d"], TraditionalForm]],ExpressionUUID->
+  "59af8506-6993-4627-add8-75bb97495830"],
+ " is a finite-group projector: it retains exactly those Fourier modes \
+invariant under translation by all ",
+ StyleBox["d",
+  FontSlant->"Italic"],
+ "-torsion points, as an orbifold projection keeps the invariant states. Thus \
+",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["A", "2"], TraditionalForm]],ExpressionUUID->
+  "c959c95e-97f1-4e54-a015-f3db04c9c5ef"],
+ " kills (2,3) but retains (2,4)."
+}], "Text",ExpressionUUID->"e5265eed-3a8c-4ce5-bd76-40c4a534cf65"],
 
 Cell[CellGroupData[{
 
@@ -2334,14 +2691,14 @@ Cell[BoxData[
        RowBox[{"d", "-", "1"}]], 
       RowBox[{
        UnderoverscriptBox["\[Sum]", 
-        RowBox[{"bb", "=", "0"}], 
+        RowBox[{"c", "=", "0"}], 
         RowBox[{"d", "-", "1"}]], 
        RowBox[{"chi", "[", 
         RowBox[{"p", ",", "r", ",", 
          RowBox[{"x2", "-", 
           FractionBox["a", "d"]}], ",", 
          RowBox[{"x3", "+", 
-          FractionBox["bb", "d"]}]}], "]"}]}]}], 
+          FractionBox["c", "d"]}]}], "]"}]}]}], 
      SuperscriptBox["d", "2"]], "]"}]}], ";", 
   RowBox[{"{", 
    RowBox[{
@@ -2373,7 +2730,7 @@ Cell[BoxData[
 Cell[TextData[{
  "The primitive projector combines these averages with ",
  StyleBox["MoebiusMu[d]", "Input"],
- ". The Mobius function is zero when ",
+ ". The M\[ODoubleDot]bius function is zero when ",
  StyleBox["d",
   FontSlant->"Italic"],
  " has a square prime factor, and otherwise is ",
@@ -2391,9 +2748,9 @@ Cell[TextData[{
  StyleBox["d ",
   FontSlant->"Italic"],
  "= 1. For a single nonzero mode, only divisors of its gcd survive. The sum \
-of their Mobius weights is one for gcd = 1 and zero otherwise. The zero mode \
+of their M\[ODoubleDot]bius weights is one for gcd = 1 and zero otherwise. The zero mode \
 is excluded throughout: a constant survives every torsion average and the \
-same infinite Mobius prescription does not define its projection. Thus we \
+same infinite M\[ODoubleDot]bius prescription does not define its projection. Thus we \
 work with zero elliptic mean."
 }], "Text",
  CellChangeTimes->{{4.004429078516508*^9, 4.004429078517482*^9}, {
@@ -2513,7 +2870,7 @@ Cell[BoxData[
        RowBox[{"{", 
         RowBox[{"pair", ",", "examplePairs"}], "}"}]}], "]"}], ",", 
      RowBox[{"{", 
-      RowBox[{"\"\<(p,r)\>\"", ",", "\"\<gcd\>\"", ",", "\"\<Mobius terms\>\"",
+      RowBox[{"\"\<(p,r)\>\"", ",", "\"\<gcd\>\"", ",", "\"\<M\[ODoubleDot]bius terms\>\"",
         ",", "\"\<sum\>\"", ",", "\"\<projected character\>\""}], "}"}]}], 
     "]"}], ",", 
    RowBox[{"Frame", "\[Rule]", "All"}], ",", 
@@ -2526,7 +2883,7 @@ Cell[BoxData[
 Cell[BoxData[
  FormBox[
   TagBox[GridBox[{
-     {"\<\"(p,r)\"\>", "\<\"gcd\"\>", "\<\"Mobius terms\"\>", "\<\"sum\"\>", \
+     {"\<\"(p,r)\"\>", "\<\"gcd\"\>", "\<\"M\[ODoubleDot]bius terms\"\>", "\<\"sum\"\>", \
 "\<\"projected character\"\>"},
      {
       RowBox[{"{", 
@@ -2670,6 +3027,85 @@ Cell[BoxData[
   "Out[376]=",ExpressionUUID->"baa109ea-9ff2-4857-b3bf-d180d4ccfd3a"]
 }, Open  ]],
 
+Cell["\<\
+On the lattice of labels the surviving frequencies (black) are the points \
+visible from the origin: no other lattice point lies on the segment between. \
+The removed frequencies are gray.\
+\>", "Text",ExpressionUUID->"5accfd5b-2852-4bdf-887e-c1d39acce2d4"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"pts", " ", "=", " ", 
+     RowBox[{"DeleteCases", "[", 
+      RowBox[{
+       RowBox[{"Tuples", "[", 
+        RowBox[{
+         RowBox[{"Range", "[", 
+          RowBox[{
+           RowBox[{"-", "6"}], ",", " ", "6"}], "]"}], ",", " ", "2"}], "]"}],
+        ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", " ", "0"}], "}"}]}], "]"}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"Graphics", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"PointSize", "[", "0.035", "]"}], ",", " ", "LightGray", ",", 
+       " ", 
+       RowBox[{"Point", "[", 
+        RowBox[{"Select", "[", 
+         RowBox[{"pts", ",", " ", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"mobiusWeight", " ", "@@", " ", "#"}], " ", "==", " ", 
+            "0"}], " ", "&"}]}], "]"}], "]"}], ",", "\[IndentingNewLine]", 
+       "Black", ",", " ", 
+       RowBox[{"Point", "[", 
+        RowBox[{"Select", "[", 
+         RowBox[{"pts", ",", " ", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"mobiusWeight", " ", "@@", " ", "#"}], " ", "==", " ", 
+            "1"}], " ", "&"}]}], "]"}], "]"}]}], "}"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"Axes", " ", "->", " ", "True"}], ",", " ", 
+     RowBox[{"AxesLabel", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<p\>\"", ",", " ", "\"\<r\>\""}], "}"}]}], ",", " ", 
+     RowBox[{"ImageSize", " ", "->", " ", "300"}]}], "]"}]}], "]"}]], "Input",\
+ExpressionUUID->"d90b818e-240b-4be1-85fd-99abcd6a38d3"],
+
+Cell[BoxData[
+ FormBox[
+  FormBox[
+   GraphicsBox[
+    {GrayLevel[0.85], PointSize[0.035], PointBox[CompressedData["
+1:eJxNkdkJAzEMBYWvPtJNvlNCCkj6d/aIDTOghcfglSU9yY/39/UpEfFc2pz3
+fasDnvCCwT3vV9jgWPwtquDcF49UW10wiBfY4K53Ji8q+F/hvnclr9ZWQbzA
+BneeM+lVL/YwN9jT/ipssMORduks9jS3JDU4qDnTTPaoSYOcmXbkLHppqbYa
+ePQt9NyJ+XZ55+7UHTmbXkeqvfUHyfT5RQ==
+      "]], 
+     {GrayLevel[0], PointBox[CompressedData["
+1:eJxdkgkKAjEMRZtu9/BKnkA8gN5fp40NvA/BgfDKNOtPb8/3/VVLKY9jwY+7
+f48FHRr/x6HughdccEOHhn+FDXY4D6+Ua0GHxn2DUX+lmorZ0KHhV2GHEa8e
+d4p1aNw3GP7SQDOpN9XylENfIc5ghQ12qPyhg2KChkl7aSlNNONONYwclqzC
+BjsccOKjHa3Ua005GhyctUvtZqfZWqqp2A4HZ72BlbToqUfFDExvL78B7VIa
+aqbx1+tIuSamtyftpUX4/AALWHkM
+       "]]}},
+    Axes->True,
+    AxesLabel->{
+      FormBox["\"p\"", TraditionalForm], 
+      FormBox["\"r\"", TraditionalForm]},
+    ImageSize->300],
+   TraditionalForm], TraditionalForm]], "Output",ExpressionUUID->"be24fde0-\
+2be2-402c-9c6a-727e996ab6f3"]
+}, Open  ]],
+
 Cell[TextData[{
  "Keeping n = \[PlusMinus]1 alone would still leave the frequency (2,4). \
 Primitive projection removes its whole coefficient, including those \
@@ -2680,7 +3116,56 @@ first-mass contributions. Apply the filter before setting ",
 }], "Text",
  CellChangeTimes->{
   4.004429548156157*^9},ExpressionUUID->"265548f5-647a-48b2-be80-\
-705a1ee42966"]
+705a1ee42966"],
+
+Cell[TextData[{
+ "M\[ODoubleDot]bius inversion is inclusion\[Dash]exclusion over common \
+divisors. Applying the primitive projector to the complete oscillatory series \
+removes all modes with gcd(|",
+ StyleBox["p",
+  FontSlant->"Italic"],
+ "|,|",
+ StyleBox["r",
+  FontSlant->"Italic"],
+ "|) > 1. Since ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Sigma]", 
+    RowBox[{"2", " ", 
+     SuperscriptBox["s", "\[Prime]"]}]], TraditionalForm]],ExpressionUUID->
+  "f488e227-e72e-4651-9969-8d5c7a6f57b1"],
+ "(1) = 1, the result is"
+}], "Text",ExpressionUUID->"553b9673-e601-4627-8d40-7e5dfb6f30e5"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    SubscriptBox["\[CapitalPi]", "prim"], "(", 
+    OverscriptBox["E", "^"], ")"}], "\[LongEqual]", 
+   RowBox[{"2", " ", 
+    RowBox[{
+     UnderscriptBox["\[Sum]", 
+      RowBox[{
+       RowBox[{"gcd", "(", 
+        RowBox[{
+         TemplateBox[{"p"},
+          "Abs"], ",", 
+         TemplateBox[{"r"},
+          "Abs"]}], ")"}], "=", "1"}]], 
+     RowBox[{
+      RowBox[{"b", "(", 
+       RowBox[{
+        SuperscriptBox["s", "\[Prime]"], ",", "\[Mu]", ",", 
+        SubscriptBox["u", 
+         RowBox[{"p", ",", "r"}]]}], ")"}], " ", 
+      SubscriptBox["\[Chi]", 
+       RowBox[{"p", ",", "r"}]]}]}]}]}], TraditionalForm]], "DisplayFormula",E\
+xpressionUUID->"ee001b6a-b682-472b-afd9-cf668aadbaac"],
+
+Cell["\<\
+The sum is over integer pairs. The zero mode is excluded as already explained.\
+\>", "Text",ExpressionUUID->"cd03c1f1-3d6b-4dba-adac-5a4610a6936c"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -2858,12 +3343,12 @@ Cell[BoxData[
                 RowBox[{
                  RowBox[{"-", 
                   FractionBox["a", "d"]}], ",", 
-                 FractionBox["bb", "d"]}], "]"}], ",", 
+                 FractionBox["c", "d"]}], "]"}], ",", 
                RowBox[{"{", 
                 RowBox[{"a", ",", "0", ",", 
                  RowBox[{"d", "-", "1"}]}], "}"}], ",", 
                RowBox[{"{", 
-                RowBox[{"bb", ",", "0", ",", 
+                RowBox[{"c", ",", "0", ",", 
                  RowBox[{"d", "-", "1"}]}], "}"}]}], "]"}], "]"}], "]"}]}], 
           SuperscriptBox["d", "2"]]}]}], 
        RowBox[{"2", " ", 
@@ -2959,7 +3444,7 @@ The zero difference compares two finite sums. Finally increase the square by \
 one step. This is a local cutoff comparison at the chosen parameters, not a \
 bound on the infinite tail. At positive mass, Bessel decay makes this a \
 useful experiment. Try a smaller mass and watch how much larger the square \
-must become.\
+must become. At order one this is more than slow convergence. As \[Mu] \[Rule] 0 the profile tends to 1/(2\[Pi]u), and the coprime sum of 1/u diverges logarithmically. That is the pole of the SL(2) Eisenstein series at order one.\
 \>", "Text",
  CellChangeTimes->{{4.004429078521402*^9, 4.0044290785223846`*^9}, {
   4.004429626935519*^9, 
@@ -2977,7 +3462,8 @@ Cell[BoxData[
       RowBox[{
        RowBox[{"{", 
         RowBox[{"k", ",", 
-         RowBox[{"primitiveAtOrigin", "[", "k", "]"}]}], "}"}], ",", 
+         RowBox[{"N", "[", RowBox[{RowBox[{"primitiveAtOrigin", "[", "k", "]"}], ",", "12"}], "]"}], ",", 
+         RowBox[{"If", "[", RowBox[{RowBox[{"k", "==", "cutoff"}], ",", "\"\<\>\"", ",", RowBox[{"ScientificForm", "[", RowBox[{"N", "[", RowBox[{RowBox[{RowBox[{"primitiveAtOrigin", "[", "k", "]"}], "-", RowBox[{"primitiveAtOrigin", "[", RowBox[{"k", "-", "1"}], "]"}]}], ",", "3"}], "]"}], "]"}]}], "]"}]}], "}"}], ",", 
        RowBox[{"{", 
         RowBox[{"k", ",", 
          RowBox[{"{", 
@@ -2986,28 +3472,105 @@ Cell[BoxData[
            RowBox[{"cutoff", "+", "2"}]}], "}"}]}], "}"}]}], "]"}], ",", 
      RowBox[{"{", 
       RowBox[{"\"\<square cutoff\>\"", 
-       ",", "\"\<primitive sum at z = 0\>\""}], "}"}]}], "]"}], ",", 
+       ",", "\"\<primitive sum at z = 0\>\"", ",", "\"\<change from previous cutoff\>\""}], "}"}]}], "]"}], ",", 
    RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]], "Input",
  CellLabel->
   "In[383]:=",ExpressionUUID->"c7450b6d-234a-43c3-bea8-998f66c4eddd"],
 
 Cell[BoxData[
  FormBox[
-  TagBox[GridBox[{
-     {"\<\"square cutoff\"\>", "\<\"primitive sum at z = 0\"\>"},
-     {"4", "0.0485534432663979679638657453119631305310701930743912480779`30."},
-     {"5", "0.0485534433181990539372189338641966311749954495250024850031`30."},
-     {"6", 
-      "0.0485534433184234537534874326143853691385360307451660819354`30."}
-    },
-    AutoDelete->False,
-    GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
-    GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
-   "Grid"], TraditionalForm]], "Output",
- CellChangeTimes->{4.004428937524239*^9, 4.004429040548963*^9, 
-  4.004429088847762*^9, 4.004429127189703*^9, 4.004429617041593*^9},
- CellLabel->
-  "Out[383]=",ExpressionUUID->"81defc45-8e0d-4fc6-8fb4-dc655334ceb8"]
+  FormBox[
+   TagBox[GridBox[{
+      {"\<\"square cutoff\"\>", "\<\"primitive sum at z = 0\"\>", "\<\"change \
+from previous cutoff\"\>"},
+      {"4", "0.04855344326639796796386574531196313053`12.", "\<\"\"\>"},
+      {"5", "0.04855344331819905393721893386419663117`12.", 
+       TagBox[
+        InterpretationBox[
+         StyleBox[
+          RowBox[{"\<\"5.18\"\>", "\[Times]", 
+           SuperscriptBox["10", "\<\"-11\"\>"]}],
+          ShowStringCharacters->False],
+         5.180108597335318855223350064`3.*^-11,
+         AutoDelete->True],
+        ScientificForm]},
+      {"6", "0.04855344331842345375348743261438536914`12.", 
+       TagBox[
+        InterpretationBox[
+         StyleBox[
+          RowBox[{"\<\"2.24\"\>", "\[Times]", 
+           SuperscriptBox["10", "\<\"-13\"\>"]}],
+          ShowStringCharacters->False],
+         2.2439981626849875018873796`3.*^-13,
+         AutoDelete->True],
+        ScientificForm]}
+     },
+     AutoDelete->False,
+     GridBoxFrame->{"Columns" -> {{True}}, "Rows" -> {{True}}},
+     GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}],
+    "Grid"],
+   TraditionalForm], TraditionalForm]], "Output",ExpressionUUID->"dad719bd-\
+3c23-4e2a-9af9-43fd9fddc150"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Last, compare with the unprojected sum. The first number of this section \
+was ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["E", "^"], TraditionalForm]],ExpressionUUID->
+  "0bbfa566-ed64-4792-95ec-1c65178a1356"],
+ " without the factor ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["\[Pi]", 
+    RowBox[{"s", "'"}]], TraditionalForm]],ExpressionUUID->
+  "c3567cbe-dd62-4182-b9f0-8f06dec7dbd1"],
+ "/(2 \[CapitalGamma][",
+ StyleBox["s'",
+  FontSlant->"Italic"],
+ "]). With that factor, the next cell lists the unprojected sum, the \
+primitive sum and their difference. At the default parameters the projector \
+removes about 1.2 percent."
+}], "Text",ExpressionUUID->"183bcf57-ed98-4362-856a-2c573f3462d0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"norm", " ", "=", " ", 
+     RowBox[{
+      RowBox[{"Pi", "^", "orderValue"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"2", " ", 
+        RowBox[{"Gamma", "[", "orderValue", "]"}]}], ")"}]}]}], "}"}], ",", 
+   "\[IndentingNewLine]", 
+   RowBox[{"N", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"norm", " ", 
+        RowBox[{"finiteEhat", "[", 
+         RowBox[{"0", ",", " ", "0", ",", " ", "cutoff"}], "]"}]}], ",", " ", 
+       "primitiveValue", ",", " ", 
+       RowBox[{
+        RowBox[{"norm", " ", 
+         RowBox[{"finiteEhat", "[", 
+          RowBox[{"0", ",", " ", "0", ",", " ", "cutoff"}], "]"}]}], " ", "-",
+         " ", "primitiveValue"}]}], "}"}], ",", " ", "6"}], "]"}]}], 
+  "]"}]], "Input",ExpressionUUID->"78e8ff29-989d-4c00-ab50-dca52fa358ab"],
+
+Cell[BoxData[
+ FormBox[
+  FormBox[
+   RowBox[{"{", 
+    RowBox[{
+    "0.0491507395393140702`6.", ",", "0.048553443266397968`6.", ",", 
+     "0.0005972962729161022`6."}], "}"}],
+   TraditionalForm], TraditionalForm]], "Output",ExpressionUUID->"3d12820a-\
+7e0d-422e-bab1-b88290342dfb"]
 }, Open  ]]
 }, Open  ]]
 }, Open  ]]
@@ -3024,118 +3587,3 @@ StyleDefinitions->"Default.nb",
 ExpressionUUID->"a5739640-393c-4862-bb35-55cfcd65a1c5"
 ]
 (* End of Notebook Content *)
-
-(* Internal cache information *)
-(*CellTagsOutline
-CellTagsIndex->{}
-*)
-(*CellTagsIndex
-CellTagsIndex->{}
-*)
-(*NotebookFileOutline
-Notebook[{
-Cell[CellGroupData[{
-Cell[628, 23, 110, 0, 193, "Title",ExpressionUUID->"d60feb8b-0c50-4332-919c-f4a08d31a954"],
-Cell[741, 25, 325, 7, 111, "Text",ExpressionUUID->"4437d0c6-2970-448a-aeb0-6005b3286a19"],
-Cell[1069, 34, 826, 24, 198, "Text",ExpressionUUID->"ef175a6a-3a5f-4331-a31b-5bc0e55cd0bc"],
-Cell[CellGroupData[{
-Cell[1920, 62, 106, 0, 132, "Section",ExpressionUUID->"af695488-8410-4da9-9ef2-bf7b50aa920a"],
-Cell[2029, 64, 1278, 38, 155, "Text",ExpressionUUID->"7bf31075-33cd-45cf-bd4f-a89102ba2ca0"],
-Cell[CellGroupData[{
-Cell[3332, 106, 227, 3, 67, "Text",ExpressionUUID->"6a46a9b1-0e6d-4193-aaac-cab5f50d8b23",
- CellGroupingRules->{"GroupTogetherGrouping", 10000.}],
-Cell[3562, 111, 1750, 47, 347, "Input",ExpressionUUID->"0d302232-5d16-4e73-988a-7912c406b7f7",
- CellGroupingRules->{"GroupTogetherGrouping", 10000.}]
-}, Closed]],
-Cell[5327, 161, 1193, 35, 196, "Input",ExpressionUUID->"efb8d205-3275-413e-9db7-2f02e4399bf9"],
-Cell[CellGroupData[{
-Cell[6545, 200, 395, 10, 58, "Input",ExpressionUUID->"be1d2fa4-dab8-47fc-8c4d-0ca5bb392a86"],
-Cell[6943, 212, 604, 16, 67, "Output",ExpressionUUID->"2180ddac-6556-4d62-ae77-f56251354b9d"]
-}, Open  ]],
-Cell[7562, 231, 329, 8, 111, "Text",ExpressionUUID->"c423b24d-eaac-4491-a42c-5adc943e4cba"],
-Cell[CellGroupData[{
-Cell[7916, 243, 871, 24, 176, "Input",ExpressionUUID->"1256039c-7136-414c-92d6-76f9ff2e3f5f"],
-Cell[8790, 269, 585, 16, 86, "Output",ExpressionUUID->"aa40a15d-1843-4649-b8b1-1b91cf4b946d"],
-Cell[9378, 287, 451, 12, 60, "Output",ExpressionUUID->"884c4f18-a79f-462c-862b-c96df746f52d"]
-}, Open  ]],
-Cell[9844, 302, 724, 24, 111, "Text",ExpressionUUID->"67952d06-3c08-4737-955d-fb97093e3ad1"],
-Cell[CellGroupData[{
-Cell[10593, 330, 371, 10, 84, "Input",ExpressionUUID->"3e4e8856-28ce-4d55-8625-dcb6aa196211"],
-Cell[10967, 342, 655, 19, 107, "Output",ExpressionUUID->"04be4d26-508d-4e55-8cf1-7f208bafa475"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[11659, 366, 1003, 27, 182, "Input",ExpressionUUID->"2b96a123-057b-4f07-baea-1941dd57d710"],
-Cell[12665, 395, 83809, 1488, 611, "Output",ExpressionUUID->"1582580c-1f0a-4c70-918d-5581b32b88da"]
-}, Open  ]],
-Cell[96489, 1886, 902, 23, 198, "Text",ExpressionUUID->"e776ee31-6081-4999-bd60-a4744654be86"],
-Cell[97394, 1911, 784, 22, 51, "DisplayFormula",ExpressionUUID->"e24ae95f-db4e-45dd-b331-2ab5d2d47cd0"],
-Cell[98181, 1935, 861, 25, 101, "Input",ExpressionUUID->"071b13f0-73de-4d3b-8914-f4e36192b3a3"],
-Cell[CellGroupData[{
-Cell[99067, 1964, 416, 12, 58, "Input",ExpressionUUID->"bec604a8-1681-4d31-8bc8-424abe761a2a"],
-Cell[99486, 1978, 272, 5, 60, "Output",ExpressionUUID->"8648a995-b463-46d9-b3f9-71d84fe2e37d"]
-}, Open  ]]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[99807, 1989, 109, 0, 132, "Section",ExpressionUUID->"9b0d37ec-00db-4fe8-b7c7-db5355843922"],
-Cell[99919, 1991, 1791, 62, 242, "Text",ExpressionUUID->"ab1bec31-11a1-4bd9-9239-447dae4212c2"],
-Cell[101713, 2055, 654, 21, 75, "DisplayFormula",ExpressionUUID->"47d672bb-8dd0-484c-9945-4c2cbb472fdc"],
-Cell[102370, 2078, 394, 12, 51, "DisplayFormula",ExpressionUUID->"5db8a8f7-caa8-4d5b-8104-fadc6d89aa1c"],
-Cell[102767, 2092, 470, 16, 90, "DisplayFormula",ExpressionUUID->"40832623-56a6-45ac-86e0-c8be2c470ab4"],
-Cell[103240, 2110, 757, 19, 198, "Text",ExpressionUUID->"cd16ce25-faf4-435c-926b-e43ccff0ad0e"],
-Cell[104000, 2131, 967, 28, 144, "Input",ExpressionUUID->"094fbbea-f212-4a74-8ab0-660ced3274ad"],
-Cell[104970, 2161, 440, 12, 111, "Text",ExpressionUUID->"a754cf38-f6cd-457b-9667-22826abaacdb"],
-Cell[CellGroupData[{
-Cell[105435, 2177, 1177, 33, 244, "Input",ExpressionUUID->"7a1b209f-ec4d-4738-a9f7-dee9bcb8869d"],
-Cell[106615, 2212, 1055, 30, 143, "Output",ExpressionUUID->"fb243e94-bf2a-4fc1-a4a6-0b379bffeb37"]
-}, Open  ]]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[107719, 2248, 121, 0, 132, "Section",ExpressionUUID->"10925d41-3040-4f8b-904d-17e173ea5d98"],
-Cell[107843, 2250, 1825, 69, 155, "Text",ExpressionUUID->"03dbae7d-01ca-41b9-91ac-5535a7fa474b"],
-Cell[CellGroupData[{
-Cell[109693, 2323, 1006, 29, 197, "Input",ExpressionUUID->"f29ffb94-6885-4eb0-84b8-63ef0016e1b3"],
-Cell[110702, 2354, 569, 15, 67, "Output",ExpressionUUID->"f148a0d0-86b3-4d4e-9fbf-7b07badc46c6"]
-}, Open  ]],
-Cell[111286, 2372, 1157, 29, 242, "Text",ExpressionUUID->"5ad15323-5e7c-4049-a5b0-9adb564533fa"],
-Cell[112446, 2403, 473, 14, 93, "DisplayFormula",ExpressionUUID->"65da1ac2-0bf8-4cab-8c2e-918ecbcfbfd6"],
-Cell[112922, 2419, 1555, 49, 140, "Input",ExpressionUUID->"b6c5be28-c67d-41d7-98bf-952a6baa5051"],
-Cell[114480, 2470, 414, 9, 155, "Text",ExpressionUUID->"e4595325-d52e-4730-ba5c-8685ed78534d"],
-Cell[CellGroupData[{
-Cell[114919, 2483, 1585, 40, 303, "Input",ExpressionUUID->"5fd18276-8058-4c8f-b03f-5372edd03350"],
-Cell[116507, 2525, 4593, 144, 533, "Output",ExpressionUUID->"baa109ea-9ff2-4857-b3bf-d180d4ccfd3a"]
-}, Open  ]],
-Cell[121115, 2672, 433, 10, 155, "Text",ExpressionUUID->"265548f5-647a-48b2-be80-705a1ee42966"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[121585, 2687, 108, 0, 132, "Section",ExpressionUUID->"b595ed17-55c2-4b5b-8f12-09b91437f7b4"],
-Cell[121696, 2689, 634, 17, 155, "Text",ExpressionUUID->"1fcdcbdf-3d89-49c0-a614-66a47af317e7"],
-Cell[122333, 2708, 518, 14, 85, "Input",ExpressionUUID->"4024bb54-e3b1-4b97-a83a-7ef55da9d00c"],
-Cell[122854, 2724, 1268, 37, 222, "Input",ExpressionUUID->"a953a4d7-305d-4ad9-83cb-e314d308e000"],
-Cell[CellGroupData[{
-Cell[124147, 2765, 609, 18, 140, "Input",ExpressionUUID->"46342dd1-6bbb-4d01-8614-c51ce6d88c0d"],
-Cell[124759, 2785, 338, 6, 60, "Output",ExpressionUUID->"3ff6ee54-7b76-474e-9a48-6fbeaec1ad06"]
-}, Open  ]],
-Cell[125112, 2794, 704, 20, 155, "Text",ExpressionUUID->"cee4d376-0ab8-4760-bddc-a47329c46d77"],
-Cell[CellGroupData[{
-Cell[125841, 2818, 2052, 57, 277, "Input",ExpressionUUID->"6d9a0027-15c7-47bb-a604-e72c3192aa7e"],
-Cell[127896, 2877, 438, 10, 63, "Output",ExpressionUUID->"841f6a54-1e29-44da-8ccd-4d47c0fa879b"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[128371, 2892, 1156, 32, 274, "Input",ExpressionUUID->"3f6871af-a8e7-4927-911a-bc3631a2414f"],
-Cell[129530, 2926, 338, 6, 60, "Output",ExpressionUUID->"26ebf44e-de8c-440c-9024-75167995e02e"]
-}, Open  ]],
-Cell[CellGroupData[{
-Cell[129905, 2937, 320, 9, 87, "Input",ExpressionUUID->"2127fce8-7a7b-4846-87ed-0754b31e62cd"],
-Cell[130228, 2948, 278, 5, 60, "Output",ExpressionUUID->"d9956bb2-4ab6-498b-82d0-89718f84beeb"]
-}, Open  ]],
-Cell[130521, 2956, 523, 10, 155, "Text",ExpressionUUID->"8926ab1d-0196-41ad-a9b3-f10388614547"],
-Cell[CellGroupData[{
-Cell[131069, 2970, 746, 21, 99, "Input",ExpressionUUID->"c7450b6d-234a-43c3-bea8-998f66c4eddd"],
-Cell[131818, 2993, 781, 16, 179, "Output",ExpressionUUID->"81defc45-8e0d-4fc6-8fb4-dc655334ceb8"]
-}, Open  ]]
-}, Open  ]]
-}, Open  ]]
-}
-]
-*)
-
