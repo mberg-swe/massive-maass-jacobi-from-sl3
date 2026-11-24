@@ -9,7 +9,8 @@
 Notebook[{
 
 Cell[CellGroupData[{
-Cell["Massive tower and primitive projection", "Title",ExpressionUUID->"d60feb8b-0c50-4332-919c-f4a08d31a954"],
+Cell["Massive tower and primitive projection", "Title",
+ FontSize->28,ExpressionUUID->"d60feb8b-0c50-4332-919c-f4a08d31a954"],
 
 Cell["\<\
 Start with a wave on a torus. Assign two integer labels, dress with a \
