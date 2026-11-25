@@ -110,13 +110,16 @@ Setup [initialization cells: load the subscript notation for \[Tau]\:2081, \
   "GroupTogetherGrouping", 
    10000.},ExpressionUUID->"491d4cdb-eac6-4169-ad47-5cffa6282f2c"],
 
-Cell[BoxData[
+Cell[BoxData[{
  RowBox[{
-  RowBox[{"Needs", "[", "\"\<Notation`\>\"", "]"}], ";"}]], "Input",
+  RowBox[{"Remove", "[", "\"\<Global`*\>\"", "]"}], "//", "Quiet"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Needs", "[", "\"\<Notation`\>\"", "]"}], ";"}]}], "Input",
  CellGroupingRules->{"GroupTogetherGrouping", 10000.},
  InitializationCell->True,
- CellLabel->
-  "In[389]:=",ExpressionUUID->"eef6a244-3312-418b-a342-52652de21d94"],
+ CellChangeTimes->{{4.004585501066844*^9, 
+  4.004585502619574*^9}},ExpressionUUID->"eef6a244-3312-418b-a342-\
+52652de21d94"],
 
 Cell[BoxData[
  RowBox[{
@@ -188,7 +191,7 @@ Cell[BoxData[
  InitializationCell->True,
  CellLabel->
   "In[390]:=",ExpressionUUID->"b533e822-539d-4882-93ec-bdaf0a04130a"]
-}, Closed]],
+}, Open  ]],
 
 Cell[CellGroupData[{
 
@@ -211,21 +214,21 @@ Cell[BoxData[
   RowBox[{"coordinates", "=", 
    RowBox[{"{", 
     RowBox[{
-     SubscriptBox["\[Tau]", "1"], ",", 
-     SubscriptBox["\[Tau]", "2"], ",", "\[Mu]", ",", 
-     SubscriptBox["x", "2"], ",", 
-     SubscriptBox["x", "3"]}], "}"}]}], ";", 
+     "\[Tau]1", ",", 
+     "\[Tau]2", ",", "\[Mu]", ",", 
+     "x2", ",", 
+     "x3"}], "}"}]}], ";", 
   RowBox[{"assumptions", "=", 
    RowBox[{
     RowBox[{"\[Mu]", ">", "0"}], "&&", 
     RowBox[{
-     SubscriptBox["\[Tau]", "2"], ">", "0"}], "&&", 
+     "\[Tau]2", ">", "0"}], "&&", 
     RowBox[{
      RowBox[{"{", 
       RowBox[{
-       SubscriptBox["\[Tau]", "1"], ",", 
-       SubscriptBox["x", "2"], ",", 
-       SubscriptBox["x", "3"]}], "}"}], "\[Element]", 
+       "\[Tau]1", ",", 
+       "x2", ",", 
+       "x3"}], "}"}], "\[Element]", 
      TemplateBox[{},
       "Reals"]}]}]}], ";", "coordinates"}]], "Input",
  CellLabel->
@@ -257,31 +260,31 @@ Cell[BoxData[
         SuperscriptBox["\[Mu]", 
          RowBox[{"1", "/", "6"}]], " ", 
         SqrtBox[
-         SubscriptBox["\[Tau]", "2"]]}], ",", 
+         "\[Tau]2"]}], ",", 
        FractionBox[
         RowBox[{
          SuperscriptBox["\[Mu]", 
           RowBox[{"1", "/", "6"}]], " ", 
-         SubscriptBox["\[Tau]", "1"]}], 
+         "\[Tau]1"}], 
         SqrtBox[
-         SubscriptBox["\[Tau]", "2"]]], ",", 
+         "\[Tau]2"]], ",", 
        RowBox[{
         SuperscriptBox["\[Mu]", 
          RowBox[{
           RowBox[{"-", "1"}], "/", "3"}]], " ", 
-        SubscriptBox["x", "3"]}]}], "}"}], ",", 
+        "x3"}]}], "}"}], ",", 
      RowBox[{"{", 
       RowBox[{"0", ",", 
        FractionBox[
         SuperscriptBox["\[Mu]", 
          RowBox[{"1", "/", "6"}]], 
         SqrtBox[
-         SubscriptBox["\[Tau]", "2"]]], ",", 
+         "\[Tau]2"]], ",", 
        RowBox[{
         SuperscriptBox["\[Mu]", 
          RowBox[{
           RowBox[{"-", "1"}], "/", "3"}]], " ", 
-        SubscriptBox["x", "2"]}]}], "}"}], ",", 
+        "x2"}]}], "}"}], ",", 
      RowBox[{"{", 
       RowBox[{"0", ",", "0", ",", 
        SuperscriptBox["\[Mu]", 
@@ -354,13 +357,13 @@ Cell[BoxData[
      RowBox[{
       RowBox[{"\[Mu]", "\[Rule]", "1"}], ",", 
       RowBox[{
-       SubscriptBox["\[Tau]", "1"], "\[Rule]", "0"}], ",", 
+       "\[Tau]1", "\[Rule]", "0"}], ",", 
       RowBox[{
-       SubscriptBox["\[Tau]", "2"], "\[Rule]", "1"}], ",", 
+       "\[Tau]2", "\[Rule]", "1"}], ",", 
       RowBox[{
-       SubscriptBox["x", "2"], "\[Rule]", "0"}], ",", 
+       "x2", "\[Rule]", "0"}], ",", 
       RowBox[{
-       SubscriptBox["x", "3"], "\[Rule]", "0"}]}], "}"}]}]}], "}"}]], "Input",\
+       "x3", "\[Rule]", "0"}]}], "}"}]}]}], "}"}]], "Input",\
 
  CellLabel->
   "In[393]:=",ExpressionUUID->"76475529-7bad-4b8b-8b2d-ab91b9d7eadc"],
@@ -854,7 +857,7 @@ Cell[BoxData[
        RowBox[{
         SuperscriptBox["d\[Tau]1", "2"], "+", 
         SuperscriptBox["d\[Tau]2", "2"]}], 
-       SubsuperscriptBox["\[Tau]", "2", "2"]], "+", 
+       SuperscriptBox["\[Tau]2", "2"]], "+", 
       FractionBox[
        SuperscriptBox["d\[Mu]", "2"], 
        RowBox[{"3", " ", 
@@ -865,12 +868,12 @@ Cell[BoxData[
          RowBox[{"(", 
           RowBox[{"dx3", "-", 
            RowBox[{
-            SubscriptBox["\[Tau]", "1"], " ", "dx2"}]}], ")"}], "2"], "+", 
+            "\[Tau]1", " ", "dx2"}]}], ")"}], "2"], "+", 
         RowBox[{
-         SubsuperscriptBox["\[Tau]", "2", "2"], " ", 
+         SuperscriptBox["\[Tau]2", "2"], " ", 
          SuperscriptBox["dx2", "2"]}]}], 
        RowBox[{"\[Mu]", " ", 
-        SubscriptBox["\[Tau]", "2"]}]]}], ")"}]}], ",", "assumptions"}], 
+        "\[Tau]2"}]]}], ")"}]}], ",", "assumptions"}], 
   "]"}]], "Input",
  CellLabel->
   "In[398]:=",ExpressionUUID->"84c78b69-43db-4395-9a3d-70478a324e15"],
@@ -1274,9 +1277,9 @@ Cell[BoxData[
     RowBox[{"(", 
      RowBox[{
       RowBox[{"p", " ", 
-       SubscriptBox["x", "2"]}], "+", 
+       "x2"}], "+", 
       RowBox[{"r", " ", 
-       SubscriptBox["x", "3"]}]}], ")"}]}], "]"}]}]], "Input",
+       "x3"}]}], ")"}]}], "]"}]}]], "Input",
  CellLabel->
   "In[403]:=",ExpressionUUID->"2ad40b26-2f0d-4715-82ca-1cb0f2b94f1a"],
 
@@ -1353,11 +1356,11 @@ Cell[BoxData[
       RowBox[{"(", 
        RowBox[{"p", "+", 
         RowBox[{"r", " ", 
-         SubscriptBox["\[Tau]", "1"]}]}], ")"}], "2"], "+", 
+         "\[Tau]1"}]}], ")"}], "2"], "+", 
      RowBox[{
       SuperscriptBox["r", "2"], " ", 
-      SubsuperscriptBox["\[Tau]", "2", "2"]}]}], 
-    SubscriptBox["\[Tau]", "2"]]}], ";", 
+      SuperscriptBox["\[Tau]2", "2"]}]}], 
+    "\[Tau]2"]}], ";", 
   RowBox[{
    RowBox[{"b", "[", 
     RowBox[{"order_", ",", "mass_", ",", "norm_"}], "]"}], ":=", 
@@ -1507,9 +1510,9 @@ Cell[BoxData[
   RowBox[{"latticeVector", "=", 
    RowBox[{"{", 
     RowBox[{
-     SubscriptBox["m", "1"], ",", 
-     SubscriptBox["m", "2"], ",", 
-     SubscriptBox["m", "3"]}], "}"}]}], ";", 
+     "m1", ",", 
+     "m2", ",", 
+     "m3"}], "}"}]}], ";", 
   RowBox[{"normSquared", "=", 
    RowBox[{"FullSimplify", "[", 
     RowBox[{
@@ -1617,16 +1620,16 @@ Cell[BoxData[
     RowBox[{
      RowBox[{"{", 
       RowBox[{
-       SubscriptBox["m", "1"], ",", 
-       SubscriptBox["m", "2"], ",", 
-       SubscriptBox["m", "3"]}], "}"}], "\[Element]", 
+       "m1", ",", 
+       "m2", ",", 
+       "m3"}], "}"}], "\[Element]", 
      TemplateBox[{},
       "Reals"]}], "&&", 
     RowBox[{
      RowBox[{
-      SubsuperscriptBox["m", "1", "2"], "+", 
-      SubsuperscriptBox["m", "2", "2"], "+", 
-      SubsuperscriptBox["m", "3", "2"]}], ">", "0"}]}]}], ";", 
+      SuperscriptBox["m1", "2"], "+", 
+      SuperscriptBox["m2", "2"], "+", 
+      SuperscriptBox["m3", "2"]}], ">", "0"}]}]}], ";", 
   RowBox[{"FullSimplify", "[", 
    RowBox[{
     FractionBox[
@@ -1744,19 +1747,19 @@ Cell[BoxData[
   RowBox[{
    RowBox[{"shapeLaplacian", "[", "f_", "]"}], ":=", 
    RowBox[{
-    SubsuperscriptBox["\[Tau]", "2", "2"], " ", 
+    SuperscriptBox["\[Tau]2", "2"], " ", 
     RowBox[{"(", 
      RowBox[{
       RowBox[{
        SubscriptBox["\[PartialD]", 
         RowBox[{"{", 
          RowBox[{
-          SubscriptBox["\[Tau]", "1"], ",", "2"}], "}"}]], "f"}], "+", 
+          "\[Tau]1", ",", "2"}], "}"}]], "f"}], "+", 
       RowBox[{
        SubscriptBox["\[PartialD]", 
         RowBox[{"{", 
          RowBox[{
-          SubscriptBox["\[Tau]", "2"], ",", "2"}], "}"}]], "f"}]}], ")"}]}]}],
+          "\[Tau]2", ",", "2"}], "}"}]], "f"}]}], ")"}]}]}],
    ";", 
   RowBox[{
    RowBox[{"c2Reduced", "[", "f_", "]"}], ":=", 
@@ -1788,14 +1791,14 @@ Cell[BoxData[
      RowBox[{"c2Reduced", "[", 
       RowBox[{"H", "[", 
        RowBox[{
-        SubscriptBox["\[Tau]", "1"], ",", 
-        SubscriptBox["\[Tau]", "2"], ",", "\[Mu]"}], "]"}], "]"}], "-", 
+        "\[Tau]1", ",", 
+        "\[Tau]2", ",", "\[Mu]"}], "]"}], "]"}], "-", 
      RowBox[{"2", " ", 
       RowBox[{"delta", "[", 
        RowBox[{"H", "[", 
         RowBox[{
-         SubscriptBox["\[Tau]", "1"], ",", 
-         SubscriptBox["\[Tau]", "2"], ",", "\[Mu]"}], "]"}], "]"}]}]}], ",", 
+         "\[Tau]1", ",", 
+         "\[Tau]2", ",", "\[Mu]"}], "]"}], "]"}]}]}], ",", 
     "assumptions"}], "]"}]}]], "Input",
  CellLabel->
   "In[410]:=",ExpressionUUID->"9398a24f-21af-4a82-b234-a086763e2d8d"],
@@ -1822,8 +1825,8 @@ Cell[BoxData[
      RowBox[{
       RowBox[{"{", 
        RowBox[{
-        SubscriptBox["m", "1"], ",", 
-        SubscriptBox["m", "2"], ",", "0"}], "}"}], ".", 
+        "m1", ",", 
+        "m2", ",", "0"}], "}"}], ".", 
       TemplateBox[{
         RowBox[{"(", 
           RowBox[{"g", ".", 
@@ -1832,8 +1835,8 @@ Cell[BoxData[
        "Inverse"], ".", 
       RowBox[{"{", 
        RowBox[{
-        SubscriptBox["m", "1"], ",", 
-        SubscriptBox["m", "2"], ",", "0"}], "}"}]}], ",", "assumptions"}], 
+        "m1", ",", 
+        "m2", ",", "0"}], "}"}]}], ",", "assumptions"}], 
     "]"}], 
    RowBox[{"-", "s"}]]}]], "Input",
  CellLabel->
@@ -1884,14 +1887,14 @@ Cell[BoxData[
       RowBox[{
        RowBox[{"{", 
         RowBox[{
-         SubscriptBox["m", "1"], ",", 
-         SubscriptBox["m", "2"]}], "}"}], "\[Element]", 
+         "m1", ",", 
+         "m2"}], "}"}], "\[Element]", 
        TemplateBox[{},
         "Reals"]}], "&&", 
       RowBox[{
        RowBox[{
-        SubsuperscriptBox["m", "1", "2"], "+", 
-        SubsuperscriptBox["m", "2", "2"]}], ">", "0"}]}]}], "]"}], 
+        SuperscriptBox["m1", "2"], "+", 
+        SuperscriptBox["m2", "2"]}], ">", "0"}]}]}], "]"}], 
    "]"}]}]], "Input",
  CellLabel->
   "In[412]:=",ExpressionUUID->"a432c108-67b1-4fbe-8eac-2772829907b4"],
@@ -1934,7 +1937,7 @@ Cell[BoxData[
    RowBox[{
     SuperscriptBox["\[Mu]", 
      RowBox[{"s", "/", "3"}]], " ", 
-    SubsuperscriptBox["\[Tau]", "2", "s"]}]}], ";", 
+    SuperscriptBox["\[Tau]2", "s"]}]}], ";", 
   RowBox[{"FullSimplify", "[", 
    RowBox[{
     RowBox[{"{", 
@@ -1944,9 +1947,9 @@ Cell[BoxData[
         RowBox[{"{", 
          RowBox[{
           RowBox[{
-           SubscriptBox["m", "1"], "\[Rule]", "1"}], ",", 
+           "m1", "\[Rule]", "1"}], ",", 
           RowBox[{
-           SubscriptBox["m", "2"], "\[Rule]", "0"}]}], "}"}]}], "seed"], ",", 
+           "m2", "\[Rule]", "0"}]}], "}"}]}], "seed"], ",", 
       
       FractionBox[
        RowBox[{"radial", "[", "seed", "]"}], "seed"], ",", 
@@ -1989,5 +1992,4 @@ StyleDefinitions->"Default.nb",
 ExpressionUUID->"896b7685-832a-4895-8f78-42f5a29d5af4"
 ]
 (* End of Notebook Content *)
-
 
