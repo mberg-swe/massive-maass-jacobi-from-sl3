@@ -2,7 +2,7 @@
 
 This repository accompanies the paper *Massive Eisenstein Series from Higher-Rank Eisenstein Series*, arXiv: **[identifier to be added]**.
 
-Four Mathematica notebooks are being prepared, with representative calculations from the paper:
+Four Mathematica notebooks contain representative calculations from the paper:
 
 - **[Geometry_and_Casimirs.nb](Geometry_and_Casimirs.nb)** (draft): Constructs the SL(3) coset metric and illustrates the differential operators governing the lattice Eisenstein series.
 - **[Massive_tower_and_primitive_projection.nb](Massive_tower_and_primitive_projection.nb)** (draft): Explores the massive Bessel profiles, the tower's divisor weights and primitive projection, with an expandable table of examples.
