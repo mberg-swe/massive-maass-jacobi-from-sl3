@@ -1,0 +1,2505 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Kronecker limit and spin determinants", "Title",
+ FontSize->28,ExpressionUUID->"96f01857-a23c-4bf2-b518-6d67924a4393"],
+
+Cell[TextData[{
+ "The lattice Eisenstein series ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"E", "(", 
+    RowBox[{"g", ";", "s"}], ")"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"dd05948f-f0b7-44da-b33c-639637411441"],
+ " of the geometry companion has a pole at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", 
+    FractionBox["3", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"97842b41-896e-4b83-a704-c16fe5f27811"],
+ ". Its residue is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"2", " ", "\[Pi]"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0fc0a694-7d23-40d6-9f33-91bb3f87e4b3"],
+ " for all values of the coordinates. What remains when the pole is \
+subtracted is called the finite part:"
+}], "Text",ExpressionUUID->"e7daef14-778b-40db-a1bf-f78591bdd5f0"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"FP", "\[LongEqual]", 
+   RowBox[{
+    UnderscriptBox["lim", 
+     RowBox[{"s", "\[Rule]", 
+      FractionBox["3", "2"]}]], 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"E", "(", 
+       RowBox[{"g", ";", "s"}], ")"}], "-", 
+      FractionBox[
+       RowBox[{"2", " ", "\[Pi]"}], 
+       RowBox[{"s", "-", 
+        FractionBox["3", "2"]}]]}], ")"}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"4b0eb10c-ee04-4faf-\
+8847-4985ef9a0406"],
+
+Cell["\<\
+This notebook follows the finite part through three steps. Section 2 shows \
+that the massive tower turns into a sum of logarithms at the pole, which gives\
+\>", "Text",ExpressionUUID->"7aca685b-a875-4e91-b169-e38022c381ae"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"FP", "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     SqrtBox["\[Mu]"], " ", 
+     RowBox[{
+      SubsuperscriptBox["E", 
+       FractionBox["3", "2"], "full"], "(", "\[Tau]", ")"}]}], "+", 
+    RowBox[{"4", " ", "\[Pi]", " ", 
+     RowBox[{"(", 
+      RowBox[{"\[Gamma]", "-", "1", "-", 
+       RowBox[{
+        FractionBox["1", "3"], " ", "log", " ", "\[Mu]"}]}], ")"}]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"937ee320-0035-47b2-\
+9e99-f42d894df092"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{"-", 
+    RowBox[{"2", " ", "\[Pi]"}]}], " ", 
+   RowBox[{
+    UnderscriptBox["\[Sum]", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"p", ",", "r"}], ")"}], "\[NotEqual]", 
+      RowBox[{"(", 
+       RowBox[{"0", ",", "0"}], ")"}]}]], 
+    RowBox[{"log", " ", 
+     SuperscriptBox[
+      TemplateBox[{
+        RowBox[{"1", "-", 
+          RowBox[{"exp", "(", 
+            RowBox[{
+              RowBox[{"-", 
+                RowBox[{"2", " ", "\[Pi]", " ", 
+                  SubscriptBox["A", 
+                   RowBox[{"p", ",", "r"}]]}]}], "+", 
+              RowBox[{"2", " ", "\[Pi]", " ", "i", " ", 
+                RowBox[{"(", 
+                  RowBox[{
+                    RowBox[{"p", " ", 
+                    SubscriptBox["x", "2"]}], "+", 
+                    RowBox[{"r", " ", 
+                    SubscriptBox["x", "3"]}]}], ")"}]}]}], ")"}]}]},
+       "Abs"], "2"]}]}]}], TraditionalForm]], "DisplayFormula",ExpressionUUID->\
+"5a1422d0-693a-49c5-b0f9-0d163d5199e3"],
+
+Cell["with the norm", "Text",ExpressionUUID->"c086ca56-6555-4fbc-a54a-2aeb0d38f072"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubscriptBox["A", 
+    RowBox[{"p", ",", "r"}]], "\[LongEqual]", 
+   RowBox[{
+    SqrtBox[
+     FractionBox["\[Mu]", 
+      SubscriptBox["\[Tau]", "2"]]], " ", 
+    TemplateBox[{
+      RowBox[{"p", "+", 
+        RowBox[{"r", " ", "\[Tau]"}]}]},
+     "Abs"]}]}], TraditionalForm]], "DisplayFormula",ExpressionUUID->\
+"71b25bb1-4313-483b-93a1-21ed8d12b3bd"],
+
+Cell["\<\
+Section 3 relates the finite part to the determinant of the Laplace operator \
+on a three-dimensional torus. Section 4 uses such determinants for fermions \
+with the seven spin structures that have no zero mode, and finds that the \
+product of the seven results is always 4.\
+\>", "Text",ExpressionUUID->"3304fda2-4c38-4e2d-b410-7183b2f06a2b"],
+
+Cell[TextData[{
+ "The two-dimensional counterpart is Kronecker's first limit formula. There \
+the finite part of the SL(2) Eisenstein series is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"2", " ", "\[Pi]", " ", "log", " ", "Z"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"c6af9910-b208-464f-ae52-f5aafdc7b77b"],
+ " plus a constant, where ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"Z", "\[LongEqual]", 
+    FractionBox["1", 
+     RowBox[{
+      SqrtBox[
+       SubscriptBox["\[Tau]", "2"]], " ", 
+      SuperscriptBox[
+       TemplateBox[{
+         RowBox[{"\[Eta]", "(", 
+           RowBox[{"\[Tau]"}], ")"}]},
+        "Abs"], "2"]}]]}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c211b114-97e8-4ecb-987b-94e5f8117086"],
+ " is the partition function of a free scalar field on the two-torus. The sum \
+of logarithms above is the three-dimensional counterpart of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"log", 
+    TemplateBox[{"\[Eta]"},
+     "Abs"]}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "b419205c-76db-4040-b7fe-333c99acc6b3"],
+ "."
+}], "Text",ExpressionUUID->"3990b11c-abc3-4845-adc3-7f2ec8b9933b"],
+
+Cell[TextData[{
+ "Companion to ",
+ StyleBox["Massive Eisenstein Series from Higher-Rank Eisenstein Series",
+  FontSlant->"Italic"],
+ ", Section 5. In the paper the finite part is eq. (66), the formula with the \
+logarithms (67) and the coefficient of section 2 below (68). The formulas of \
+section 4 are (72), (74), (75) and (76). The mass ",
+ Cell[BoxData[
+  FormBox["\[Mu]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c8a9356c-97ac-405a-a2fa-19a39a1a1394"],
+ " is called ",
+ Cell[BoxData[
+  FormBox["y", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "6e1ec6b1-8d09-4932-b11f-247257c1ad97"],
+ " there. As the paper discusses, partition functions on the three-torus \
+appear in condensed matter physics, in the work of Cappelli, Randellini and \
+Sisti on topological insulators."
+}], "Text",ExpressionUUID->"8cf85877-e12e-45df-bf99-ece2f0341cd5"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Setup [initialization cells: clear all Global symbols and load the \
+subscript notation for ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Tau]", "1"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"36ec4a99-5b7a-4bd5-b427-af5675ffe56d"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Tau]", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"08047c1a-645b-48ad-80cf-aecbfe5ba198"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "fb014048-6a0e-4061-8f31-8269d117db15"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "3"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "dfe23cb7-5994-4837-8ffc-ed0041d47d4a"],
+ "]"
+}], "Text",
+ CellGroupingRules->{
+  "GroupTogetherGrouping", 
+   10000.},ExpressionUUID->"e40285cb-7695-4093-8f03-14b3fe0bdd72"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Remove", "[", "\"\<Global`*\>\"", "]"}], "//", "Quiet"}], "\n", 
+ RowBox[{
+  RowBox[{"Needs", "[", "\"\<Notation`\>\"", "]"}], ";"}]}], "Input",
+ CellGroupingRules->{"GroupTogetherGrouping", 10000.},
+ InitializationCell->True,
+ CellLabel->"In[1]:=",ExpressionUUID->"703db867-0184-4124-a069-4f894297deb7"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Notation", "[", 
+   RowBox[{
+    TemplateBox[{
+      SubscriptBox["\[Tau]", "1"]},
+     "NotationTemplateTag"], "\[DoubleLongLeftRightArrow]", 
+    TemplateBox[{"\[Tau]1"},
+     "NotationTemplateTag"]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Notation", "[", 
+   RowBox[{
+    TemplateBox[{
+      SubscriptBox["\[Tau]", "2"]},
+     "NotationTemplateTag"], "\[DoubleLongLeftRightArrow]", 
+    TemplateBox[{"\[Tau]2"},
+     "NotationTemplateTag"]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Notation", "[", 
+   RowBox[{
+    TemplateBox[{
+      SubscriptBox["x", "2"]},
+     "NotationTemplateTag"], "\[DoubleLongLeftRightArrow]", 
+    TemplateBox[{"x2"},
+     "NotationTemplateTag"]}], "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Notation", "[", 
+   RowBox[{
+    TemplateBox[{
+      SubscriptBox["x", "3"]},
+     "NotationTemplateTag"], "\[DoubleLongLeftRightArrow]", 
+    TemplateBox[{"x3"},
+     "NotationTemplateTag"]}], "]"}], ";"}]}], "Input",
+ CellGroupingRules->{"GroupTogetherGrouping", 10000.},
+ InitializationCell->True,
+ CellLabel->"In[2]:=",ExpressionUUID->"6e264c33-1343-4b2b-ab4e-f789c7d317ae"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Numerical helpers [initialization cells: the three functions zetaPrime, \
+lowerRank and fpParts. Sections 2 and 3 say what each one computes.]\
+\>", "Text",
+ CellGroupingRules->{
+  "GroupTogetherGrouping", 
+   10001.},ExpressionUUID->"5f1af8c2-54af-45bc-a198-bae5aba925a9"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"zetaPrimeUnit", "[", 
+    RowBox[{"q_", ",", "cut_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"qq", "=", 
+        RowBox[{"N", "[", 
+         RowBox[{"q", ",", "40"}], "]"}]}], ",", "qi", ",", "vectors", ",", 
+       "a", ",", "b"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"qi", "=", 
+       TemplateBox[{"qq"},
+        "Inverse"]}], ";", 
+      RowBox[{"vectors", "=", 
+       RowBox[{"DeleteCases", "[", 
+        RowBox[{
+         RowBox[{"Tuples", "[", 
+          RowBox[{
+           RowBox[{"Range", "[", 
+            RowBox[{
+             RowBox[{"-", "cut"}], ",", "cut"}], "]"}], ",", "3"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], "]"}]}], ";", 
+      RowBox[{"a", "=", 
+       RowBox[{"Total", "[", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"Gamma", "[", 
+            RowBox[{"0", ",", 
+             RowBox[{"\[Pi]", " ", 
+              RowBox[{"#1", ".", "qq", ".", "#1"}]}]}], "]"}], "&"}], ")"}], "/@",
+          "vectors"}], "]"}]}], ";", 
+      RowBox[{"b", "=", 
+       RowBox[{"Total", "[", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"With", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{"v", "=", 
+               RowBox[{"\[Pi]", " ", 
+                RowBox[{"#1", ".", "qi", ".", "#1"}]}]}], "}"}], ",", 
+             FractionBox[
+              RowBox[{"Gamma", "[", 
+               RowBox[{
+                FractionBox["3", "2"], ",", "v"}], "]"}], 
+              SuperscriptBox["v", 
+               RowBox[{"3", "/", "2"}]]]}], "]"}], "&"}], ")"}], "/@", 
+         "vectors"}], "]"}]}], ";", 
+      RowBox[{"a", "+", "b", "-", 
+       FractionBox["2", "3"], "-", 
+       RowBox[{"Log", "[", "\[Pi]", "]"}], "-", "EulerGamma"}]}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"zetaPrime", "[", 
+    RowBox[{"q_", ",", "cut_"}], "]"}], ":=", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"c", "=", 
+       SuperscriptBox[
+        RowBox[{"Det", "[", "q", "]"}], 
+        RowBox[{"1", "/", "3"}]]}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"zetaPrimeUnit", "[", 
+       RowBox[{
+        FractionBox["q", "c"], ",", "cut"}], "]"}], "+", 
+      RowBox[{"Log", "[", 
+       RowBox[{"N", "[", 
+        RowBox[{"c", ",", "40"}], "]"}], "]"}]}]}], "]"}]}], ";"}]}], "Input",\
+
+ CellGroupingRules->{"GroupTogetherGrouping", 10001.},
+ InitializationCell->True,
+ CellLabel->"In[3]:=",ExpressionUUID->"facfa1ac-a0c3-4e1f-b65a-15a400e77959"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"lowerRank", "[", 
+    RowBox[{"t1_", ",", "t2_", ",", "cut_"}], "]"}], ":=", 
+   RowBox[{
+    RowBox[{"2", " ", 
+     RowBox[{"Zeta", "[", "3", "]"}], " ", 
+     SuperscriptBox["t2", 
+      RowBox[{"3", "/", "2"}]]}], "+", 
+    FractionBox[
+     RowBox[{"2", " ", 
+      SuperscriptBox["\[Pi]", "2"]}], 
+     RowBox[{"3", " ", 
+      SqrtBox["t2"]}]], "+", 
+    RowBox[{"16", " ", "\[Pi]", " ", 
+     SqrtBox["t2"], " ", 
+     RowBox[{
+      UnderoverscriptBox["\[Sum]", 
+       RowBox[{"k", "=", "1"}], "cut"], 
+      RowBox[{"k", " ", 
+       RowBox[{"DivisorSigma", "[", 
+        RowBox[{
+         RowBox[{"-", "2"}], ",", "k"}], "]"}], " ", 
+       RowBox[{"BesselK", "[", 
+        RowBox[{"1", ",", 
+         RowBox[{"2", " ", "\[Pi]", " ", "k", " ", "t2"}]}], "]"}], " ", 
+       RowBox[{"Cos", "[", 
+        RowBox[{"2", " ", "\[Pi]", " ", "k", " ", "t1"}], "]"}]}]}]}]}]}], 
+  ";"}]], "Input",
+ CellGroupingRules->{"GroupTogetherGrouping", 10001.},
+ InitializationCell->True,
+ CellLabel->"In[4]:=",ExpressionUUID->"c78ab6e2-ae9d-4c97-a4d0-6bd56b2035dd"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"aNorm", "[", 
+    RowBox[{"mass_", ",", "t1_", ",", "t2_", ",", "p_", ",", "r_"}], "]"}], ":=", 
+   RowBox[{
+    SqrtBox[
+     FractionBox["mass", "t2"]], " ", 
+    RowBox[{"Abs", "[", 
+     RowBox[{"p", "+", 
+      RowBox[{"r", " ", 
+       RowBox[{"(", 
+        RowBox[{"t1", "+", 
+         RowBox[{"\[ImaginaryI]", " ", "t2"}]}], ")"}]}]}], "]"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"fpParts", "[", 
+    RowBox[{
+    "mass_", ",", "t1_", ",", "t2_", ",", "a2_", ",", "a3_", ",", "cut_"}], 
+    "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"v", "=", 
+        RowBox[{"N", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"mass", ",", "t1", ",", "t2", ",", "a2", ",", "a3"}], 
+           "}"}], ",", "40"}], "]"}]}], ",", "pairs"}], "}"}], ",", 
+     RowBox[{
+      RowBox[{"pairs", "=", 
+       RowBox[{"DeleteCases", "[", 
+        RowBox[{
+         RowBox[{"Tuples", "[", 
+          RowBox[{
+           RowBox[{"Range", "[", 
+            RowBox[{
+             RowBox[{"-", "cut"}], ",", "cut"}], "]"}], ",", "2"}], "]"}], ",", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0"}], "}"}]}], "]"}]}], ";", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         SqrtBox[
+          RowBox[{
+          "v", "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}]], " ", 
+         RowBox[{"lowerRank", "[", 
+          RowBox[{
+           RowBox[{
+           "v", "\[LeftDoubleBracket]", "2", "\[RightDoubleBracket]"}], ",", 
+           RowBox[{
+           "v", "\[LeftDoubleBracket]", "3", "\[RightDoubleBracket]"}], ",", 
+           "cut"}], "]"}]}], ",", 
+        RowBox[{"4", " ", "\[Pi]", " ", 
+         RowBox[{"(", 
+          RowBox[{"EulerGamma", "-", "1", "-", 
+           RowBox[{
+            FractionBox["1", "3"], " ", 
+            RowBox[{"Log", "[", 
+             RowBox[{
+             "v", "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}], 
+             "]"}]}]}], ")"}]}], ",", 
+        RowBox[{
+         RowBox[{"-", "2"}], " ", "\[Pi]", " ", 
+         RowBox[{"Total", "[", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"Log", "[", 
+              SuperscriptBox[
+               RowBox[{"Abs", "[", 
+                RowBox[{"1", "-", 
+                 RowBox[{"Exp", "[", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"-", "2"}], " ", "\[Pi]", " ", 
+                    RowBox[{"aNorm", "[", 
+                    RowBox[{
+                    RowBox[{
+                    "v", "\[LeftDoubleBracket]", "1", 
+                    "\[RightDoubleBracket]"}], ",", 
+                    RowBox[{
+                    "v", "\[LeftDoubleBracket]", "2", 
+                    "\[RightDoubleBracket]"}], ",", 
+                    RowBox[{
+                    "v", "\[LeftDoubleBracket]", "3", 
+                    "\[RightDoubleBracket]"}], ",", 
+                    RowBox[{
+                    "#1", "\[LeftDoubleBracket]", "1", 
+                    "\[RightDoubleBracket]"}], ",", 
+                    RowBox[{
+                    "#1", "\[LeftDoubleBracket]", "2", 
+                    "\[RightDoubleBracket]"}]}], "]"}]}], "+", 
+                   RowBox[{"2", " ", "\[Pi]", " ", "\[ImaginaryI]", " ", 
+                    RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{
+                    "#1", "\[LeftDoubleBracket]", "1", 
+                    "\[RightDoubleBracket]"}], " ", 
+                    RowBox[{
+                    "v", "\[LeftDoubleBracket]", "4", 
+                    "\[RightDoubleBracket]"}]}], "+", 
+                    RowBox[{
+                    RowBox[{
+                    "#1", "\[LeftDoubleBracket]", "2", 
+                    "\[RightDoubleBracket]"}], " ", 
+                    RowBox[{
+                    "v", "\[LeftDoubleBracket]", "5", 
+                    "\[RightDoubleBracket]"}]}]}], ")"}]}]}], "]"}]}], "]"}], 
+               "2"], "]"}], "&"}], ")"}], "/@", "pairs"}], "]"}]}]}], 
+       "}"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"fpLog", "[", 
+    RowBox[{
+    "mass_", ",", "t1_", ",", "t2_", ",", "a2_", ",", "a3_", ",", "cut_"}], 
+    "]"}], ":=", 
+   RowBox[{"Total", "[", 
+    RowBox[{"fpParts", "[", 
+     RowBox[{"mass", ",", "t1", ",", "t2", ",", "a2", ",", "a3", ",", "cut"}],
+      "]"}], "]"}]}], ";"}]}], "Input",
+ CellGroupingRules->{"GroupTogetherGrouping", 10001.},
+ InitializationCell->True,
+ CellLabel->"In[5]:=",ExpressionUUID->"8a0d8f74-71e9-4a06-b11d-ef3a0ee7aed4"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["1. Subtract the pole", "Section",ExpressionUUID->"291e9dbe-59c3-41fe-9898-651cc3ca30d4"],
+
+Cell[TextData[{
+ "Expand the series in Fourier modes of ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "47930442-a9a8-4f7b-801b-b7f187d99687"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "3"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "940fe36d-4814-4d1f-a239-ccbd7b773cfc"],
+ ". Two terms do not depend on these coordinates (eq. (24) of the paper). One \
+of them has the pole:"
+}], "Text",ExpressionUUID->"e3945b28-8722-47e8-8841-a647e20d3f6d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"constantTerm", "=", 
+  FractionBox[
+   RowBox[{"2", " ", "\[Pi]", " ", 
+    RowBox[{"Zeta", "[", 
+     RowBox[{
+      RowBox[{"2", " ", "s"}], "-", "2"}], "]"}], " ", 
+    SuperscriptBox["\[Mu]", 
+     RowBox[{"1", "-", 
+      FractionBox[
+       RowBox[{"2", " ", "s"}], "3"]}]]}], 
+   RowBox[{"s", "-", "1"}]]}]], "Input",
+ CellLabel->"In[6]:=",ExpressionUUID->"13722aa1-f6ef-4949-a04a-017aa8f9f6db"],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"2", " ", "\[Pi]", " ", 
+   SuperscriptBox["\[Mu]", 
+    RowBox[{"1", "-", 
+     FractionBox[
+      RowBox[{"2", " ", "s"}], "3"]}]], " ", 
+   RowBox[{"Zeta", "[", 
+    RowBox[{
+     RowBox[{"-", "2"}], "+", 
+     RowBox[{"2", " ", "s"}]}], "]"}]}], 
+  RowBox[{
+   RowBox[{"-", "1"}], "+", "s"}]]], "Output",
+ CellLabel->"Out[6]=",ExpressionUUID->"e078661e-7e4f-4cdb-9427-4d604d5c18e4"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"constantSeries", "=", 
+  RowBox[{"Assuming", "[", 
+   RowBox[{
+    RowBox[{"\[Mu]", ">", "0"}], ",", 
+    RowBox[{"FullSimplify", "[", 
+     RowBox[{"Series", "[", 
+      RowBox[{"constantTerm", ",", 
+       RowBox[{"{", 
+        RowBox[{"s", ",", 
+         FractionBox["3", "2"], ",", "0"}], "}"}]}], "]"}], "]"}]}], 
+   "]"}]}]], "Input",
+ CellLabel->"In[7]:=",ExpressionUUID->"50d50f8c-116c-499d-9a01-d6fc268ff424"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{
+   FractionBox[
+    RowBox[{"2", " ", "\[Pi]"}], 
+    RowBox[{"s", "-", 
+     FractionBox["3", "2"]}]], "+", 
+   RowBox[{
+    FractionBox["4", "3"], " ", "\[Pi]", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "3"}], "+", 
+      RowBox[{"3", " ", "EulerGamma"}], "-", 
+      RowBox[{"Log", "[", "\[Mu]", "]"}]}], ")"}]}], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", 
+      RowBox[{"s", "-", 
+       FractionBox["3", "2"]}], "]"}], "1"],
+    SeriesData[s, 3/2, {}, -1, 1, 1],
+    Editable->False]}],
+  SeriesData[
+  s, 3/2, {2 Pi, (4 Pi (-3 + 3 EulerGamma - Log[\[Mu]]))/3}, -1, 1, 1],
+  Editable->False]], "Output",
+ CellLabel->"Out[7]=",ExpressionUUID->"9532d6ac-b04c-44fc-9ade-6a9f157e8576"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The first term is the pole, with residue ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"2", " ", "\[Pi]"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"add71f46-d1ed-4401-84ad-f6b6166012b7"],
+ ". The second is what remains after the subtraction. This can be written \
+as:"
+}], "Text",ExpressionUUID->"1dae4da1-c671-4fa2-8dff-c130a7c47ce0"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"4", " ", "\[Pi]", " ", 
+   RowBox[{"(", 
+    RowBox[{"\[Gamma]", "-", "1", "-", 
+     RowBox[{
+      FractionBox["1", "3"], " ", "log", " ", "\[Mu]"}]}], ")"}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"d08fdde8-66f3-41d1-\
+b048-2fbb87f74323"],
+
+Cell[TextData[{
+ "Here ",
+ Cell[BoxData[
+  FormBox["\[Gamma]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "0e275266-2baf-4906-93b8-24bdac614bdb"],
+ " is Euler's constant. The next cell stores this constant and compares it \
+with the series."
+}], "Text",ExpressionUUID->"09156551-7ff4-4069-afdb-96f2f1ac4a8f"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"finiteConstant", "=", 
+   RowBox[{"4", " ", "\[Pi]", " ", 
+    RowBox[{"(", 
+     RowBox[{"EulerGamma", "-", "1", "-", 
+      FractionBox[
+       RowBox[{"Log", "[", "\[Mu]", "]"}], "3"]}], ")"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"SeriesCoefficient", "[", 
+    RowBox[{"constantSeries", ",", "0"}], "]"}], "-", "finiteConstant"}], 
+  "]"}]}], "Input",
+ CellLabel->"In[8]:=",ExpressionUUID->"d98328eb-7e34-4a5b-80bc-7078a7f2c1d0"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[8]=",ExpressionUUID->"1ce857a8-06f8-4caf-bc46-c602fd6cce9c"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The other term is ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["\[Mu]", 
+    RowBox[{"s", "/", "3"}]], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"15b15888-2259-4f8b-8f1b-bcf6408dc4d8"],
+ " times the lattice sum of SL(2),"
+}], "Text",ExpressionUUID->"565b197b-507d-4641-9c8d-03a096e3dfa6"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    SubsuperscriptBox["E", "s", "full"], "(", "\[Tau]", ")"}], "\[LongEqual]", 
+   RowBox[{
+    UnderscriptBox["\[Sum]", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"m", ",", "n"}], ")"}], "\[NotEqual]", 
+      RowBox[{"(", 
+       RowBox[{"0", ",", "0"}], ")"}]}]], 
+    FractionBox[
+     SubsuperscriptBox["\[Tau]", "2", "s"], 
+     SuperscriptBox[
+      TemplateBox[{
+        RowBox[{"m", "+", 
+          RowBox[{"n", " ", "\[Tau]"}]}]},
+       "Abs"], 
+      RowBox[{"2", " ", "s"}]]]}]}], TraditionalForm]], "DisplayFormula",Expre\
+ssionUUID->"9d386018-cd7a-403d-9928-1a1204af4ea8"],
+
+Cell[TextData[{
+ "It is regular at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", 
+    FractionBox["3", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"73ad30ed-7d77-4573-8e6d-79ae454deede"],
+ " and contributes ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SqrtBox["\[Mu]"], " ", 
+    RowBox[{
+     SubsuperscriptBox["E", 
+      FractionBox["3", "2"], "full"], "(", "\[Tau]", ")"}]}], 
+   TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "29278138-107a-4997-9a35-898e8f64abf6"],
+ " to the finite part. The helper lowerRank computes this sum at order 3/2 \
+from its Fourier expansion in ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Tau]", "1"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"c4936573-1295-4395-8b84-77766e91f216"],
+ ". All remaining terms of the expansion oscillate in ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3c3ecdae-fb44-4a32-8ca0-4b529a188fcc"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "3"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "74a4c43d-c982-42a2-a439-199f0054af1d"],
+ ". They are the massive tower."
+}], "Text",ExpressionUUID->"14585013-cb61-4d85-a5a9-1118345110b7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. From the tower to logarithms", "Section",ExpressionUUID->"f3553c81-be37-4e8b-b2d6-51f207c77f85"],
+
+Cell[TextData[{
+ "The massive tower companion writes the oscillating terms with the Bessel \
+profile b of order ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["s", "\[Prime]"], "\[LongEqual]", 
+    RowBox[{"1", "-", "s"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"66957764-a4e0-4faf-9438-f70dece2c49e"],
+ ". The member number ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "91ea96e8-00b9-4841-91f3-08649d8705bb"],
+ " of the tower has mass ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["d", "2"], " ", "\[Mu]"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"3a4a4535-0bab-4589-84a0-ee2fdc5ef039"],
+ ". That companion calls this number n. At ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", 
+    FractionBox["3", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"4e191b4c-1293-45e6-ae8c-5a01e41b5766"],
+ " the order is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", 
+    FractionBox["1", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"52b66683-9dcc-4dbc-8544-8ae09323a4d0"],
+ ", and the Bessel function becomes an exponential:"
+}], "Text",ExpressionUUID->"5c1d0f4c-f23e-4e7a-8b95-5b331546bf5a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"b", "[", 
+    RowBox[{"order_", ",", "mass_", ",", "norm_"}], "]"}], ":=", 
+   RowBox[{
+    SuperscriptBox[
+     RowBox[{"(", 
+      FractionBox["mass", "norm"], ")"}], 
+     RowBox[{"order", "/", "2"}]], " ", 
+    RowBox[{"BesselK", "[", 
+     RowBox[{"order", ",", 
+      RowBox[{"2", " ", "\[Pi]", " ", 
+       SqrtBox[
+        RowBox[{"mass", " ", "norm"}]]}]}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"b", "[", 
+    RowBox[{
+     RowBox[{"-", 
+      FractionBox["1", "2"]}], ",", 
+     RowBox[{
+      SuperscriptBox["d", "2"], " ", "\[Mu]"}], ",", "u"}], "]"}], ",", 
+   RowBox[{
+    RowBox[{"\[Mu]", ">", "0"}], "&&", 
+    RowBox[{"u", ">", "0"}], "&&", 
+    RowBox[{"d", ">", "0"}]}]}], "]"}]}], "Input",
+ CellLabel->"In[9]:=",ExpressionUUID->"4b911088-d342-4ea8-b1c7-e631b83af371"],
+
+Cell[BoxData[
+ FractionBox[
+  SuperscriptBox["\[ExponentialE]", 
+   RowBox[{
+    RowBox[{"-", "2"}], " ", "d", " ", "\[Pi]", " ", 
+    SqrtBox[
+     RowBox[{"u", " ", "\[Mu]"}]]}]], 
+  RowBox[{"2", " ", "d", " ", 
+   SqrtBox["\[Mu]"]}]]], "Output",
+ CellLabel->"Out[9]=",ExpressionUUID->"98e00df7-5feb-4baa-ac0f-63789254ad5b"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The member number ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "bb3a1bdb-0889-44b6-aaba-fce1e9ead097"],
+ " is the power ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "8cb701ed-7263-4513-9bbf-8296ad915695"],
+ " of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"exp", "(", 
+    RowBox[{"-", 
+     RowBox[{"2", " ", "\[Pi]", " ", 
+      SqrtBox[
+       RowBox[{"\[Mu]", " ", "u"}]]}]}], ")"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"e85c6743-7ca8-44cc-ba31-2c8319d4c430"],
+ ", divided by ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3ca1fc74-d63a-4728-9d24-e15f1d4e6d48"],
+ ". The sum over the members, with their phases, is therefore the series of a \
+logarithm:"
+}], "Text",ExpressionUUID->"4f97deca-dd1a-4850-ab0d-a87885caa230"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Series", "[", 
+  RowBox[{
+   RowBox[{"-", 
+    RowBox[{"Log", "[", 
+     RowBox[{"1", "-", "z"}], "]"}]}], ",", 
+   RowBox[{"{", 
+    RowBox[{"z", ",", "0", ",", "4"}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[10]:=",ExpressionUUID->"8a6f2ec2-1daa-4823-a6ce-2050923a2aa1"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"z", "+", 
+   FractionBox[
+    SuperscriptBox["z", "2"], "2"], "+", 
+   FractionBox[
+    SuperscriptBox["z", "3"], "3"], "+", 
+   FractionBox[
+    SuperscriptBox["z", "4"], "4"], "+", 
+   InterpretationBox[
+    SuperscriptBox[
+     RowBox[{"O", "[", "z", "]"}], "5"],
+    SeriesData[z, 0, {}, 1, 5, 1],
+    Editable->False]}],
+  SeriesData[z, 0, {1, 1/2, 1/3, 1/4}, 1, 5, 1],
+  Editable->False]], "Output",
+ CellLabel->"Out[10]=",ExpressionUUID->"ae7a9797-f40b-4ca4-a74c-82b13908c780"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Here ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"z", "\[LongEqual]", 
+    RowBox[{"exp", "(", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"2", " ", "\[Pi]", " ", "A"}]}], "+", 
+      RowBox[{"2", " ", "\[Pi]", " ", "i", " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"p", " ", 
+          SubscriptBox["x", "2"]}], "+", 
+         RowBox[{"r", " ", 
+          SubscriptBox["x", "3"]}]}], ")"}]}]}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"db5aab8d-e1f6-43c3-ba32-e95718041b6a"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"A", "\[LongEqual]", 
+    SqrtBox[
+     RowBox[{"\[Mu]", " ", "u"}]]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"4baf5c23-dba2-4d16-89ca-c4448ee11fb0"],
+ ", with ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"u", "\[LongEqual]", 
+    FractionBox[
+     SuperscriptBox[
+      TemplateBox[{
+        RowBox[{"p", "+", 
+          RowBox[{"r", " ", "\[Tau]"}]}]},
+       "Abs"], "2"], 
+     SubscriptBox["\[Tau]", "2"]]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"22e45bd5-850b-427d-b856-8974ff118e5f"],
+ " as in the other companions. In the coordinates the norm is"
+}], "Text",ExpressionUUID->"b614784d-d581-477f-9cce-7fb404eec159"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"aNorm", "[", 
+  RowBox[{"\[Mu]", ",", "\[Tau]1", ",", "\[Tau]2", ",", "p", ",", "r"}], 
+  "]"}]], "Input",
+ CellLabel->"In[11]:=",ExpressionUUID->"47e67231-1b9c-47fc-8c72-8d8c524bc3ce"],
+
+Cell[BoxData[
+ RowBox[{
+  SqrtBox[
+   FractionBox["\[Mu]", 
+    SubscriptBox["\[Tau]", "2"]]], " ", 
+  RowBox[{"Abs", "[", 
+   RowBox[{"p", "+", 
+    RowBox[{"r", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       SubscriptBox["\[Tau]", "1"], "+", 
+       RowBox[{"\[ImaginaryI]", " ", 
+        SubscriptBox["\[Tau]", "2"]}]}], ")"}]}]}], "]"}]}]], "Output",
+ CellLabel->"Out[11]=",ExpressionUUID->"816f7b1b-2af0-4f02-a3ce-3cb9fc3396a8"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The finite part therefore has three contributions: the SL(2) lattice sum, \
+the constant of section 1 and the logarithms. This is the formula displayed \
+at the start. The helper fpParts returns the three contributions in this \
+order, with the sum over ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    RowBox[{"p", ",", "r"}], ")"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"2281b10d-b15c-4470-85a8-db328724b4ab"],
+ " cut off at a square. Enter the coordinates in the order ",
+ Cell[BoxData[
+  FormBox["\[Mu]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "20de4093-53b9-4495-9242-692b0ecf0813"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Tau]", "1"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"e1ef80fd-69fe-44bf-9965-92b9e5fed7f0"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["\[Tau]", "2"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"c8e28390-2453-43f1-8ac3-41638ca5d656"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "ccced2cb-95f2-4c6f-b804-254696c9f1de"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "3"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4bd3e47e-8bb3-433b-915a-eb0e853247d1"],
+ "."
+}], "Text",ExpressionUUID->"e982f63a-090f-48d6-8bc2-abcac8863f5d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"example", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     FractionBox["13", "10"], ",", 
+     FractionBox["1", "5"], ",", 
+     FractionBox["9", "10"], ",", 
+     FractionBox["17", "100"], ",", 
+     FractionBox["31", "100"]}], "}"}]}], ";", 
+  RowBox[{"N", "[", 
+   RowBox[{
+    RowBox[{"fpParts", "[", 
+     RowBox[{
+      RowBox[{"Sequence", "@@", "example"}], ",", "8"}], "]"}], ",", "12"}], 
+   "]"}]}]], "Input",
+ CellLabel->"In[12]:=",ExpressionUUID->"06ceea27-ee10-4500-b264-a39f8980e534"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"10.28069349179820974551997744492571930606`12.", ",", 
+   RowBox[{"-", "6.41185350588017164288484323720333240888`12."}], ",", 
+   RowBox[{"-", "0.00093933153114798165571166179845841686`12."}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[12]=",ExpressionUUID->"c14b7af5-2331-4a1e-b6b0-c43a8ae509cf"]
+}, Open  ]],
+
+Cell[TextData[{
+ "These coordinates are chosen for the example. The logarithms contribute \
+little here, because each term is of size ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"exp", "(", 
+    RowBox[{"-", 
+     RowBox[{"2", " ", "\[Pi]", " ", "A"}]}], ")"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"17c22e57-f321-49b9-875e-712bfe4491b9"],
+ " and the smallest ",
+ Cell[BoxData[
+  FormBox["A", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "ba6f4449-53e6-4ad2-91cd-99596677730a"],
+ " is about 1.2. They grow when the mass is lowered. With ",
+ Cell[BoxData[
+  FormBox["\[Mu]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "8db1ed60-2241-4124-9143-64035b4acd8d"],
+ " = 1/5 and the other coordinates unchanged:"
+}], "Text",ExpressionUUID->"c4cedf3e-59ca-466f-8da8-02c920e15018"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"N", "[", 
+  RowBox[{
+   RowBox[{"fpParts", "[", 
+    RowBox[{
+     FractionBox["1", "5"], ",", 
+     FractionBox["1", "5"], ",", 
+     FractionBox["9", "10"], ",", 
+     FractionBox["17", "100"], ",", 
+     FractionBox["31", "100"], ",", "8"}], "]"}], ",", "12"}], "]"}]], "Input",\
+
+ CellLabel->"In[13]:=",ExpressionUUID->"0f0e71b7-cb54-460e-a289-726fcaa5cd5e"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "4.03241974830349354576776929963391127678`12.", ",", 
+   "1.42873311802305795392110812799838477999`12.", ",", 
+   RowBox[{"-", "0.01026681469600670726018074603590509728`12."}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[13]=",ExpressionUUID->"53f6699c-86fc-4d77-842b-e67a8baa961b"]
+}, Open  ]],
+
+Cell["Compare cutoffs to see the sum settle.", "Text",ExpressionUUID->"c59aa0c9-eece-4abc-b37d-f3420876b797"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"Table", "[", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"cut", ",", 
+      RowBox[{"N", "[", 
+       RowBox[{
+        RowBox[{"fpLog", "[", 
+         RowBox[{
+          RowBox[{"Sequence", "@@", "example"}], ",", "cut"}], "]"}], ",", 
+        "12"}], "]"}]}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"cut", ",", 
+      RowBox[{"{", 
+       RowBox[{"3", ",", "5", ",", "8"}], "}"}]}], "}"}]}], "]"}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, TableHeadings -> {None, {"cutoff", "finite part"}}]]]], "Input",\
+
+ CellLabel->"In[14]:=",ExpressionUUID->"693c0330-7d3d-440f-bdea-dce809f284a2"],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      TagBox["\<\"cutoff\"\>",
+       HoldForm], 
+      TagBox["\<\"finite part\"\>",
+       HoldForm]},
+     {"3", "3.86790065076501500920136718256147396039`12."},
+     {"5", "3.8679006543868345408487571202337221089`12."},
+     {"8", "3.86790065438689012097942254592392848032`12."}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {{False}}, "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {None, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {None, {"cutoff", "finite part"}}]]]], "Output",
+ CellLabel->"Out[14]=",ExpressionUUID->"83be7f95-3c08-4b53-9600-24891aa55f83"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Expanding the logarithms gives a Fourier series in ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "8363a79a-546b-4316-ae39-45e9d30b9111"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["x", "3"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "588581d2-c489-49ec-865c-9b2cb67c6917"],
+ ". The term number ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "7acca042-632d-4e94-be4d-df25eaa1f6d9"],
+ " of the logarithm at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    RowBox[{"p", ",", "r"}], ")"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"439cfbdc-15b5-41e0-9a89-cb484b55cbf5"],
+ " has the frequency ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"P", ",", "R"}], ")"}], "\[LongEqual]", 
+    RowBox[{"d", " ", 
+     RowBox[{"(", 
+      RowBox[{"p", ",", "r"}], ")"}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"82fb7c2a-0a3d-4318-92fe-bb2faab67014"],
+ ". So the frequency (2, 4) receives the term ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3c439c94-42f0-4f9d-9761-a95aaf83a5a8"],
+ " = 1 of (2, 4) and the term ",
+ Cell[BoxData[
+  FormBox["d", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "84792269-c273-4bea-9393-c437d0b34ef2"],
+ " = 2 of (1, 2), and the same from the opposite signs. The next cell adds \
+these contributions and compares with a closed form."
+}], "Text",ExpressionUUID->"7e7dad07-fe55-4999-9f97-b2db01142a11"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"frequency", "=", 
+   RowBox[{"{", 
+    RowBox[{"2", ",", "4"}], "}"}]}], ";", 
+  RowBox[{"gcd", "=", 
+   RowBox[{"GCD", "@@", 
+    RowBox[{"Abs", "[", "frequency", "]"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"fromDivisors", "=", 
+   RowBox[{"Total", "[", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      FractionBox[
+       RowBox[{"2", " ", 
+        RowBox[{"(", 
+         RowBox[{"2", " ", "\[Pi]"}], ")"}], " ", 
+        RowBox[{"Exp", "[", 
+         RowBox[{
+          RowBox[{"-", "2"}], " ", "\[Pi]", " ", "d", " ", 
+          RowBox[{"aNorm", "[", 
+           RowBox[{
+            RowBox[{"Sequence", "@@", 
+             RowBox[{"example", "\[LeftDoubleBracket]", 
+              RowBox[{"1", ";;", "3"}], "\[RightDoubleBracket]"}]}], ",", 
+            RowBox[{"Sequence", "@@", 
+             FractionBox["frequency", "d"]}]}], "]"}]}], "]"}]}], "d"], ",", 
+      RowBox[{"{", 
+       RowBox[{"d", ",", 
+        RowBox[{"Divisors", "[", "gcd", "]"}]}], "}"}]}], "]"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"closedForm", "=", 
+   RowBox[{"4", " ", "\[Pi]", " ", 
+    RowBox[{"DivisorSigma", "[", 
+     RowBox[{
+      RowBox[{"-", "1"}], ",", "gcd"}], "]"}], " ", 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "2"}], " ", "\[Pi]", " ", 
+      RowBox[{"aNorm", "[", 
+       RowBox[{
+        RowBox[{"Sequence", "@@", 
+         RowBox[{"example", "\[LeftDoubleBracket]", 
+          RowBox[{"1", ";;", "3"}], "\[RightDoubleBracket]"}]}], ",", 
+        RowBox[{"Sequence", "@@", "frequency"}]}], "]"}]}], "]"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{"N", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"fromDivisors", ",", "closedForm"}], "}"}], ",", "12"}], 
+  "]"}]}], "Input",
+ CellLabel->"In[15]:=",ExpressionUUID->"cb2493d4-bd6d-410c-953a-9f3321e3a9f5"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "2.080846264498482885462468`12.*^-14", ",", 
+   "2.080846264498482885462468`12.*^-14"}], "}"}]], "Output",
+ CellLabel->"Out[15]=",ExpressionUUID->"2cf511a1-81d6-4dfa-a2de-26c91fe0f7d3"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The two numbers agree, because ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"d", " ", 
+     SubscriptBox["A", 
+      RowBox[{"p", ",", "r"}]]}], "\[LongEqual]", 
+    SubscriptBox["A", 
+     RowBox[{"P", ",", "R"}]]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"fc69b0a4-e531-4e17-883f-08cf4501dd98"],
+ ": all contributions carry the same exponential. This can be written as:"
+}], "Text",ExpressionUUID->"d0867a11-d4bb-499a-b20a-5fff46e9deb6"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{"c", "(", 
+    RowBox[{"P", ",", "R"}], ")"}], "\[LongEqual]", 
+   RowBox[{"4", " ", "\[Pi]", " ", 
+    RowBox[{
+     SubscriptBox["\[Sigma]", 
+      RowBox[{"-", "1"}]], "(", 
+     RowBox[{"gcd", "(", 
+      RowBox[{
+       TemplateBox[{"P"},
+        "Abs"], ",", 
+       TemplateBox[{"R"},
+        "Abs"]}], ")"}], ")"}], " ", 
+    RowBox[{"exp", "(", 
+     RowBox[{"-", 
+      RowBox[{"2", " ", "\[Pi]", " ", 
+       SubscriptBox["A", 
+        RowBox[{"P", ",", "R"}]]}]}], ")"}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"4db892f8-f2b2-4316-\
+97b8-ea6c2b6a4a1a"],
+
+Cell[TextData[{
+ "The massive tower companion finds the weight ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"2", " ", 
+    RowBox[{
+     SubscriptBox["\[Sigma]", 
+      RowBox[{"2", " ", 
+       SuperscriptBox["s", "\[Prime]"]}]], "(", "g", ")"}]}], 
+   TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "560a7c9d-12ca-4552-8b7e-3cbfeb7e502a"],
+ " for the same frequency. Here ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["s", "\[Prime]"], "\[LongEqual]", 
+    RowBox[{"-", 
+     FractionBox["1", "2"]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"d8ccf927-5999-4651-903f-1fbcd0a60299"],
+ ", and the weight is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"2", " ", 
+    RowBox[{
+     SubscriptBox["\[Sigma]", 
+      RowBox[{"-", "1"}]], "(", "g", ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"3984b28e-087d-489e-8635-2a7255030fb5"],
+ ", times ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"2", " ", "\[Pi]"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"e53b5797-a9f3-4527-bc69-c9f5a8a4447b"],
+ " from the exponential profile."
+}], "Text",ExpressionUUID->"34786a2b-8900-473f-b75b-5d05b43a8c71"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3. The finite part as a determinant", "Section",ExpressionUUID->"880382d0-a6ab-4caf-950a-e8f7e797fc1c"],
+
+Cell[TextData[{
+ "The lattice sum can be written with a symmetric matrix ",
+ Cell[BoxData[
+  FormBox["Q", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3700681f-c37d-4fb0-97e3-477eece9033a"],
+ ":"
+}], "Text",ExpressionUUID->"50cfca29-9ded-4702-9056-d6e210541df0"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    SubscriptBox["E", "Q"], "(", "s", ")"}], "\[LongEqual]", 
+   RowBox[{
+    UnderscriptBox["\[Sum]", 
+     RowBox[{"m", "\[Element]", 
+      RowBox[{
+       SuperscriptBox["\[DoubleStruckCapitalZ]", "3"], "\[Backslash]", 
+       RowBox[{"{", "0", "}"}]}]}]], 
+    SuperscriptBox[
+     RowBox[{"(", 
+      RowBox[{"m", "\[CenterDot]", "Q", "\[CenterDot]", "m"}], ")"}], 
+     RowBox[{"-", "s"}]]}]}], TraditionalForm]], "DisplayFormula",ExpressionUU\
+ID->"bb467665-9bf4-4e2f-a199-19a425ca6f0e"],
+
+Cell[TextData[{
+ "For the lattice Eisenstein series ",
+ Cell[BoxData[
+  FormBox["Q", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "8c062004-5ac5-4bb0-8d83-de07f5f8bf60"],
+ " is ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{"g", " ", 
+      SuperscriptBox["g", "\[Transpose]"]}], ")"}], 
+    RowBox[{"-", "1"}]], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f4d3921d-a5b3-491b-a7c1-efefc0c842a0"],
+ ", with ",
+ Cell[BoxData[
+  FormBox["g", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "947786d0-9873-49ec-8822-5af6f5d77b7c"],
+ " the matrix of the geometry companion. Its determinant is one."
+}], "Text",ExpressionUUID->"e2aaf78b-df3e-4a54-a864-1011c2fe6113"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"g", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        SuperscriptBox["\[Mu]", 
+         RowBox[{"1", "/", "6"}]], " ", 
+        SqrtBox["\[Tau]2"]}], ",", 
+       FractionBox[
+        RowBox[{
+         SuperscriptBox["\[Mu]", 
+          RowBox[{"1", "/", "6"}]], " ", "\[Tau]1"}], 
+        SqrtBox["\[Tau]2"]], ",", 
+       RowBox[{
+        SuperscriptBox["\[Mu]", 
+         RowBox[{
+          RowBox[{"-", "1"}], "/", "3"}]], " ", "x3"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", 
+       FractionBox[
+        SuperscriptBox["\[Mu]", 
+         RowBox[{"1", "/", "6"}]], 
+        SqrtBox["\[Tau]2"]], ",", 
+       RowBox[{
+        SuperscriptBox["\[Mu]", 
+         RowBox[{
+          RowBox[{"-", "1"}], "/", "3"}]], " ", "x2"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", 
+       SuperscriptBox["\[Mu]", 
+        RowBox[{
+         RowBox[{"-", "1"}], "/", "3"}]]}], "}"}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"qMatrix", "=", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     TemplateBox[{
+       RowBox[{"(", 
+         RowBox[{"g", ".", 
+           TemplateBox[{"g"}, "Transpose", SyntaxForm -> SuperscriptBox]}], 
+         ")"}]},
+      "Inverse"], ",", 
+     RowBox[{
+      RowBox[{"\[Mu]", ">", "0"}], "&&", 
+      RowBox[{"\[Tau]2", ">", "0"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"{", 
+  RowBox[{
+   TagBox["qMatrix",
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", 
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{"Det", "[", "qMatrix", "]"}], "]"}]}], "}"}]}], "Input",
+ CellLabel->"In[16]:=",ExpressionUUID->"b6119460-1446-41da-88ea-35011580aa9e"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {
+        FractionBox["1", 
+         RowBox[{
+          SuperscriptBox["\[Mu]", 
+           RowBox[{"1", "/", "3"}]], " ", 
+          SubscriptBox["\[Tau]", "2"]}]], 
+        RowBox[{"-", 
+         FractionBox[
+          SubscriptBox["\[Tau]", "1"], 
+          RowBox[{
+           SuperscriptBox["\[Mu]", 
+            RowBox[{"1", "/", "3"}]], " ", 
+           SubscriptBox["\[Tau]", "2"]}]]}], 
+        FractionBox[
+         RowBox[{
+          RowBox[{"-", 
+           SubscriptBox["x", "3"]}], "+", 
+          RowBox[{
+           SubscriptBox["x", "2"], " ", 
+           SubscriptBox["\[Tau]", "1"]}]}], 
+         RowBox[{
+          SuperscriptBox["\[Mu]", 
+           RowBox[{"1", "/", "3"}]], " ", 
+          SubscriptBox["\[Tau]", "2"]}]]},
+       {
+        RowBox[{"-", 
+         FractionBox[
+          SubscriptBox["\[Tau]", "1"], 
+          RowBox[{
+           SuperscriptBox["\[Mu]", 
+            RowBox[{"1", "/", "3"}]], " ", 
+           SubscriptBox["\[Tau]", "2"]}]]}], 
+        FractionBox[
+         RowBox[{
+          SubsuperscriptBox["\[Tau]", "1", "2"], "+", 
+          SubsuperscriptBox["\[Tau]", "2", "2"]}], 
+         RowBox[{
+          SuperscriptBox["\[Mu]", 
+           RowBox[{"1", "/", "3"}]], " ", 
+          SubscriptBox["\[Tau]", "2"]}]], 
+        FractionBox[
+         RowBox[{
+          RowBox[{
+           SubscriptBox["x", "3"], " ", 
+           SubscriptBox["\[Tau]", "1"]}], "-", 
+          RowBox[{
+           SubscriptBox["x", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SubsuperscriptBox["\[Tau]", "1", "2"], "+", 
+             SubsuperscriptBox["\[Tau]", "2", "2"]}], ")"}]}]}], 
+         RowBox[{
+          SuperscriptBox["\[Mu]", 
+           RowBox[{"1", "/", "3"}]], " ", 
+          SubscriptBox["\[Tau]", "2"]}]]},
+       {
+        FractionBox[
+         RowBox[{
+          RowBox[{"-", 
+           SubscriptBox["x", "3"]}], "+", 
+          RowBox[{
+           SubscriptBox["x", "2"], " ", 
+           SubscriptBox["\[Tau]", "1"]}]}], 
+         RowBox[{
+          SuperscriptBox["\[Mu]", 
+           RowBox[{"1", "/", "3"}]], " ", 
+          SubscriptBox["\[Tau]", "2"]}]], 
+        FractionBox[
+         RowBox[{
+          RowBox[{
+           SubscriptBox["x", "3"], " ", 
+           SubscriptBox["\[Tau]", "1"]}], "-", 
+          RowBox[{
+           SubscriptBox["x", "2"], " ", 
+           RowBox[{"(", 
+            RowBox[{
+             SubsuperscriptBox["\[Tau]", "1", "2"], "+", 
+             SubsuperscriptBox["\[Tau]", "2", "2"]}], ")"}]}]}], 
+         RowBox[{
+          SuperscriptBox["\[Mu]", 
+           RowBox[{"1", "/", "3"}]], " ", 
+          SubscriptBox["\[Tau]", "2"]}]], 
+        FractionBox[
+         RowBox[{
+          SuperscriptBox[
+           RowBox[{"(", 
+            RowBox[{
+             SubscriptBox["x", "3"], "-", 
+             RowBox[{
+              SubscriptBox["x", "2"], " ", 
+              SubscriptBox["\[Tau]", "1"]}]}], ")"}], "2"], "+", 
+          RowBox[{"\[Mu]", " ", 
+           SubscriptBox["\[Tau]", "2"]}], "+", 
+          RowBox[{
+           SubsuperscriptBox["x", "2", "2"], " ", 
+           SubsuperscriptBox["\[Tau]", "2", "2"]}]}], 
+         RowBox[{
+          SuperscriptBox["\[Mu]", 
+           RowBox[{"1", "/", "3"}]], " ", 
+          SubscriptBox["\[Tau]", "2"]}]]}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", "1"}], "}"}]], "Output",
+ CellLabel->"Out[16]=",ExpressionUUID->"17471c8b-6503-4015-9faf-e6c0747280aa"]
+}, Open  ]],
+
+Cell[TextData[{
+ "A lattice sum of this kind has the value ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["E", "Q"], "(", "0", ")"}], "\[LongEqual]", 
+    RowBox[{"-", "1"}]}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f5462568-6b56-4467-a6bf-7ff315ecec16"],
+ " at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", "0"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"73546dee-5d36-49c6-bdfc-c3c25919ff39"],
+ ". Its functional equation relates ",
+ Cell[BoxData[
+  FormBox["s", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "0ed75350-12cc-4b0e-915f-b2398b138ca4"],
+ " near 3/2 for ",
+ Cell[BoxData[
+  FormBox["Q", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "10ffc141-dddd-4f1d-97f3-ad164cfbb442"],
+ " to ",
+ Cell[BoxData[
+  FormBox["s", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3699c736-5e06-4fb3-8e7d-d5554223f4cd"],
+ " near 0 for the inverse matrix. For determinant one this turns the finite \
+part into a derivative at zero:"
+}], "Text",ExpressionUUID->"c20c1744-6538-478e-b09e-d11e1f510b88"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"FP", "\[LongEqual]", 
+   RowBox[{"2", " ", "\[Pi]", " ", 
+    RowBox[{"[", 
+     RowBox[{
+      RowBox[{
+       SuperscriptBox[
+        SubscriptBox["E", 
+         SuperscriptBox["Q", 
+          RowBox[{"-", "1"}]]], "\[Prime]"], "(", "0", ")"}], "+", 
+      RowBox[{"2", " ", "\[Gamma]"}], "-", "2", "+", 
+      RowBox[{"2", " ", "log", 
+       RowBox[{"(", 
+        RowBox[{"2", " ", "\[Pi]"}], ")"}]}]}], "]"}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"2e373121-23e8-49d2-\
+b917-b077aa733f05"],
+
+Cell["\<\
+This formula is derived for this notebook from the functional equation. It is \
+not an equation of the paper.\
+\>", "Text",ExpressionUUID->"c3e1c166-e314-450a-92a1-9f869b30d99d"],
+
+Cell[TextData[{
+ "The derivative has a physical meaning. On a flat three-torus the Laplace \
+operator has the eigenvalues ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"m", "\[CenterDot]", 
+    SuperscriptBox["Q", 
+     RowBox[{"-", "1"}]], "\[CenterDot]", "m"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"0ba39aec-d11d-4307-9a37-2e2f27b24370"],
+ ", up to a factor ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{"2", " ", "\[Pi]"}], ")"}], "2"], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"0f6a5263-3cf4-4482-a1b9-89146e9b4ace"],
+ " that only adds a constant. So ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", 
+    RowBox[{
+     SuperscriptBox[
+      SubscriptBox["E", 
+       SuperscriptBox["Q", 
+        RowBox[{"-", "1"}]]], "\[Prime]"], "(", "0", ")"}]}], 
+   TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "17673c21-9f5e-4007-bee2-a202b561da63"],
+ " is the logarithm of its determinant in zeta regularization, with the zero \
+mode left out. The partition function of a free massless scalar field on that \
+torus is this determinant to the power ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", 
+    FractionBox["1", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"e8acb29d-28b8-42a4-9946-14a1d1852918"],
+ ". Up to a constant, the finite part is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"4", " ", "\[Pi]"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"4718c149-c59f-4a49-a914-6f4e502ec8bd"],
+ " times the logarithm of that partition function."
+}], "Text",ExpressionUUID->"d74a2bae-a92b-486f-b3b7-f48be2f8c9e6"],
+
+Cell["\<\
+The helper zetaPrime computes the derivative from two sums that converge \
+exponentially, one over the lattice and one over its dual. For determinant \
+one,\
+\>", "Text",ExpressionUUID->"04258da5-981b-4ca1-afce-6597b25ad8d0"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    SuperscriptBox[
+     SubscriptBox["E", "Q"], "\[Prime]"], "(", "0", ")"}], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     UnderscriptBox["\[Sum]", 
+      RowBox[{"m", "\[NotEqual]", "0"}]], 
+     RowBox[{"\[CapitalGamma]", "(", 
+      RowBox[{"0", ",", 
+       RowBox[{"\[Pi]", " ", 
+        RowBox[{"m", "\[CenterDot]", "Q", "\[CenterDot]", "m"}]}]}], ")"}]}], 
+    "+", 
+    RowBox[{
+     UnderscriptBox["\[Sum]", 
+      RowBox[{"m", "\[NotEqual]", "0"}]], 
+     FractionBox[
+      RowBox[{"\[CapitalGamma]", "(", 
+       RowBox[{
+        FractionBox["3", "2"], ",", 
+        RowBox[{"\[Pi]", " ", 
+         RowBox[{"m", "\[CenterDot]", 
+          SuperscriptBox["Q", 
+           RowBox[{"-", "1"}]], "\[CenterDot]", "m"}]}]}], ")"}], 
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"\[Pi]", " ", 
+         RowBox[{"m", "\[CenterDot]", 
+          SuperscriptBox["Q", 
+           RowBox[{"-", "1"}]], "\[CenterDot]", "m"}]}], ")"}], 
+       RowBox[{"3", "/", "2"}]]]}], "-", 
+    FractionBox["2", "3"], "-", 
+    RowBox[{"log", " ", "\[Pi]"}], "-", "\[Gamma]"}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"0e4992d6-9b95-4fb7-\
+ae7e-3776495cbe40"],
+
+Cell[TextData[{
+ "where ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[CapitalGamma]", "(", 
+    RowBox[{"a", ",", "x"}], ")"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0be46369-d522-4508-9ae5-1e130e5da023"],
+ " is the incomplete Gamma function. Physicists know this way of splitting a \
+lattice sum as Ewald summation. For a general positive matrix the helper \
+first divides ",
+ Cell[BoxData[
+  FormBox["Q", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "734e8884-c530-465c-8653-0137e8eea16f"],
+ " by ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"c", "\[LongEqual]", 
+    SuperscriptBox[
+     RowBox[{"(", 
+      RowBox[{"det", " ", "Q"}], ")"}], 
+     RowBox[{"1", "/", "3"}]]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"c71a9805-9ebc-4d90-8b8d-4e9474411b48"],
+ " and then adds ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"log", " ", "c"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"152c219a-e537-4b46-a9bf-c8da8e345682"],
+ ", since ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["E", 
+      RowBox[{"c", " ", "Q"}]], "(", "s", ")"}], "\[LongEqual]", 
+    RowBox[{
+     SuperscriptBox["c", 
+      RowBox[{"-", "s"}]], " ", 
+     RowBox[{
+      SubscriptBox["E", "Q"], "(", "s", ")"}]}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"63a0acf7-be22-466f-9fca-f1cc7215628c"],
+ "."
+}], "Text",ExpressionUUID->"349fdc9c-6ce5-4e60-bd7e-bde68d3ebb2c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"qExample", "=", 
+   RowBox[{"qMatrix", "/.", "\[VeryThinSpace]", 
+    RowBox[{"Thread", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+       "\[Mu]", ",", "\[Tau]1", ",", "\[Tau]2", ",", "x2", ",", "x3"}], "}"}],
+       "\[Rule]", "example"}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"bridge", "=", 
+   RowBox[{"2", " ", "\[Pi]", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"zetaPrime", "[", 
+       RowBox[{
+        TemplateBox[{"qExample"},
+         "Inverse"], ",", "8"}], "]"}], "+", 
+      RowBox[{"2", " ", "EulerGamma"}], "-", "2", "+", 
+      RowBox[{"2", " ", 
+       RowBox[{"Log", "[", 
+        RowBox[{"2", " ", "\[Pi]"}], "]"}]}]}], ")"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"N", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"fpLog", "[", 
+      RowBox[{
+       RowBox[{"Sequence", "@@", "example"}], ",", "8"}], "]"}], ",", 
+     "bridge", ",", 
+     RowBox[{
+      RowBox[{"fpLog", "[", 
+       RowBox[{
+        RowBox[{"Sequence", "@@", "example"}], ",", "8"}], "]"}], "-", 
+      "bridge"}]}], "}"}], ",", "12"}], "]"}]}], "Input",
+ CellLabel->"In[17]:=",ExpressionUUID->"291c7822-90bf-4c01-967a-31a12ef9c184"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "3.86790065438689012097942254592392848032`12.", ",", 
+   "3.86790065438689012098182738920141822509`12.", ",", 
+   RowBox[{"-", "2.4048432774897447642260917553466190189`12.*^-21"}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[17]=",ExpressionUUID->"65e91605-e1f6-4ebc-94c4-d49f4c5ae9aa"]
+}, Open  ]],
+
+Cell["\<\
+The sum of logarithms and the derivative give the same finite part. The last \
+entry is their difference.\
+\>", "Text",ExpressionUUID->"f2948030-0aa2-4c91-b747-b9ec55701268"],
+
+Cell[TextData[{
+ "The rescaling can be tested on the cube, where ",
+ Cell[BoxData[
+  FormBox["Q", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "ea70c28c-4138-4f8d-a47f-73460c144d8c"],
+ " is the identity matrix. The paper normalizes the same matrix with a factor \
+",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{"2", " ", "\[Pi]"}], ")"}], "2"], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"30616840-8729-48da-afbd-c6ed3e80b28c"],
+ ". The two derivatives differ by the logarithm of that factor:"
+}], "Text",ExpressionUUID->"836486a1-3d2f-425d-a90a-0a83cca006ff"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"N", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"zetaPrime", "[", 
+      RowBox[{
+       RowBox[{"IdentityMatrix", "[", "3", "]"}], ",", "8"}], "]"}], ",", 
+     RowBox[{
+      RowBox[{"zetaPrime", "[", 
+       RowBox[{
+        RowBox[{"4", " ", 
+         SuperscriptBox["\[Pi]", "2"], " ", 
+         RowBox[{"IdentityMatrix", "[", "3", "]"}]}], ",", "8"}], "]"}], "-", 
+      
+      RowBox[{"Log", "[", 
+       RowBox[{"4", " ", 
+        SuperscriptBox["\[Pi]", "2"]}], "]"}]}]}], "}"}], ",", "12"}], 
+  "]"}]], "Input",
+ CellLabel->"In[18]:=",ExpressionUUID->"f67bee59-0b00-499a-941d-31db8fa26e10"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"-", "2.22190744485050757856692250490944197049`12."}], ",", 
+   RowBox[{"-", "2.22190744485050757856692250490944197049`12."}]}], 
+  "}"}]], "Output",
+ CellLabel->"Out[18]=",ExpressionUUID->"acae62a3-507c-4c12-b51f-e029547ef011"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. Seven spin structures without zero modes", "Section",ExpressionUUID->"59ce6d3f-51a9-4b11-8130-2cc7ecf2371a"],
+
+Cell[TextData[{
+ "A fermion on the three-torus needs a spin structure: a sign for the \
+translation around each of the three periods. Write ",
+ Cell[BoxData[
+  FormBox["\[CurlyEpsilon]", TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"59c0cd88-2da7-4a1b-a10e-e15ced62772c"],
+ " with entries 0 for periodic and 1 for antiperiodic, and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Alpha]", "\[LongEqual]", 
+    RowBox[{"\[CurlyEpsilon]", "/", "2"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"2ade8bf7-19c8-44dd-8626-03ea27503692"],
+ ". The momenta are shifted by ",
+ Cell[BoxData[
+  FormBox["\[Alpha]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "88dc8156-5d3a-449f-a13c-90b4b4616973"],
+ "."
+}], "Text",ExpressionUUID->"a9c296ca-97e5-48ef-a802-dd27e43740ac"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"epsilon", "=", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "0", ",", "0"}], "}"}]}], ";", 
+  RowBox[{"{", 
+   RowBox[{
+    FractionBox["epsilon", "2"], ",", 
+    SuperscriptBox[
+     RowBox[{"(", 
+      RowBox[{"-", "1"}], ")"}], "epsilon"]}], "}"}]}]], "Input",
+ CellLabel->"In[19]:=",ExpressionUUID->"f9fab87b-5ad2-47e5-bbc3-b403db0d02b8"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     FractionBox["1", "2"], ",", "0", ",", "0"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "1"}], ",", "1", ",", "1"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[19]=",ExpressionUUID->"904ec1b2-0455-4e12-8f4e-6c78d01e5001"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The squared momenta are ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"m", "+", "\[Alpha]"}], ")"}], "\[CenterDot]", "Q", "\[CenterDot]", 
+    RowBox[{"(", 
+     RowBox[{"m", "+", "\[Alpha]"}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"cf36d52e-3215-4184-b2bb-e233e5f77e00"],
+ ". Their zeta function is"
+}], "Text",ExpressionUUID->"aae7f885-a956-4704-b80a-d439ff82bfed"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    SubscriptBox["Z", "\[Alpha]"], "(", 
+    RowBox[{"Q", ";", "s"}], ")"}], "\[LongEqual]", 
+   RowBox[{
+    UnderscriptBox["\[Sum]", 
+     RowBox[{"m", "\[Element]", 
+      SuperscriptBox["\[DoubleStruckCapitalZ]", "3"]}]], 
+    SuperscriptBox[
+     RowBox[{"[", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"m", "+", "\[Alpha]"}], ")"}], "\[CenterDot]", "Q", "\[CenterDot]", 
+       RowBox[{"(", 
+        RowBox[{"m", "+", "\[Alpha]"}], ")"}]}], "]"}], 
+     RowBox[{"-", "s"}]]}]}], TraditionalForm]], "DisplayFormula",ExpressionUU\
+ID->"6c9579b0-a8b6-493f-8dc5-a058fe3bf803"],
+
+Cell[TextData[{
+ "It converges for ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"Re", " ", "s"}], ">", 
+    FractionBox["3", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0f4a1171-82e6-493e-af50-27aa958094bc"],
+ " and is continued to ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", "0"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"5f8c15ef-b6a3-4c17-a37c-3eaa79b58e62"],
+ ". For a Dirac fermion with two complex components the Dirac operator ",
+ Cell[BoxData[
+  FormBox["D", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3c50f9ba-6232-4b28-9f76-1061e789bb47"],
+ " satisfies ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["D", "\[Dagger]"], "D"}], "\[LongEqual]", 
+    RowBox[{"-", "\[CapitalDelta]"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"eb15223d-213f-40e1-9fdf-7bf46cda2a10"],
+ " on each component. The two components cancel the one half in ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"log", 
+     TemplateBox[{
+       RowBox[{"det", " ", "D"}]},
+      "Abs"]}], "\[LongEqual]", 
+    RowBox[{
+     FractionBox["1", "2"], " ", "log", " ", "det", 
+     RowBox[{"(", 
+      RowBox[{
+       SuperscriptBox["D", "\[Dagger]"], "D"}], ")"}]}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"3456bd8f-592f-42ae-8e09-26b24c689dec"],
+ ", so"
+}], "Text",ExpressionUUID->"ce7b6c88-2ec1-4429-8a0a-076e588bad77"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{"log", 
+    TemplateBox[{
+      RowBox[{"det", " ", "D"}]},
+     "Abs"]}], "\[LongEqual]", 
+   RowBox[{"-", 
+    SubscriptBox[
+     RowBox[{
+      SubscriptBox["\[PartialD]", "s"], 
+      RowBox[{
+       SubscriptBox["Z", "\[Alpha]"], "(", 
+       RowBox[{"Q", ";", "s"}], ")"}]}], 
+     RowBox[{"s", "\[LongEqual]", "0"}]]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"08749a97-0104-44d3-\
+b762-eaad2c735a5d"],
+
+Cell[TextData[{
+ "The sector ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[CurlyEpsilon]", "\[LongEqual]", 
+    RowBox[{"(", 
+     RowBox[{"0", ",", "0", ",", "0"}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"1079e241-61bc-48d3-ba6e-8741cd672891"],
+ " has a zero mode and is left out. The other seven are computed here."
+}], "Text",ExpressionUUID->"a88de1b8-c266-4dee-acd1-d42bf45d22bc"],
+
+Cell[TextData[{
+ "The shifted sum reduces to two ordinary lattice sums. The vectors of ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["\[DoubleStruckCapitalZ]", "3"], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"271b4418-61d1-4661-8707-2705e89750de"],
+ " that are even or congruent to ",
+ Cell[BoxData[
+  FormBox["\[CurlyEpsilon]", TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"c527169e-c006-4b7b-a141-2b109a511e83"],
+ " modulo 2 form a lattice of index four. A basis ",
+ Cell[BoxData[
+  FormBox["B", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "dbe15a4b-a520-4bbb-90dd-074306f0992b"],
+ " is obtained from ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"2", " ", "I"}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4a433328-0cb7-4b97-bc9a-1104b4cdcec5"],
+ " by replacing one column with ",
+ Cell[BoxData[
+  FormBox["\[CurlyEpsilon]", TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"19f32ff5-97c9-4e7b-a4ec-2605589af442"],
+ ":"
+}], "Text",ExpressionUUID->"54c9c625-10cc-48c8-8aab-6de16a093285"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"spinBasis", "[", "e_", "]"}], ":=", 
+   TemplateBox[{
+     RowBox[{"ReplacePart", "[", 
+       RowBox[{
+         RowBox[{"2", " ", 
+           RowBox[{"IdentityMatrix", "[", "3", "]"}]}], ",", 
+         RowBox[{
+           RowBox[{"First", "[", 
+             RowBox[{"FirstPosition", "[", 
+               RowBox[{"e", ",", "1"}], "]"}], "]"}], "\[Rule]", "e"}]}], 
+       "]"}]},
+    "Transpose"]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"{", 
+  RowBox[{
+   TagBox[
+    RowBox[{"spinBasis", "[", "epsilon", "]"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", 
+   RowBox[{"Abs", "[", 
+    RowBox[{"Det", "[", 
+     RowBox[{"spinBasis", "[", "epsilon", "]"}], "]"}], "]"}]}], 
+  "}"}]}], "Input",
+ CellLabel->"In[20]:=",ExpressionUUID->"f396786b-becb-4218-a37b-e7ba05adc37e"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   TagBox[
+    RowBox[{"(", "\[NoBreak]", GridBox[{
+       {"1", "0", "0"},
+       {"0", "2", "0"},
+       {"0", "0", "2"}
+      },
+      GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+      GridBoxSpacings->{"Columns" -> {
+          Offset[0.27999999999999997`], {
+           Offset[0.7]}, 
+          Offset[0.27999999999999997`]}, "Rows" -> {
+          Offset[0.2], {
+           Offset[0.4]}, 
+          Offset[0.2]}}], "\[NoBreak]", ")"}],
+    Function[BoxForm`e$, 
+     MatrixForm[BoxForm`e$]]], ",", "4"}], "}"}]], "Output",
+ CellLabel->"Out[20]=",ExpressionUUID->"2b3d9a02-24ce-4a6e-af25-a50190bb80da"]
+}, Open  ]],
+
+Cell["\<\
+Summing over this lattice and taking out the even vectors gives\
+\>", "Text",ExpressionUUID->"ce81e3a1-4dfc-476d-bd90-afb7156fdc95"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    SubscriptBox["Z", 
+     RowBox[{"\[CurlyEpsilon]", "/", "2"}]], "(", 
+    RowBox[{"Q", ";", "s"}], ")"}], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     SuperscriptBox["4", "s"], " ", 
+     RowBox[{
+      SubscriptBox["E", 
+       RowBox[{
+        SuperscriptBox["B", "\[Transpose]"], "Q", "B"}]], "(", "s", ")"}]}], "-", 
+    RowBox[{
+     SubscriptBox["E", "Q"], "(", "s", ")"}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"6061f367-f808-4c8a-\
+be7c-d0ac9e0de9c1"],
+
+Cell[TextData[{
+ "The next cell tests this identity at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", "8"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"699358d3-0936-4f1f-b15c-a66dc446fc47"],
+ ", where sums over a cube converge quickly. It uses a sheared torus."
+}], "Text",ExpressionUUID->"02356fb4-c401-40ce-9ca8-023c77af19f8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"shear", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", 
+       FractionBox["1", "3"], ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1", ",", 
+       FractionBox["1", "4"]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "1"}], "}"}]}], "}"}]}], ";", 
+  RowBox[{"qSheared", "=", 
+   RowBox[{
+    TemplateBox[{"shear"},
+     "Transpose"], ".", "shear"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"directSum", "[", 
+    RowBox[{"q_", ",", "shift_", ",", "s_", ",", "cut_"}], "]"}], ":=", 
+   RowBox[{"Total", "[", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"#1", "+", "shift"}], ")"}], ".", 
+          RowBox[{"N", "[", 
+           RowBox[{"q", ",", "30"}], "]"}], ".", 
+          RowBox[{"(", 
+           RowBox[{"#1", "+", "shift"}], ")"}]}], ")"}], 
+        RowBox[{"-", "s"}]], "&"}], ")"}], "/@", 
+     RowBox[{"Select", "[", 
+      RowBox[{
+       RowBox[{"Tuples", "[", 
+        RowBox[{
+         RowBox[{"Range", "[", 
+          RowBox[{
+           RowBox[{"-", "cut"}], ",", "cut"}], "]"}], ",", "3"}], "]"}], ",", 
+       
+       RowBox[{
+        RowBox[{
+         RowBox[{"#1", "+", "shift"}], "\[NotEqual]", 
+         RowBox[{"{", 
+          RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], "&"}]}], "]"}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"basis", "=", 
+     RowBox[{"spinBasis", "[", "epsilon", "]"}]}], "}"}], ",", 
+   RowBox[{"N", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"directSum", "[", 
+        RowBox[{"qSheared", ",", 
+         FractionBox["epsilon", "2"], ",", "8", ",", "10"}], "]"}], ",", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["4", "8"], " ", 
+         RowBox[{"directSum", "[", 
+          RowBox[{
+           RowBox[{
+            TemplateBox[{"basis"},
+             "Transpose"], ".", "qSheared", ".", "basis"}], ",", 
+           RowBox[{"{", 
+            RowBox[{"0", ",", "0", ",", "0"}], "}"}], ",", "8", ",", "10"}], 
+          "]"}]}], "-", 
+        RowBox[{"directSum", "[", 
+         RowBox[{"qSheared", ",", 
+          RowBox[{"{", 
+           RowBox[{"0", ",", "0", ",", "0"}], "}"}], ",", "8", ",", "10"}], 
+         "]"}]}]}], "}"}], ",", "12"}], "]"}]}], "]"}]}], "Input",
+ CellLabel->"In[21]:=",ExpressionUUID->"3dd1a272-595c-4d1b-8f96-f7c71716dd7d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "131074.1489555264606204968`12.", ",", "131074.1489555263447474105`12."}], 
+  "}"}]], "Output",
+ CellLabel->"Out[21]=",ExpressionUUID->"79d5dd5a-e15c-46a1-b1af-1a748f658b96"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Both sides agree. Now differentiate the identity at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", "0"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"747246fb-88f5-463a-b081-0f346ce19818"],
+ " and use ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["E", "Q"], "(", "0", ")"}], "\[LongEqual]", 
+    RowBox[{"-", "1"}]}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "d05d5bc9-bf12-425a-8eba-53a6acbacd41"],
+ ":"
+}], "Text",ExpressionUUID->"8d90851c-8397-4153-b6ae-e62a9a0ecf96"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   TemplateBox[{
+     RowBox[{"det", " ", "D"}]},
+    "Abs"], "\[LongEqual]", 
+   RowBox[{"4", " ", "exp", 
+    RowBox[{"[", 
+     RowBox[{
+      RowBox[{
+       SuperscriptBox[
+        SubscriptBox["E", "Q"], "\[Prime]"], "(", "0", ")"}], "-", 
+      RowBox[{
+       SuperscriptBox[
+        SubscriptBox["E", 
+         RowBox[{
+          SuperscriptBox["B", "\[Transpose]"], "Q", "B"}]], "\[Prime]"], "(", 
+       "0", ")"}]}], "]"}]}]}], TraditionalForm]], "DisplayFormula",Expression\
+UUID->"0d2ba2f9-eb61-443b-86bf-437b325c0ff2"],
+
+Cell[TextData[{
+ "Only the magnitude is obtained. The phase of the determinant needs more \
+than this spectrum. The magnitudes do not change when ",
+ Cell[BoxData[
+  FormBox["Q", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "56d8669e-e527-4afd-a92c-19fef54a0958"],
+ " is multiplied by a number, so the cube can be entered as the identity \
+matrix. The table lists the seven sectors for the cube and for the sheared \
+torus."
+}], "Text",ExpressionUUID->"bb7879f7-175f-4a17-8cae-4fd99f7db641"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"spinMagnitude", "[", 
+    RowBox[{"q_", ",", "e_", ",", "cut_"}], "]"}], ":=", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"basis", "=", 
+       RowBox[{"spinBasis", "[", "e", "]"}]}], "}"}], ",", 
+     RowBox[{"4", " ", 
+      RowBox[{"Exp", "[", 
+       RowBox[{
+        RowBox[{"zetaPrime", "[", 
+         RowBox[{"q", ",", "cut"}], "]"}], "-", 
+        RowBox[{"zetaPrime", "[", 
+         RowBox[{
+          RowBox[{
+           TemplateBox[{"basis"},
+            "Transpose"], ".", "q", ".", "basis"}], ",", "cut"}], "]"}]}], 
+       "]"}]}]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"sectors", "=", 
+   RowBox[{"DeleteCases", "[", 
+    RowBox[{
+     RowBox[{"Tuples", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", "1"}], "}"}], ",", "3"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "0", ",", "0"}], "}"}]}], "]"}]}], ";", 
+  RowBox[{"spinCutoff", "=", "8"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"cubic", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"spinMagnitude", "[", 
+       RowBox[{
+        RowBox[{"IdentityMatrix", "[", "3", "]"}], ",", "#1", ",", 
+        "spinCutoff"}], "]"}], "&"}], ")"}], "/@", "sectors"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"sheared", "=", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"spinMagnitude", "[", 
+       RowBox[{"qSheared", ",", "#1", ",", "spinCutoff"}], "]"}], "&"}], 
+     ")"}], "/@", "sectors"}]}], ";"}], "\[IndentingNewLine]", 
+ TagBox[
+  TemplateBox[{
+    RowBox[{"{", 
+      RowBox[{
+        RowBox[{
+          RowBox[{"(", 
+            RowBox[{
+              RowBox[{"Row", "[", 
+                RowBox[{"#1", ",", "\",\""}], "]"}], "&"}], ")"}], "/@", 
+          "sectors"}], ",", 
+        RowBox[{"N", "[", 
+          RowBox[{"cubic", ",", "10"}], "]"}], ",", 
+        RowBox[{"N", "[", 
+          RowBox[{"sheared", ",", "10"}], "]"}]}], "}"}]},
+   "Transpose"],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {
+     None, {"\[CurlyEpsilon]", "cube", "sheared"}}]]]}], "Input",
+ CellLabel->"In[22]:=",ExpressionUUID->"5c447b27-01c7-49a1-9789-75d0dfefeaf6"],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      TagBox["\<\"\[CurlyEpsilon]\"\>",
+       HoldForm], 
+      TagBox["\<\"cube\"\>",
+       HoldForm], 
+      TagBox["\<\"sheared\"\>",
+       HoldForm]},
+     {
+      TemplateBox[{",", "\",\"", "0", "0", "1"},
+       "RowWithSeparators"], "0.96524039691341257130720965654956987776`10.", 
+      "1.03621245221654493420489326039957982475`10."},
+     {
+      TemplateBox[{",", "\",\"", "0", "1", "0"},
+       "RowWithSeparators"], "0.96524039691341257130720965654956987776`10.", 
+      "1.05459256352198137507128552605158003387`10."},
+     {
+      TemplateBox[{",", "\",\"", "0", "1", "1"},
+       "RowWithSeparators"], "1.38494694625966081516488307826558710707`10.", 
+      "1.39215370818982417214324535049070088124`10."},
+     {
+      TemplateBox[{",", "\",\"", "1", "0", "0"},
+       "RowWithSeparators"], "0.96524039691341257130720965654956987776`10.", 
+      "0.9589124010511164003162237995490215904`10."},
+     {
+      TemplateBox[{",", "\",\"", "1", "0", "1"},
+       "RowWithSeparators"], "1.38494694625966081516488307826558710707`10.", 
+      "1.40637951191703965663741868217739233579`10."},
+     {
+      TemplateBox[{",", "\",\"", "1", "1", "0"},
+       "RowWithSeparators"], "1.38494694625966081516488307826558710707`10.", 
+      "1.2617539526094674901613547041294156574`10."},
+     {
+      TemplateBox[{",", "\",\"", "1", "1", "1"},
+       "RowWithSeparators"], "1.6743803228804705917852982650313385713`10.", 
+      "1.54519449161972995787173191652152100271`10."}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {{False}}, "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {None, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {
+     None, {"\[CurlyEpsilon]", "cube", "sheared"}}]]]], "Output",
+ CellLabel->"Out[22]=",ExpressionUUID->"b9d3914f-7dc1-48d6-94f8-904f07f43c91"]
+}, Open  ]],
+
+Cell["\<\
+For the cube the result depends only on the number of antiperiodic \
+directions. The shear removes this degeneracy. To try another torus, change \
+shear and keep its determinant nonzero.\
+\>", "Text",ExpressionUUID->"4a92c5e8-f8e0-4f09-abea-e98328ea7bfe"],
+
+Cell[TextData[{
+ "The eight shifted lattices together make up the lattice of half-integer \
+vectors. The seven sums with ",
+ Cell[BoxData[
+  FormBox["\[CurlyEpsilon]", TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"daf65381-eef8-4c1e-955e-eaf174dc9a76"],
+ " different from zero therefore add up to"
+}], "Text",ExpressionUUID->"ce4db33c-89fd-4f7a-8b5d-0c47f1f49a7c"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   RowBox[{
+    UnderscriptBox["\[Sum]", 
+     RowBox[{"\[CurlyEpsilon]", "\[NotEqual]", "0"}]], 
+    RowBox[{
+     SubscriptBox["Z", 
+      RowBox[{"\[CurlyEpsilon]", "/", "2"}]], "(", 
+     RowBox[{"Q", ";", "s"}], ")"}]}], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      SuperscriptBox["4", "s"], "-", "1"}], ")"}], " ", 
+    RowBox[{
+     SubscriptBox["E", "Q"], "(", "s", ")"}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"37e05223-cb18-48f2-\
+9ea8-6da35759ea60"],
+
+Cell[TextData[{
+ "Differentiating at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", "0"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"328add44-a8e8-405c-b2cb-37d88ea19e53"],
+ " gives ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", 
+    RowBox[{"log", " ", "4"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"6a4ddca2-b136-4d3c-a4f0-c72c0201e71f"],
+ " for the sum of the seven derivatives. The product of the seven magnitudes \
+is therefore 4 for every torus (eq. (76))."
+}], "Text",ExpressionUUID->"efda506e-1a42-4322-9b49-19ee729a7419"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"N", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"Times", "@@", "cubic"}], ",", 
+     RowBox[{"Times", "@@", "sheared"}]}], "}"}], ",", "12"}], "]"}]], "Input",\
+
+ CellLabel->"In[23]:=",ExpressionUUID->"c8b08b04-8518-4b35-bc1c-4a0b96b63dd4"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "4.00000000000000000000000000000000000007`12.", ",", 
+   "3.99999999999999999999999999999999999889`12."}], "}"}]], "Output",
+ CellLabel->"Out[23]=",ExpressionUUID->"7899f0a1-47c0-4d9e-bed8-276c2b5a5dde"]
+}, Open  ]],
+
+Cell[TextData[{
+ "In two dimensions the same steps give ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox[
+    TemplateBox[{
+      RowBox[{
+        SubscriptBox["\[CurlyTheta]", "2"], "/", "\[Eta]"}]},
+     "Abs"], "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "33e6b59d-8389-4103-8bc8-2bd823630a4c"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox[
+    TemplateBox[{
+      RowBox[{
+        SubscriptBox["\[CurlyTheta]", "3"], "/", "\[Eta]"}]},
+     "Abs"], "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "30dd8a88-0c62-4cbd-a65a-cf2265172c30"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox[
+    TemplateBox[{
+      RowBox[{
+        SubscriptBox["\[CurlyTheta]", "4"], "/", "\[Eta]"}]},
+     "Abs"], "2"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "2d8638ec-4e68-4e86-9c30-5d71854ef31b"],
+ " for the three spin structures without zero mode. The product rule becomes \
+the identity ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     SubscriptBox["\[CurlyTheta]", "2"], " ", 
+     SubscriptBox["\[CurlyTheta]", "3"], " ", 
+     SubscriptBox["\[CurlyTheta]", "4"]}], "\[LongEqual]", 
+    RowBox[{"2", " ", 
+     SuperscriptBox["\[Eta]", "3"]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"48971fa9-6aea-456f-9e46-860da3b3574a"],
+ ", in absolute value squared:"
+}], "Text",ExpressionUUID->"732391c0-8ff4-43be-a936-2858dbd51010"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"With", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"\[Tau]Value", "=", 
+     RowBox[{
+      FractionBox["1", "5"], "+", 
+      FractionBox[
+       RowBox[{"9", " ", "\[ImaginaryI]"}], "10"]}]}], "}"}], ",", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"nome", "=", 
+       RowBox[{"Exp", "[", 
+        RowBox[{"\[ImaginaryI]", " ", "\[Pi]", " ", "\[Tau]Value"}], "]"}]}], 
+      "}"}], ",", 
+     RowBox[{"N", "[", 
+      RowBox[{
+       FractionBox[
+        SuperscriptBox[
+         RowBox[{"Abs", "[", 
+          RowBox[{
+           RowBox[{"EllipticTheta", "[", 
+            RowBox[{"2", ",", "0", ",", "nome"}], "]"}], " ", 
+           RowBox[{"EllipticTheta", "[", 
+            RowBox[{"3", ",", "0", ",", "nome"}], "]"}], " ", 
+           RowBox[{"EllipticTheta", "[", 
+            RowBox[{"4", ",", "0", ",", "nome"}], "]"}]}], "]"}], "2"], 
+        SuperscriptBox[
+         RowBox[{"Abs", "[", 
+          RowBox[{"DedekindEta", "[", "\[Tau]Value", "]"}], "]"}], "6"]], ",",
+        "12"}], "]"}]}], "]"}]}], "]"}]], "Input",
+ CellLabel->"In[24]:=",ExpressionUUID->"faea39bc-66ea-4c1e-b255-b91a986cc533"],
+
+Cell[BoxData["4.00000000000000000001055973452544158018`12."], "Output",
+ CellLabel->"Out[24]=",ExpressionUUID->"d33c6c0c-101a-4be9-8968-f4ee810a99ae"]
+}, Open  ]],
+
+Cell[TextData[{
+ "In summary, the finite part of the series at its pole is a sum of \
+logarithms, the massive tower at ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"s", "\[LongEqual]", 
+    FractionBox["3", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"91eac02d-5b13-41ff-9fae-1fffbf64891d"],
+ ". The same finite part is, up to constants, the logarithm of the \
+determinant of the Laplace operator on a three-torus. Each derivative used in \
+this section can be computed from that sum of logarithms through the relation \
+of section 3. In this way one series describes the partition functions of the \
+torus and relates their spin sectors."
+}], "Text",ExpressionUUID->"1aab4928-4811-4747-ad30-a2693dc85a5d"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowTitle->"Kronecker limit and spin determinants",
+TaggingRules-><|
+ "Source" -> 
+  "Paper Section 5; tentative v24 labels CRS-kronecker, gcd-coefficient, \
+divisor-integrality, CRS-dirac-magnitude", "BuildKernel" -> 
+  "15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)"|>,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"465b3b13-c6d4-44f5-9243-b1318644d93f"
+]
+(* End of Notebook Content *)
+
