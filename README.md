@@ -9,4 +9,4 @@ Four Mathematica notebooks contain representative calculations from the paper:
 - **[Heisenberg_Fourier_modes.nb](Heisenberg_Fourier_modes.nb)** (draft): Illustrates the Heisenberg Fourier decomposition and the differential equations for selected modes.
 - **[Kronecker_limit_and_spin_determinants.nb](Kronecker_limit_and_spin_determinants.nb)** (draft): Explores the Kronecker limit formula and its application to torus determinants with different spin structures.
 
-The notebooks are intended as readable companions to the paper, with parameters and examples that can be varied. Open them in Wolfram Mathematica and evaluate the input cells in order, starting with a fresh kernel.
+The notebooks are intended as readable companions to the paper, with parameters and examples that can be varied.
