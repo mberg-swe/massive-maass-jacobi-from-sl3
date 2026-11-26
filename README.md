@@ -7,6 +7,6 @@ Four Mathematica notebooks are being prepared, with representative calculations 
 - **[Geometry_and_Casimirs.nb](Geometry_and_Casimirs.nb)** (draft): Constructs the SL(3) coset metric and illustrates the differential operators governing the lattice Eisenstein series.
 - **[Massive_tower_and_primitive_projection.nb](Massive_tower_and_primitive_projection.nb)** (draft): Explores the massive Bessel profiles, the tower's divisor weights and primitive projection, with an expandable table of examples.
 - **[Heisenberg_Fourier_modes.nb](Heisenberg_Fourier_modes.nb)** (draft): Illustrates the Heisenberg Fourier decomposition and the differential equations for selected modes.
-- **`Kronecker_limit_and_spin_determinants.nb`** (planned): Explores the Kronecker limit formula and its application to torus determinants with different spin structures.
+- **[Kronecker_limit_and_spin_determinants.nb](Kronecker_limit_and_spin_determinants.nb)** (draft): Explores the Kronecker limit formula and its application to torus determinants with different spin structures.
 
 The notebooks are intended as readable companions to the paper, with parameters and examples that can be varied. Open them in Wolfram Mathematica and evaluate the input cells in order, starting with a fresh kernel.
