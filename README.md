@@ -2,7 +2,7 @@
 
 This repository accompanies the paper *Massive Eisenstein Series from Higher-Rank Eisenstein Series*, arXiv: **[identifier to be added]**.
 
-Four Mathematica notebooks contain representative calculations from the paper:
+Four main Mathematica notebooks contain representative calculations from the paper:
 
 - **[Geometry_and_Casimirs.nb](Geometry_and_Casimirs.nb)** (draft): Constructs the SL(3) coset metric and illustrates the differential operators governing the lattice Eisenstein series.
 - **[Massive_tower_and_primitive_projection.nb](Massive_tower_and_primitive_projection.nb)** (draft): Explores the massive Bessel profiles, the tower's divisor weights and primitive projection, with an expandable table of examples.
@@ -10,3 +10,5 @@ Four Mathematica notebooks contain representative calculations from the paper:
 - **[Kronecker_limit_and_spin_determinants.nb](Kronecker_limit_and_spin_determinants.nb)** (draft): Explores the Kronecker limit formula and its application to torus determinants with different spin structures.
 
 The notebooks are intended as readable companions to the paper, with parameters and examples that can be varied.
+
+An additional technical companion, **[Appendix_B_cubic_Casimir.nb](Appendix_B_cubic_Casimir.nb)** (Appendix B, draft), follows the boundary-coefficient calculation and explains its distinction from the BBG cubic operator.
