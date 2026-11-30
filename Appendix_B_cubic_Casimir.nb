@@ -1,0 +1,2118 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Appendix B: the cubic Casimir boundary coefficient", "Title",
+ FontSize->28,ExpressionUUID->"14e4b69a-01a8-4d38-90d1-50e84b64ca7c"],
+
+Cell[TextData[{
+ "The lattice sums of the paper satisfy a cubic differential equation of \
+Berg, Bringmann and Gannon (BBG). It is one of the two differential \
+conditions in their definition of massive Maass\[Dash]Jacobi forms. The \
+lattice Eisenstein series is also an eigenfunction of the cubic Casimir ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["C", "3"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "6093ffd5-97b4-4be2-b80d-4b41385e047a"],
+ " of SL(3). One might expect the BBG cubic to be the part of ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["C", "3"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "fe4f9d5c-959f-4072-88a1-7a2aa4bbe3e0"],
+ " that dominates at large mass. It is not: that part, called the boundary \
+coefficient ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["C", "3", "bd"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0e1bfa57-a2c7-4b1f-9990-ed89d1f45361"],
+ ", is a different operator. The BBG equation is therefore checked directly \
+on the lattice sums, which section 4 does."
+}], "Text",ExpressionUUID->"71dfb88d-7ce3-4dbe-81a0-84955eb930a8"],
+
+Cell[TextData[{
+ "Technical companion to ",
+ StyleBox["Massive Eisenstein Series from Higher-Rank Eisenstein Series",
+  FontSlant->"Italic"],
+ ", Appendix B. In the paper the full cubic is eq. (101), the boundary \
+coefficient (102), its complex form (103) and the comparison (104). The BBG \
+operators are (6) and (7), and the direct check follows (33). The cubic \
+Casimir is taken from Pioline and Persson (PP), whose coordinates are used \
+here. This notebook can be read independently of the four main companions."
+}], "Text",ExpressionUUID->"e4677017-1cbb-4dec-9fda-8aea510430b3"],
+
+Cell[CellGroupData[{
+
+Cell[TextData[{
+ "Setup [initialization cells: clear all Global symbols and load the \
+subscript notation for ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["c", "0"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4eafec93-e7ae-4731-8a44-1d7865cc2774"],
+ "]"
+}], "Text",
+ CellGroupingRules->{
+  "GroupTogetherGrouping", 
+   10000.},ExpressionUUID->"29c7abb4-71cb-41aa-aaab-ad3ea9188535"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Remove", "[", "\"\<Global`*\>\"", "]"}], "//", "Quiet"}], "\n", 
+ RowBox[{
+  RowBox[{"Needs", "[", "\"\<Notation`\>\"", "]"}], ";"}]}], "Input",
+ CellGroupingRules->{"GroupTogetherGrouping", 10000.},
+ InitializationCell->True,
+ CellLabel->"In[1]:=",ExpressionUUID->"450ef92f-853d-4caa-9fd2-fa083dba9b01"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Notation", "[", 
+   RowBox[{
+    TemplateBox[{
+      SubscriptBox["c", "0"]},
+     "NotationTemplateTag"], "\[DoubleLongLeftRightArrow]", 
+    TemplateBox[{"c0"},
+     "NotationTemplateTag"]}], "]"}], ";"}]], "Input",
+ CellGroupingRules->{"GroupTogetherGrouping", 10000.},
+ InitializationCell->True,
+ CellLabel->"In[2]:=",ExpressionUUID->"8891cbf5-e06d-4064-9a8e-5a41d4bbb009"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["1. Extract the boundary coefficient", "Section",ExpressionUUID->"b50141c1-9287-4544-87db-3227abe69778"],
+
+Cell[TextData[{
+ "Use the PP coordinates ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    RowBox[{"\[Nu]", ",", "u", ",", "t", ",", 
+     SubscriptBox["c", "0"], ",", "\[Psi]"}], ")"}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"5a52ce15-e756-4347-8a20-fa153f4ded88"],
+ ", with ",
+ Cell[BoxData[
+  FormBox["t", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "5773a2bd-af78-459d-b012-0f060718c64b"],
+ " positive. They are related to the coordinates of the other companions by \
+",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Nu]", "\[LongEqual]", 
+    RowBox[{"1", "/", "\[Mu]"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"bd9ed1ca-a1db-4deb-ba0b-d2383f0f4cf9"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"T", ",", "Z"}], ")"}], "\[LongEqual]", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       OverscriptBox["\[Tau]", "_"]}], ",", 
+      RowBox[{"-", 
+       OverscriptBox["z", "_"]}]}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"30b3e16d-6b96-4115-8444-598198c5b408"],
+ ", where ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"T", "\[LongEqual]", 
+    RowBox[{"u", "+", 
+     RowBox[{"i", " ", "t"}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"0067d500-4466-4543-be0a-4ef656c04542"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"Z", "\[LongEqual]", 
+    RowBox[{"\[Psi]", "+", 
+     RowBox[{"T", " ", 
+      SubscriptBox["c", "0"]}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"324cc4e3-8d1b-4428-b5f0-87c3fb0df064"],
+ ". So ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"u", "\[LongEqual]", 
+    RowBox[{"-", 
+     SubscriptBox["\[Tau]", "1"]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"1b89c863-87c3-4aac-a07c-0c96a637bd5d"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"t", "\[LongEqual]", 
+    SubscriptBox["\[Tau]", "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"85964de1-7de5-4b6e-af6d-ddb7465b05c1"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["c", "0"], "\[LongEqual]", 
+    RowBox[{"-", 
+     SubscriptBox["x", "2"]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"6f27b22a-56c5-4308-bc7c-31932c8b27be"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Psi]", "\[LongEqual]", 
+    RowBox[{"-", 
+     SubscriptBox["x", "3"]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"156302df-5f2f-41e8-8a62-47c05cf2b21c"],
+ ". In every operator the coefficients are placed to the left of the \
+derivatives. Start with three building blocks."
+}], "Text",ExpressionUUID->"00cd90e5-3315-409c-900e-a1e5db82755a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"realD", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{
+     SubscriptBox["\[PartialD]", "c0"], "v"}], "-", 
+    RowBox[{"u", " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "\[Psi]"], "v"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"realL", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    SuperscriptBox["t", "2"], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       SubscriptBox["\[PartialD]", 
+        RowBox[{"{", 
+         RowBox[{"u", ",", "2"}], "}"}]], "v"}], "+", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", 
+        RowBox[{"{", 
+         RowBox[{"t", ",", "2"}], "}"}]], "v"}]}], ")"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"realB", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    FractionBox[
+     RowBox[{"realD", "[", 
+      RowBox[{"realD", "[", "v", "]"}], "]"}], "t"], "+", 
+    RowBox[{"t", " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"{", 
+        RowBox[{"\[Psi]", ",", "2"}], "}"}]], "v"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"realTest", "=", 
+   RowBox[{"f", "[", 
+    RowBox[{"u", ",", "t", ",", "c0", ",", "\[Psi]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Expand", "[", 
+  RowBox[{"realB", "[", "realTest", "]"}], "]"}]}], "Input",
+ CellLabel->"In[3]:=",ExpressionUUID->"9275783a-e0eb-417e-9485-3dff4385c8b8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"t", " ", 
+   RowBox[{
+    SuperscriptBox["f", 
+     TagBox[
+      RowBox[{"(", 
+       RowBox[{"0", ",", "0", ",", "0", ",", "2"}], ")"}],
+      Derivative],
+     MultilineFunction->None], "[", 
+    RowBox[{"u", ",", "t", ",", 
+     SubscriptBox["c", "0"], ",", "\[Psi]"}], "]"}]}], "+", 
+  FractionBox[
+   RowBox[{
+    SuperscriptBox["u", "2"], " ", 
+    RowBox[{
+     SuperscriptBox["f", 
+      TagBox[
+       RowBox[{"(", 
+        RowBox[{"0", ",", "0", ",", "0", ",", "2"}], ")"}],
+       Derivative],
+      MultilineFunction->None], "[", 
+     RowBox[{"u", ",", "t", ",", 
+      SubscriptBox["c", "0"], ",", "\[Psi]"}], "]"}]}], "t"], "-", 
+  FractionBox[
+   RowBox[{"2", " ", "u", " ", 
+    RowBox[{
+     SuperscriptBox["f", 
+      TagBox[
+       RowBox[{"(", 
+        RowBox[{"0", ",", "0", ",", "1", ",", "1"}], ")"}],
+       Derivative],
+      MultilineFunction->None], "[", 
+     RowBox[{"u", ",", "t", ",", 
+      SubscriptBox["c", "0"], ",", "\[Psi]"}], "]"}]}], "t"], "+", 
+  FractionBox[
+   RowBox[{
+    SuperscriptBox["f", 
+     TagBox[
+      RowBox[{"(", 
+       RowBox[{"0", ",", "0", ",", "2", ",", "0"}], ")"}],
+      Derivative],
+     MultilineFunction->None], "[", 
+    RowBox[{"u", ",", "t", ",", 
+     SubscriptBox["c", "0"], ",", "\[Psi]"}], "]"}], "t"]}]], "Output",
+ CellLabel->"Out[3]=",ExpressionUUID->"326d0dc2-9afb-4f4c-b5ce-6068de90b848"]
+}, Open  ]],
+
+Cell["\<\
+The output is the third operator applied to an arbitrary function. In \
+operator notation the three are:\
+\>", "Text",ExpressionUUID->"4252b303-d7e0-4496-838b-2575ef642d9a"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"D", "\[LongEqual]", 
+   RowBox[{
+    SubscriptBox["\[PartialD]", 
+     SubscriptBox["c", "0"]], "-", 
+    RowBox[{"u", " ", 
+     SubscriptBox["\[PartialD]", "\[Psi]"]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"3cc58c2f-9cda-49bb-\
+bf2c-1077402747d2"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"\[ScriptCapitalL]", "\[LongEqual]", 
+   RowBox[{
+    SuperscriptBox["t", "2"], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      SubsuperscriptBox["\[PartialD]", "u", "2"], "+", 
+      SubsuperscriptBox["\[PartialD]", "t", "2"]}], ")"}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"c5b14f39-9cc9-4565-\
+8da9-91db36199d32"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"\[ScriptCapitalB]", "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     FractionBox["1", "t"], " ", 
+     SuperscriptBox["D", "2"]}], "+", 
+    RowBox[{"t", " ", 
+     SubsuperscriptBox["\[PartialD]", "\[Psi]", "2"]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"d7f520d1-2abf-44e4-\
+81ae-22ded22842d3"],
+
+Cell["\<\
+The cubic Casimir and its boundary coefficient are built from these. \
+Composing the operators also differentiates their variable coefficients, \
+which the code does automatically.\
+\>", "Text",ExpressionUUID->"2b99e025-e0ba-4b91-a916-957780c1a50f"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"realK", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"realD", "[", 
+     RowBox[{"realD", "[", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", "t"], "v"}], "]"}], "]"}], "-", 
+    RowBox[{
+     SuperscriptBox["t", "2"], " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"t", ",", 
+        RowBox[{"{", 
+         RowBox[{"\[Psi]", ",", "2"}], "}"}]}]], "v"}]}], "+", 
+    RowBox[{"2", " ", "t", " ", 
+     RowBox[{"realD", "[", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", 
+        RowBox[{"\[Psi]", ",", "u"}]], "v"}], "]"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"boundary", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"realK", "[", "v", "]"}], "-", 
+    RowBox[{"realB", "[", "v", "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"cubic", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"realL", "[", "v", "]"}], "+", 
+    RowBox[{"2", " ", "\[Nu]", " ", 
+     RowBox[{"realL", "[", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", "\[Nu]"], "v"}], "]"}]}], "-", 
+    RowBox[{"realB", "[", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "\[Nu]"], "v"}], "]"}], "-", 
+    RowBox[{"2", " ", 
+     SuperscriptBox["\[Nu]", "3"], " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"{", 
+        RowBox[{"\[Nu]", ",", "3"}], "}"}]], "v"}]}], "-", 
+    RowBox[{"9", " ", 
+     SuperscriptBox["\[Nu]", "2"], " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"{", 
+        RowBox[{"\[Nu]", ",", "2"}], "}"}]], "v"}]}], "-", 
+    RowBox[{"6", " ", "\[Nu]", " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "\[Nu]"], "v"}]}], "+", 
+    FractionBox[
+     RowBox[{"boundary", "[", "v", "]"}], "\[Nu]"]}]}], ";"}]}], "Input",
+ CellLabel->"In[4]:=",ExpressionUUID->"c4c5622f-578a-4fe0-a273-782048329a95"],
+
+Cell["In operator notation these definitions read:", "Text",ExpressionUUID->"2d4f9289-4aad-4e3c-b690-8c983faa8f0b"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubsuperscriptBox["C", "3", "bd"], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{"-", "\[ScriptCapitalB]"}], "+", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{
+       SuperscriptBox["D", "2"], "-", 
+       RowBox[{
+        SuperscriptBox["t", "2"], " ", 
+        SubsuperscriptBox["\[PartialD]", "\[Psi]", "2"]}]}], ")"}], " ", 
+     SubscriptBox["\[PartialD]", "t"]}], "+", 
+    RowBox[{"2", " ", "t", " ", "D", " ", 
+     SubscriptBox["\[PartialD]", "\[Psi]"], " ", 
+     SubscriptBox["\[PartialD]", "u"]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"d38fa9a7-b302-42c5-\
+a88f-936960f7bc2b"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubscriptBox["C", "3"], "\[LongEqual]", 
+   RowBox[{"\[ScriptCapitalL]", "+", 
+    RowBox[{"2", " ", "\[Nu]", " ", "\[ScriptCapitalL]", " ", 
+     SubscriptBox["\[PartialD]", "\[Nu]"]}], "-", 
+    RowBox[{"\[ScriptCapitalB]", " ", 
+     SubscriptBox["\[PartialD]", "\[Nu]"]}], "-", 
+    RowBox[{"2", " ", 
+     SuperscriptBox["\[Nu]", "3"], " ", 
+     SubsuperscriptBox["\[PartialD]", "\[Nu]", "3"]}], "-", 
+    RowBox[{"9", " ", 
+     SuperscriptBox["\[Nu]", "2"], " ", 
+     SubsuperscriptBox["\[PartialD]", "\[Nu]", "2"]}], "-", 
+    RowBox[{"6", " ", "\[Nu]", " ", 
+     SubscriptBox["\[PartialD]", "\[Nu]"]}], "+", 
+    RowBox[{
+     FractionBox["1", "\[Nu]"], " ", 
+     SubsuperscriptBox["C", "3", "bd"]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"07b915f2-8a24-4e09-\
+886b-91fd05dc4298"],
+
+Cell[TextData[{
+ "The second line is the cubic Casimir of PP in this chart. It follows from \
+their formula after the sign of one of their Killing vectors, ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["F", "p"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "d9628681-bda1-40b7-9894-80818733133f"],
+ ", is reversed, as the paper explains in a footnote."
+}], "Text",ExpressionUUID->"1dc62875-720e-411c-b5ba-ab72714f553e"],
+
+Cell[TextData[{
+ "The full operator can be tested on the lattice Eisenstein series itself. In \
+this chart a term of the series is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{
+     FractionBox[
+      SuperscriptBox["\[Nu]", 
+       RowBox[{"1", "/", "3"}]], "t"], " ", 
+     SuperscriptBox[
+      TemplateBox[{
+        RowBox[{
+          SubscriptBox["m", "1"], "+", 
+          RowBox[{
+            SubscriptBox["m", "2"], " ", "T"}], "+", 
+          RowBox[{
+            SubscriptBox["m", "3"], " ", "Z"}]}]},
+       "Abs"], "2"]}], "+", 
+    FractionBox[
+     SubsuperscriptBox["m", "3", "2"], 
+     SuperscriptBox["\[Nu]", 
+      RowBox[{"2", "/", "3"}]]]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"b16a7ca3-5f0d-46ac-b4fe-a9c65ab71543"],
+ " raised to the power ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", "s"}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "b42de7e5-4e44-4f48-88b9-c51a79238017"],
+ ", with a lattice vector ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"(", 
+    RowBox[{
+     SubscriptBox["m", "1"], ",", 
+     SubscriptBox["m", "2"], ",", 
+     SubscriptBox["m", "3"]}], ")"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"02dbdc25-4415-49e7-8858-6a138cd29c90"],
+ ". It is an eigenfunction of the cubic, with the eigenvalue ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"-", 
+     FractionBox["2", "27"]}], " ", "s", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"2", " ", "s"}], "-", "3"}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"4", " ", "s"}], "-", "3"}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"406537aa-8550-4a91-a15b-f43556de7468"],
+ " quoted in the geometry companion:"
+}], "Text",ExpressionUUID->"055bf4ec-db00-4b97-aed1-87cc81ea2698"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"latticeTerm", "=", 
+   SuperscriptBox[
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       FractionBox["1", "t"], 
+       RowBox[{
+        SuperscriptBox["\[Nu]", 
+         RowBox[{"1", "/", "3"}]], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox[
+           RowBox[{"(", 
+            RowBox[{"m1", "+", 
+             RowBox[{"m2", " ", "u"}], "+", 
+             RowBox[{"m3", " ", 
+              RowBox[{"(", 
+               RowBox[{"\[Psi]", "+", 
+                RowBox[{"c0", " ", "u"}]}], ")"}]}]}], ")"}], "2"], "+", 
+          RowBox[{
+           SuperscriptBox["t", "2"], " ", 
+           SuperscriptBox[
+            RowBox[{"(", 
+             RowBox[{"m2", "+", 
+              RowBox[{"m3", " ", "c0"}]}], ")"}], "2"]}]}], ")"}]}]}], "+", 
+      FractionBox[
+       SuperscriptBox["m3", "2"], 
+       SuperscriptBox["\[Nu]", 
+        RowBox[{"2", "/", "3"}]]]}], ")"}], 
+    RowBox[{"-", "s"}]]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Factor", "[", 
+  RowBox[{"FullSimplify", "[", 
+   RowBox[{
+    FractionBox[
+     RowBox[{"cubic", "[", "latticeTerm", "]"}], "latticeTerm"], ",", 
+    RowBox[{
+     RowBox[{"\[Nu]", ">", "0"}], "&&", 
+     RowBox[{"t", ">", "0"}], "&&", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+       "u", ",", "c0", ",", "\[Psi]", ",", "m1", ",", "m2", ",", "m3", ",", 
+        "s"}], "}"}], "\[Element]", 
+      TemplateBox[{},
+       "Reals"]}]}]}], "]"}], "]"}]}], "Input",
+ CellLabel->"In[5]:=",ExpressionUUID->"2dda411f-4312-4c82-8a41-51a7d64aa166"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"-", 
+   FractionBox["2", "27"]}], " ", "s", " ", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{"-", "3"}], "+", 
+    RowBox[{"2", " ", "s"}]}], ")"}], " ", 
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{"-", "3"}], "+", 
+    RowBox[{"4", " ", "s"}]}], ")"}]}]], "Output",
+ CellLabel->"Out[5]=",ExpressionUUID->"2d9144f9-905e-4708-a5d8-52641073e42d"]
+}, Open  ]],
+
+Cell[TextData[{
+ "On a function that does not depend on ",
+ Cell[BoxData[
+  FormBox["\[Nu]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "a8a37896-d069-47d5-aa3a-b6da5f31dc69"],
+ ", all derivatives in ",
+ Cell[BoxData[
+  FormBox["\[Nu]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "72af6e9c-44c0-41a4-be37-042208182b6f"],
+ " drop out. Two terms remain:"
+}], "Text",ExpressionUUID->"423b89e4-2830-4875-9a90-e02dd5ca5bc3"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"cubic", "[", "realTest", "]"}], "-", 
+   RowBox[{"realL", "[", "realTest", "]"}], "-", 
+   FractionBox[
+    RowBox[{"boundary", "[", "realTest", "]"}], "\[Nu]"]}], "]"}]], "Input",
+ CellLabel->"In[6]:=",ExpressionUUID->"ee91315c-dcee-4ecf-8811-675ec71ba729"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[6]=",ExpressionUUID->"58c28313-9cd9-4e1c-b3cc-23c92a691fca"]
+}, Open  ]],
+
+Cell[TextData[{
+ "So ",
+ Cell[BoxData[
+  FormBox[
+   SubsuperscriptBox["C", "3", "bd"], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"8c2f2aa8-0af7-4bec-b1f7-5a4ae74e3f55"],
+ " is the coefficient of ",
+ Cell[BoxData[
+  FormBox[
+   SuperscriptBox["\[Nu]", 
+    RowBox[{"-", "1"}]], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c26ee8ce-f1ac-4dc6-80fe-d70d6971bf78"],
+ ". The next cell extracts that coefficient from the full operator."
+}], "Text",ExpressionUUID->"2a4efdac-a719-4ee1-a689-c608ca833579"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"Coefficient", "[", 
+    RowBox[{
+     RowBox[{"Expand", "[", 
+      RowBox[{"cubic", "[", "realTest", "]"}], "]"}], ",", "\[Nu]", ",", 
+     RowBox[{"-", "1"}]}], "]"}], "-", 
+   RowBox[{"boundary", "[", "realTest", "]"}]}], "]"}]], "Input",
+ CellLabel->"In[7]:=",ExpressionUUID->"edb7eff7-92a1-4eed-8d77-06128ef6840e"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[7]=",ExpressionUUID->"75f477ee-a94f-490a-a7ae-2eea6057ac05"]
+}, Open  ]],
+
+Cell[TextData[{
+ "Equivalently, multiply by ",
+ Cell[BoxData[
+  FormBox["\[Nu]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f353d3a3-00e2-4728-9f71-5478e6695304"],
+ " and let ",
+ Cell[BoxData[
+  FormBox["\[Nu]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "a99a344b-a4af-4660-b0b4-087e87b8047d"],
+ " go to zero. Since ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Nu]", "\[LongEqual]", 
+    RowBox[{"1", "/", "\[Mu]"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"a5ef3966-10fd-440d-afad-befb558f55b8"],
+ ", this is a limit of large mass."
+}], "Text",ExpressionUUID->"e42d7c0a-19a3-4b04-a35e-6064f6fc9cfa"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{
+    UnderscriptBox["\[Limit]", 
+     RowBox[{"\[Nu]", "\[Rule]", "0"}]], 
+    RowBox[{"\[Nu]", " ", 
+     RowBox[{"cubic", "[", "realTest", "]"}]}]}], "-", 
+   RowBox[{"boundary", "[", "realTest", "]"}]}], "]"}]], "Input",
+ CellLabel->"In[8]:=",ExpressionUUID->"09dffb8c-c54b-4037-a76e-3b1bb1b4c918"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[8]=",ExpressionUUID->"67dfc36b-0fe2-4b36-b985-e0cb1b80d449"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. Convert to complex coordinates", "Section",ExpressionUUID->"5fd0b06b-f721-4c93-a7b1-7b46e8eb14c1"],
+
+Cell[TextData[{
+ "Set ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"T", "\[LongEqual]", 
+    RowBox[{"u", "+", 
+     RowBox[{"i", " ", "t"}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"8081eceb-4fa3-451d-a455-1106ee1a509e"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"Z", "\[LongEqual]", 
+    RowBox[{"\[Psi]", "+", 
+     RowBox[{"T", " ", 
+      SubscriptBox["c", "0"]}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"38266db9-8e05-4652-a6f3-d4b6e4199767"],
+ ". In the derivatives below ",
+ Cell[BoxData[
+  FormBox["T", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c379091e-94ff-4961-bdee-63515aed6825"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["T", "_"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "19b5a5af-e62b-47b4-bba9-771c2abeb0b8"],
+ ", ",
+ Cell[BoxData[
+  FormBox["Z", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "aefd388b-3074-48a5-bf34-4ee2f7f8d810"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["Z", "_"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3ce0c8ad-424d-48c7-a479-beee5ef4e474"],
+ " are treated as independent variables, as for Wirtinger derivatives. On the \
+real slice ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["T", "_"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "c52e56ee-8d94-4f63-adfa-66acf7222d37"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["Z", "_"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "021bdb17-dfe4-4b00-94b5-18d46f5afafc"],
+ " are the complex conjugates. The code writes them Tbar and Zbar. The first \
+cell expresses ",
+ Cell[BoxData[
+  FormBox["u", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "d40fea32-6792-48b2-9a85-8b30de1db03b"],
+ ", ",
+ Cell[BoxData[
+  FormBox["t", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "29cb5dcf-8e56-43cf-93fe-a63228ef1b20"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["c", "0"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "1a62ef49-f584-47cb-bd32-fa8fce8ddfa8"],
+ " and ",
+ Cell[BoxData[
+  FormBox["\[Psi]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "15da1157-0480-4b3e-ae46-680902ba7e17"],
+ " in the complex variables."
+}], "Text",ExpressionUUID->"c14593c4-817a-4d02-b371-f65e63d1e458"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"tComplex", "=", 
+   FractionBox[
+    RowBox[{"T", "-", "Tbar"}], 
+    RowBox[{"2", " ", "\[ImaginaryI]"}]]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"cComplex", "=", 
+   FractionBox[
+    RowBox[{"Z", "-", "Zbar"}], 
+    RowBox[{"T", "-", "Tbar"}]]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"{", 
+  RowBox[{
+   FractionBox[
+    RowBox[{"T", "+", "Tbar"}], "2"], ",", "tComplex", ",", "cComplex", ",", 
+   FractionBox[
+    RowBox[{
+     RowBox[{"T", " ", "Zbar"}], "-", 
+     RowBox[{"Tbar", " ", "Z"}]}], 
+    RowBox[{"T", "-", "Tbar"}]]}], "}"}]}], "Input",
+ CellLabel->"In[9]:=",ExpressionUUID->"e31863d0-8d47-4efa-a1d4-342108556d61"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   FractionBox[
+    RowBox[{"T", "+", "Tbar"}], "2"], ",", 
+   RowBox[{
+    RowBox[{"-", 
+     FractionBox["1", "2"]}], " ", "\[ImaginaryI]", " ", 
+    RowBox[{"(", 
+     RowBox[{"T", "-", "Tbar"}], ")"}]}], ",", 
+   FractionBox[
+    RowBox[{"Z", "-", "Zbar"}], 
+    RowBox[{"T", "-", "Tbar"}]], ",", 
+   FractionBox[
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "Tbar"}], " ", "Z"}], "+", 
+     RowBox[{"T", " ", "Zbar"}]}], 
+    RowBox[{"T", "-", "Tbar"}]]}], "}"}]], "Output",
+ CellLabel->"Out[9]=",ExpressionUUID->"ef313ed7-c9b6-4052-a9f3-6f020c9e873f"]
+}, Open  ]],
+
+Cell["\<\
+The four real derivatives become the following vector fields. Their \
+coefficients depend on the coordinates and must stay inside each composition.\
+\
+\>", "Text",ExpressionUUID->"94163be6-9bc4-4801-923d-dd05df32f0e6"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"du", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{
+     SubscriptBox["\[PartialD]", "T"], "v"}], "+", 
+    RowBox[{
+     SubscriptBox["\[PartialD]", "Tbar"], "v"}], "+", 
+    RowBox[{"cComplex", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", "Z"], "v"}], "+", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", "Zbar"], "v"}]}], ")"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dt", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"\[ImaginaryI]", " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "T"], "v"}]}], "-", 
+    RowBox[{"\[ImaginaryI]", " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "Tbar"], "v"}]}], "+", 
+    RowBox[{"\[ImaginaryI]", " ", "cComplex", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", "Z"], "v"}], "-", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", "Zbar"], "v"}]}], ")"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dc", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"T", " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "Z"], "v"}]}], "+", 
+    RowBox[{"Tbar", " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", "Zbar"], "v"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"dp", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{
+     SubscriptBox["\[PartialD]", "Z"], "v"}], "+", 
+    RowBox[{
+     SubscriptBox["\[PartialD]", "Zbar"], "v"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"complexD", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"dc", "[", "v", "]"}], "-", 
+    RowBox[{
+     FractionBox["1", "2"], " ", 
+     RowBox[{"(", 
+      RowBox[{"T", "+", "Tbar"}], ")"}], " ", 
+     RowBox[{"dp", "[", "v", "]"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"complexB", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    FractionBox[
+     RowBox[{"complexD", "[", 
+      RowBox[{"complexD", "[", "v", "]"}], "]"}], "tComplex"], "+", 
+    RowBox[{"tComplex", " ", 
+     RowBox[{"dp", "[", 
+      RowBox[{"dp", "[", "v", "]"}], "]"}]}]}]}], ";"}]}], "Input",
+ CellLabel->"In[10]:=",ExpressionUUID->"b6ed5b19-1b78-4c3d-862c-fb4bfa6f8123"],
+
+Cell[TextData[{
+ "As a test, apply the four vector fields to ",
+ Cell[BoxData[
+  FormBox["Z", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4e5fb523-87ea-4bb6-ab0f-fa13ae7d3e3d"],
+ ". The results are the derivatives of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"Z", "\[LongEqual]", 
+    RowBox[{"\[Psi]", "+", 
+     RowBox[{"T", " ", 
+      SubscriptBox["c", "0"]}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"6c2b20b1-24e9-41b0-a168-1a3f5b0dc223"],
+ " with respect to ",
+ Cell[BoxData[
+  FormBox["u", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "e8d314e9-a168-4d37-8236-ed7d51fca907"],
+ ", ",
+ Cell[BoxData[
+  FormBox["t", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "8333e76a-5e65-4bdb-8aa6-79057a0140e4"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   SubscriptBox["c", "0"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "45fb157c-5a53-4825-881a-5b3d0ccaf0c1"],
+ " and ",
+ Cell[BoxData[
+  FormBox["\[Psi]", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "77a4225d-3b68-4ae5-89aa-ceb8c4d93854"],
+ "."
+}], "Text",ExpressionUUID->"0b273743-759e-4f1c-ba19-fd80c2e174a7"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"complexTest", "=", 
+   RowBox[{"F", "[", 
+    RowBox[{"T", ",", "Tbar", ",", "Z", ",", "Zbar"}], "]"}]}], ";", 
+  RowBox[{"Simplify", "[", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"du", "[", "Z", "]"}], ",", 
+     RowBox[{"dt", "[", "Z", "]"}], ",", 
+     RowBox[{"dc", "[", "Z", "]"}], ",", 
+     RowBox[{"dp", "[", "Z", "]"}]}], "}"}], "]"}]}]], "Input",
+ CellLabel->"In[11]:=",ExpressionUUID->"998e6cb6-6482-45fe-ad9b-93f0f18c6991"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   FractionBox[
+    RowBox[{"Z", "-", "Zbar"}], 
+    RowBox[{"T", "-", "Tbar"}]], ",", 
+   FractionBox[
+    RowBox[{"\[ImaginaryI]", " ", 
+     RowBox[{"(", 
+      RowBox[{"Z", "-", "Zbar"}], ")"}]}], 
+    RowBox[{"T", "-", "Tbar"}]], ",", "T", ",", "1"}], "}"}]], "Output",
+ CellLabel->"Out[11]=",ExpressionUUID->"30f2fd46-bd65-4711-8f2a-90d04f53850d"]
+}, Open  ]],
+
+Cell["\<\
+Now insert the vector fields into the boundary coefficient of section 1, and \
+subtract the compact form given in the paper.\
+\>", "Text",ExpressionUUID->"8b96a497-a2c3-4e1f-8bc4-a47875bc38f5"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"chainBoundary", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"-", 
+     RowBox[{"complexB", "[", "v", "]"}]}], "+", 
+    RowBox[{"complexD", "[", 
+     RowBox[{"complexD", "[", 
+      RowBox[{"dt", "[", "v", "]"}], "]"}], "]"}], "-", 
+    RowBox[{
+     SuperscriptBox["tComplex", "2"], " ", 
+     RowBox[{"dp", "[", 
+      RowBox[{"dp", "[", 
+       RowBox[{"dt", "[", "v", "]"}], "]"}], "]"}]}], "+", 
+    RowBox[{"2", " ", "tComplex", " ", 
+     RowBox[{"complexD", "[", 
+      RowBox[{"dp", "[", 
+       RowBox[{"du", "[", "v", "]"}], "]"}], "]"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"complexBoundary", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"-", "\[ImaginaryI]"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"T", "-", "Tbar"}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"2", " ", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         RowBox[{"Z", ",", "Zbar"}]], "v"}]}], "+", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"T", "-", "Tbar"}], ")"}], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          SubscriptBox["\[PartialD]", 
+           RowBox[{"Tbar", ",", 
+            RowBox[{"{", 
+             RowBox[{"Z", ",", "2"}], "}"}]}]], "v"}], "-", 
+         RowBox[{
+          SubscriptBox["\[PartialD]", 
+           RowBox[{"T", ",", 
+            RowBox[{"{", 
+             RowBox[{"Zbar", ",", "2"}], "}"}]}]], "v"}]}], ")"}]}], "+", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"Z", "-", "Zbar"}], ")"}], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          SubscriptBox["\[PartialD]", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"Z", ",", "2"}], "}"}], ",", "Zbar"}]], "v"}], "-", 
+         RowBox[{
+          SubscriptBox["\[PartialD]", 
+           RowBox[{"Z", ",", 
+            RowBox[{"{", 
+             RowBox[{"Zbar", ",", "2"}], "}"}]}]], "v"}]}], ")"}]}]}], 
+     ")"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{"Expand", "[", 
+   RowBox[{
+    RowBox[{"chainBoundary", "[", "complexTest", "]"}], "-", 
+    RowBox[{"complexBoundary", "[", "complexTest", "]"}]}], "]"}], 
+  "]"}]}], "Input",
+ CellLabel->"In[12]:=",ExpressionUUID->"f85e3870-7b3b-4761-9fbf-21ccc811e31a"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[12]=",ExpressionUUID->"ab492c34-bcc5-4828-8901-9378ff965617"]
+}, Open  ]],
+
+Cell["\<\
+The difference vanishes on an arbitrary function. This can be written as:\
+\>", "Text",ExpressionUUID->"a40e0b2f-e30d-4a0d-84cd-495f381c5dcd"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubsuperscriptBox["C", "3", "bd"], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{"-", "i"}], " ", 
+    RowBox[{"(", 
+     RowBox[{"T", "-", 
+      OverscriptBox["T", "_"]}], ")"}], " ", 
+    RowBox[{"[", 
+     RowBox[{
+      RowBox[{"2", " ", 
+       SubscriptBox["\[PartialD]", "Z"], " ", 
+       SubscriptBox["\[PartialD]", 
+        OverscriptBox["Z", "_"]]}], "+", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"T", "-", 
+         OverscriptBox["T", "_"]}], ")"}], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          SubscriptBox["\[PartialD]", 
+           OverscriptBox["T", "_"]], " ", 
+          SubsuperscriptBox["\[PartialD]", "Z", "2"]}], "-", 
+         RowBox[{
+          SubscriptBox["\[PartialD]", "T"], " ", 
+          SubsuperscriptBox["\[PartialD]", 
+           OverscriptBox["Z", "_"], "2"]}]}], ")"}]}], "+", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"Z", "-", 
+         OverscriptBox["Z", "_"]}], ")"}], " ", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          SubsuperscriptBox["\[PartialD]", "Z", "2"], " ", 
+          SubscriptBox["\[PartialD]", 
+           OverscriptBox["Z", "_"]]}], "-", 
+         RowBox[{
+          SubscriptBox["\[PartialD]", "Z"], " ", 
+          SubsuperscriptBox["\[PartialD]", 
+           OverscriptBox["Z", "_"], "2"]}]}], ")"}]}]}], "]"}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"1648e265-486d-41ee-\
+bed4-e5bcfa8d1967"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["3. Compare the two cubic operators", "Section",ExpressionUUID->"f741318a-a6e4-4995-a31f-e654cb23c44d"],
+
+Cell[TextData[{
+ "The two BBG operators, with their variables renamed ",
+ Cell[BoxData[
+  FormBox["T", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "d5039b41-67ce-4aab-8143-568a3a064a59"],
+ " and ",
+ Cell[BoxData[
+  FormBox["Z", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "cc7c438d-c4f4-45f1-b15d-88c9cc73a3cb"],
+ ", are the Jacobi Laplacian and the cubic"
+}], "Text",ExpressionUUID->"4288eea4-d6f8-4f41-b196-329d5001be2c"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"J", "\[LongEqual]", 
+   RowBox[{"2", " ", "t", " ", 
+    SubscriptBox["\[PartialD]", "Z"], " ", 
+    SubscriptBox["\[PartialD]", 
+     OverscriptBox["Z", "_"]]}]}], TraditionalForm]], "DisplayFormula",Express\
+ionUUID->"f8d1a741-6108-46dd-b3a7-29deb7bd62f8"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubscriptBox["C", 
+    RowBox[{"0", ",", "0"}]], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "4"}], " ", "t", " ", 
+     RowBox[{"Im", " ", "Z"}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", "Z"], " ", 
+        SubsuperscriptBox["\[PartialD]", 
+         OverscriptBox["Z", "_"], "2"]}], "+", 
+       RowBox[{
+        SubsuperscriptBox["\[PartialD]", "Z", "2"], " ", 
+        SubscriptBox["\[PartialD]", 
+         OverscriptBox["Z", "_"]]}]}], ")"}]}], "-", 
+    RowBox[{"4", " ", 
+     SuperscriptBox["t", "2"], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         OverscriptBox["T", "_"]], " ", 
+        SubsuperscriptBox["\[PartialD]", "Z", "2"]}], "+", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", "T"], " ", 
+        SubsuperscriptBox["\[PartialD]", 
+         OverscriptBox["Z", "_"], "2"]}]}], ")"}]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"bcc5f0d4-359a-4673-\
+989c-4558ead158cd"],
+
+Cell[TextData[{
+ "The Jacobi Laplacian ",
+ Cell[BoxData[
+  FormBox["J", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "99a348e3-cb76-478a-873c-a03ea32af189"],
+ " is the operator of the mass equation in the massive tower companion. Split \
+the cubic into two parts that are complex conjugates on the real slice:"
+}], "Text",ExpressionUUID->"0bba3d3e-1041-4f73-8846-26eb5285d37c"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{"A", "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "4"}], " ", 
+     SuperscriptBox["t", "2"], " ", 
+     SubscriptBox["\[PartialD]", 
+      OverscriptBox["T", "_"]], " ", 
+     SubsuperscriptBox["\[PartialD]", "Z", "2"]}], "-", 
+    RowBox[{"4", " ", "t", " ", 
+     RowBox[{"Im", " ", "Z"}], " ", 
+     SubsuperscriptBox["\[PartialD]", "Z", "2"], " ", 
+     SubscriptBox["\[PartialD]", 
+      OverscriptBox["Z", "_"]]}]}]}], TraditionalForm]], "DisplayFormula",Expr\
+essionUUID->"ecd57111-5c3e-49f2-86e9-a2d7dc404941"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   OverscriptBox["A", "_"], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "4"}], " ", 
+     SuperscriptBox["t", "2"], " ", 
+     SubscriptBox["\[PartialD]", "T"], " ", 
+     SubsuperscriptBox["\[PartialD]", 
+      OverscriptBox["Z", "_"], "2"]}], "-", 
+    RowBox[{"4", " ", "t", " ", 
+     RowBox[{"Im", " ", "Z"}], " ", 
+     SubscriptBox["\[PartialD]", "Z"], " ", 
+     SubsuperscriptBox["\[PartialD]", 
+      OverscriptBox["Z", "_"], "2"]}]}]}], TraditionalForm]], "DisplayFormula",\
+ExpressionUUID->"09e7a686-25b7-4ac3-b51d-db121324397d"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"holomorphicA", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "4"}], " ", 
+     SuperscriptBox["tComplex", "2"], " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"Tbar", ",", 
+        RowBox[{"{", 
+         RowBox[{"Z", ",", "2"}], "}"}]}]], "v"}]}], "-", 
+    FractionBox[
+     RowBox[{"4", " ", "tComplex", " ", 
+      RowBox[{"(", 
+       RowBox[{"Z", "-", "Zbar"}], ")"}], " ", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"Z", ",", "2"}], "}"}], ",", "Zbar"}]], "v"}]}], 
+     RowBox[{"2", " ", "\[ImaginaryI]"}]]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"antiholomorphicA", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", "4"}], " ", 
+     SuperscriptBox["tComplex", "2"], " ", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"T", ",", 
+        RowBox[{"{", 
+         RowBox[{"Zbar", ",", "2"}], "}"}]}]], "v"}]}], "-", 
+    FractionBox[
+     RowBox[{"4", " ", "tComplex", " ", 
+      RowBox[{"(", 
+       RowBox[{"Z", "-", "Zbar"}], ")"}], " ", 
+      RowBox[{
+       SubscriptBox["\[PartialD]", 
+        RowBox[{"Z", ",", 
+         RowBox[{"{", 
+          RowBox[{"Zbar", ",", "2"}], "}"}]}]], "v"}]}], 
+     RowBox[{"2", " ", "\[ImaginaryI]"}]]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"jacobiLaplacian", "[", "v_", "]"}], ":=", 
+   RowBox[{"2", " ", "tComplex", " ", 
+    RowBox[{
+     SubscriptBox["\[PartialD]", 
+      RowBox[{"Z", ",", "Zbar"}]], "v"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"bbgComplex", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"holomorphicA", "[", "v", "]"}], "+", 
+    RowBox[{"antiholomorphicA", "[", "v", "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"complexBoundary", "[", "complexTest", "]"}], "-", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"2", " ", 
+      RowBox[{"jacobiLaplacian", "[", "complexTest", "]"}]}], "-", 
+     RowBox[{"\[ImaginaryI]", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"holomorphicA", "[", "complexTest", "]"}], "-", 
+        RowBox[{"antiholomorphicA", "[", "complexTest", "]"}]}], ")"}]}]}], 
+    ")"}]}], "]"}]}], "Input",
+ CellLabel->"In[13]:=",ExpressionUUID->"24a1e40a-d3d8-4de8-a729-6c42efb93b99"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[13]=",ExpressionUUID->"00c403de-4b5f-4ad9-b415-7b7968b3087c"]
+}, Open  ]],
+
+Cell["\<\
+The boundary coefficient of section 2 equals the combination in the last \
+line. This can be written as:\
+\>", "Text",ExpressionUUID->"028db2da-a6b7-445c-add4-a071189090cd"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubsuperscriptBox["C", "3", "bd"], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{"2", " ", "J"}], "-", 
+    RowBox[{"i", " ", 
+     RowBox[{"(", 
+      RowBox[{"A", "-", 
+       OverscriptBox["A", "_"]}], ")"}]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"89bb0520-0cdc-4521-\
+a543-cffc3d59b0d0"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubscriptBox["C", 
+    RowBox[{"0", ",", "0"}]], "\[LongEqual]", 
+   RowBox[{"A", "+", 
+    OverscriptBox["A", "_"]}]}], TraditionalForm]], "DisplayFormula",Expressio\
+nUUID->"f7b1af51-20c5-474b-80af-9667357a0c24"],
+
+Cell[TextData[{
+ "The BBG cubic is the sum of ",
+ Cell[BoxData[
+  FormBox["A", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "1b5722c6-6a2d-470f-acac-ea6a3bec2511"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["A", "_"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "562e5bf0-0875-4835-9fa3-7bbf892c6300"],
+ ". The boundary coefficient contains their difference. The next cell reads \
+off the coefficients of ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[PartialD]", 
+     OverscriptBox["T", "_"]], 
+    SubsuperscriptBox["\[PartialD]", "Z", "2"]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"64345282-3d98-4ee1-86df-ea65b102dbde"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["\[PartialD]", "T"], 
+    SubsuperscriptBox["\[PartialD]", 
+     OverscriptBox["Z", "_"], "2"]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"9d684872-24ce-46dc-901e-d9678881d730"],
+ " in both operators."
+}], "Text",ExpressionUUID->"f5c801f5-b28f-4174-9f81-0904bc9de3f2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"mixedJets", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"Tbar", ",", 
+        RowBox[{"{", 
+         RowBox[{"Z", ",", "2"}], "}"}]}]], "complexTest"}], ",", 
+     RowBox[{
+      SubscriptBox["\[PartialD]", 
+       RowBox[{"T", ",", 
+        RowBox[{"{", 
+         RowBox[{"Zbar", ",", "2"}], "}"}]}]], "complexTest"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"coefficientPairs", "=", 
+   RowBox[{"Simplify", "[", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"Coefficient", "[", 
+          RowBox[{
+           RowBox[{"Expand", "[", 
+            RowBox[{"op", "[", "complexTest", "]"}], "]"}], ",", "#1"}], 
+          "]"}], "&"}], ")"}], "/@", "mixedJets"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"op", ",", 
+        RowBox[{"{", 
+         RowBox[{"complexBoundary", ",", "bbgComplex"}], "}"}]}], "}"}]}], 
+     "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ TagBox["coefficientPairs",
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]}], "Input",
+ CellLabel->"In[14]:=",ExpressionUUID->"5eff0c87-c202-40b4-8264-7a196aa27b02"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      RowBox[{
+       RowBox[{"-", "\[ImaginaryI]"}], " ", 
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{"T", "-", "Tbar"}], ")"}], "2"]}], 
+      RowBox[{"\[ImaginaryI]", " ", 
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{"T", "-", "Tbar"}], ")"}], "2"]}]},
+     {
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"T", "-", "Tbar"}], ")"}], "2"], 
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"T", "-", "Tbar"}], ")"}], "2"]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellLabel->"Out[14]=",ExpressionUUID->"a0223745-0dc7-4954-a18f-b9c6bc7656bf"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     FractionBox[
+      RowBox[{"First", "[", "#1", "]"}], 
+      RowBox[{"Last", "[", "#1", "]"}]], "&"}], ")"}], "/@", 
+   "coefficientPairs"}], "]"}]], "Input",
+ CellLabel->"In[15]:=",ExpressionUUID->"6f084541-e77a-4174-b941-24cdd6eb836e"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"-", "1"}], ",", "1"}], "}"}]], "Output",
+ CellLabel->"Out[15]=",ExpressionUUID->"1675a884-c9a8-4f9b-afe0-180131208e61"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The ratio of the two coefficients is \[Minus]1 in the boundary coefficient \
+and +1 in the BBG cubic. The operator ",
+ Cell[BoxData[
+  FormBox["J", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4515afec-8347-4ad7-b44c-3935009eb470"],
+ " contains neither derivative. So no functions ",
+ Cell[BoxData[
+  FormBox["a", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "dc9d091d-7e59-4293-aad4-77b2e19ff548"],
+ " and ",
+ Cell[BoxData[
+  FormBox["b", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f0e1136b-47a4-4ecb-b979-d175e80c05a8"],
+ " of the coordinates give ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubsuperscriptBox["C", "3", "bd"], "\[LongEqual]", 
+    RowBox[{
+     RowBox[{"a", " ", 
+      SubscriptBox["C", 
+       RowBox[{"0", ",", "0"}]]}], "+", 
+     RowBox[{"b", " ", "J"}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"eb0aec17-ee4e-46d3-8254-d454afff99ef"],
+ "."
+}], "Text",ExpressionUUID->"36493a64-5166-455a-9a35-1cb441f48d62"],
+
+Cell[TextData[{
+ "For the next section we need the BBG cubic in real coordinates. Write ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"Z", "\[LongEqual]", 
+    RowBox[{"X", "+", 
+     RowBox[{"i", " ", "V"}]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"bafd837f-bbdb-4891-978d-e7ffaf3e4ebe"],
+ ". The next cell defines the real form and compares it with ",
+ Cell[BoxData[
+  FormBox["A", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "4c37acba-b835-47a7-81de-789af1d9651c"],
+ " plus ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["A", "_"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "ad76d189-fe28-4c8d-9258-7f6b9737a537"],
+ " on an arbitrary function."
+}], "Text",ExpressionUUID->"d8d03ec1-d8cc-4c42-ab9f-3f9c48b15dd9"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"realBBG", "[", "v_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", 
+      SuperscriptBox["t", "2"]}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         RowBox[{"u", ",", 
+          RowBox[{"{", 
+           RowBox[{"X", ",", "2"}], "}"}]}]], "v"}], "-", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         RowBox[{"u", ",", 
+          RowBox[{"{", 
+           RowBox[{"V", ",", "2"}], "}"}]}]], "v"}], "+", 
+       RowBox[{"2", " ", 
+        RowBox[{
+         SubscriptBox["\[PartialD]", 
+          RowBox[{"t", ",", "X", ",", "V"}]], "v"}]}]}], ")"}]}], "-", 
+    RowBox[{"t", " ", "V", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         RowBox[{"{", 
+          RowBox[{"X", ",", "3"}], "}"}]], "v"}], "+", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         RowBox[{"X", ",", 
+          RowBox[{"{", 
+           RowBox[{"V", ",", "2"}], "}"}]}]], "v"}]}], ")"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"toComplex", "=", 
+   RowBox[{"G", "[", 
+    RowBox[{
+     FractionBox[
+      RowBox[{"T", "+", "Tbar"}], "2"], ",", 
+     FractionBox[
+      RowBox[{"T", "-", "Tbar"}], 
+      RowBox[{"2", " ", "\[ImaginaryI]"}]], ",", 
+     FractionBox[
+      RowBox[{"Z", "+", "Zbar"}], "2"], ",", 
+     FractionBox[
+      RowBox[{"Z", "-", "Zbar"}], 
+      RowBox[{"2", " ", "\[ImaginaryI]"}]]}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"toReal", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"T", "\[Rule]", 
+      RowBox[{"u", "+", 
+       RowBox[{"\[ImaginaryI]", " ", "t"}]}]}], ",", 
+     RowBox[{"Tbar", "\[Rule]", 
+      RowBox[{"u", "-", 
+       RowBox[{"\[ImaginaryI]", " ", "t"}]}]}], ",", 
+     RowBox[{"Z", "\[Rule]", 
+      RowBox[{"X", "+", 
+       RowBox[{"\[ImaginaryI]", " ", "V"}]}]}], ",", 
+     RowBox[{"Zbar", "\[Rule]", 
+      RowBox[{"X", "-", 
+       RowBox[{"\[ImaginaryI]", " ", "V"}]}]}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{"Expand", "[", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"bbgComplex", "[", "toComplex", "]"}], "/.", "\[VeryThinSpace]",
+       "toReal"}], ")"}], "-", 
+    RowBox[{"realBBG", "[", 
+     RowBox[{"G", "[", 
+      RowBox[{"u", ",", "t", ",", "X", ",", "V"}], "]"}], "]"}]}], "]"}], 
+  "]"}]}], "Input",
+ CellLabel->"In[16]:=",ExpressionUUID->"957bd00a-601c-4b4f-90ec-34660a57f3e8"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[16]=",ExpressionUUID->"a77752b5-ad9b-46f5-bb43-a67da26da3ca"]
+}, Open  ]],
+
+Cell["The two forms agree. This can be written as:", "Text",ExpressionUUID->"c87fae08-bec1-4633-b525-b58908808c48"],
+
+Cell[BoxData[
+ FormBox[
+  RowBox[{
+   SubscriptBox["C", 
+    RowBox[{"0", ",", "0"}]], "\[LongEqual]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"-", 
+      SuperscriptBox["t", "2"]}], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", "u"], " ", 
+        SubsuperscriptBox["\[PartialD]", "X", "2"]}], "-", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", "u"], " ", 
+        SubsuperscriptBox["\[PartialD]", "V", "2"]}], "+", 
+       RowBox[{"2", " ", 
+        SubscriptBox["\[PartialD]", "t"], " ", 
+        SubscriptBox["\[PartialD]", "X"], " ", 
+        SubscriptBox["\[PartialD]", "V"]}]}], ")"}]}], "-", 
+    RowBox[{"t", " ", "V", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       SubsuperscriptBox["\[PartialD]", "X", "3"], "+", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", "X"], " ", 
+        SubsuperscriptBox["\[PartialD]", "V", "2"]}]}], ")"}]}]}]}], 
+  TraditionalForm]], "DisplayFormula",ExpressionUUID->"06cacd40-39a7-496d-\
+b6c5-5274c26af56e"],
+
+Cell[TextData[{
+ "A simple function already separates the two operators. In the PP chart ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["c", "0"], "\[LongEqual]", 
+    RowBox[{"V", "/", "t"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"a2dfb0a3-3844-491f-b5a2-ed972a83b110"],
+ ", so ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["t", "2"], " ", 
+    RowBox[{"exp", "(", 
+     RowBox[{"i", " ", 
+      SubscriptBox["c", "0"]}], ")"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"180b903d-8de0-4d7e-93ee-c55645e3bcde"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SuperscriptBox["t", "2"], " ", 
+    RowBox[{"exp", "(", 
+     RowBox[{"i", " ", "V", "/", "t"}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"4a06b755-3f5f-4d2b-a3ca-5bb4bbb3cc2d"],
+ " are the same function. The boundary coefficient does not annihilate it, \
+and the BBG cubic does:"
+}], "Text",ExpressionUUID->"9a86a829-1afa-432a-b0f2-5aa8bf9cc4d8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{"{", 
+   RowBox[{
+    RowBox[{"boundary", "[", 
+     RowBox[{
+      SuperscriptBox["t", "2"], " ", 
+      RowBox[{"Exp", "[", 
+       RowBox[{"\[ImaginaryI]", " ", "c0"}], "]"}]}], "]"}], ",", 
+    RowBox[{"realBBG", "[", 
+     RowBox[{
+      SuperscriptBox["t", "2"], " ", 
+      RowBox[{"Exp", "[", 
+       FractionBox[
+        RowBox[{"\[ImaginaryI]", " ", "V"}], "t"], "]"}]}], "]"}]}], "}"}], 
+  "]"}]], "Input",
+ CellLabel->"In[17]:=",ExpressionUUID->"fed84853-9d19-4a73-82d8-4e92266f4780"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"-", 
+     SuperscriptBox["\[ExponentialE]", 
+      RowBox[{"\[ImaginaryI]", " ", 
+       SubscriptBox["c", "0"]}]]}], " ", "t"}], ",", "0"}], "}"}]], "Output",
+ CellLabel->"Out[17]=",ExpressionUUID->"8c0eb945-50c6-4c04-839c-2175438f58e2"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The change ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"T", ",", "Z"}], ")"}], "\[LongEqual]", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       OverscriptBox["\[Tau]", "_"]}], ",", 
+      RowBox[{"-", 
+       OverscriptBox["z", "_"]}]}], ")"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"343cebd2-931f-48ce-9566-d56c79b718e5"],
+ " to the coordinates of the main text reverses the overall sign of the BBG \
+cubic. It does not change the ratio found above."
+}], "Text",ExpressionUUID->"e885817a-33d1-43a9-83e5-1d672844ed04"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["4. A radial profile solves the BBG equation", "Section",ExpressionUUID->"d1a753d2-84e3-43c5-9e71-32ebdfd8bc55"],
+
+Cell[TextData[{
+ "Now take the kind of function that appears in the lattice sums: a profile \
+",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"h", "(", "q", ")"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"bb8dc2ed-6893-4f9b-96a0-75d9a89ad2cf"],
+ " times a phase. Here ",
+ Cell[BoxData[
+  FormBox["m", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "66e0e4df-315e-4b13-b20a-a5d45f293fa7"],
+ ", ",
+ Cell[BoxData[
+  FormBox["n", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "509d0c98-b1ce-46ca-a24a-ea801e307426"],
+ " and ",
+ Cell[BoxData[
+  FormBox["k", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "7955f060-3290-4e3d-852c-83fe7b2be11c"],
+ " are real and ",
+ Cell[BoxData[
+  FormBox["h", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "fa9a30b2-b5f5-40a1-9d26-0bd9ce0e16de"],
+ " is an arbitrary smooth function."
+}], "Text",ExpressionUUID->"734217ab-bcea-4518-8bee-c25ed7b69799"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"q", "=", 
+   FractionBox[
+    RowBox[{
+     SuperscriptBox[
+      RowBox[{"(", 
+       RowBox[{"m", "+", 
+        RowBox[{"n", " ", "u"}]}], ")"}], "2"], "+", 
+     RowBox[{
+      SuperscriptBox["n", "2"], " ", 
+      SuperscriptBox["t", "2"]}]}], "t"]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"phase", "=", 
+   RowBox[{"Exp", "[", 
+    RowBox[{"\[ImaginaryI]", " ", "k", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"n", " ", "X"}], "-", 
+       FractionBox[
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"m", "+", 
+           RowBox[{"n", " ", "u"}]}], ")"}], " ", "V"}], "t"]}], ")"}]}], 
+    "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"radialWave", "=", 
+  RowBox[{
+   RowBox[{"h", "[", "q", "]"}], " ", "phase"}]}]}], "Input",
+ CellLabel->"In[18]:=",ExpressionUUID->"38660ca5-5ee2-4a66-ad45-a1cd0efa5d18"],
+
+Cell[BoxData[
+ RowBox[{
+  SuperscriptBox["\[ExponentialE]", 
+   RowBox[{"\[ImaginaryI]", " ", "k", " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", 
+       FractionBox[
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"m", "+", 
+           RowBox[{"n", " ", "u"}]}], ")"}], " ", "V"}], "t"]}], "+", 
+      RowBox[{"n", " ", "X"}]}], ")"}]}]], " ", 
+  RowBox[{"h", "[", 
+   FractionBox[
+    RowBox[{
+     RowBox[{
+      SuperscriptBox["n", "2"], " ", 
+      SuperscriptBox["t", "2"]}], "+", 
+     SuperscriptBox[
+      RowBox[{"(", 
+       RowBox[{"m", "+", 
+        RowBox[{"n", " ", "u"}]}], ")"}], "2"]}], "t"], "]"}]}]], "Output",
+ CellLabel->"Out[18]=",ExpressionUUID->"b366d9df-ba2c-4004-b6d6-9fb39dc9b74f"]
+}, Open  ]],
+
+Cell[TextData[{
+ "With ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"m", "\[LongEqual]", "p"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"8f2260e9-4201-4c16-8f50-90d523610641"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"n", "\[LongEqual]", 
+    RowBox[{"-", "r"}]}], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "e54563a0-9ffb-4157-8640-815a69a807bf"],
+ " and ",
+ Cell[BoxData[
+  FormBox["k", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "fa39d772-cfa0-4e0d-b958-ef235466a17b"],
+ " equal to 2\[Pi] times the number of the tower member, the phase is the \
+character of the massive tower companion written in this chart. The Jacobi \
+Laplacian acts on it as a multiplication. In real coordinates ",
+ Cell[BoxData[
+  FormBox["J", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "f2703a3d-2015-4abb-8b98-ff685c392daf"],
+ " is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    FractionBox["1", "2"], " ", "t"}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"fa6a7ee9-7354-4c89-b1ce-dcde116c087b"],
+ " times the Laplacian in ",
+ Cell[BoxData[
+  FormBox["X", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "db3ff060-d811-401a-9944-ef8fd6a3ee55"],
+ " and ",
+ Cell[BoxData[
+  FormBox["V", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "e9b7cd88-aa61-4eaf-aaff-a9c1e00c7ca1"],
+ ":"
+}], "Text",ExpressionUUID->"cf1f606b-c29c-4339-aad4-510bc17eda7a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   FractionBox[
+    RowBox[{"t", " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         RowBox[{"{", 
+          RowBox[{"X", ",", "2"}], "}"}]], "phase"}], "+", 
+       RowBox[{
+        SubscriptBox["\[PartialD]", 
+         RowBox[{"{", 
+          RowBox[{"V", ",", "2"}], "}"}]], "phase"}]}], ")"}]}], 
+    RowBox[{"2", " ", "phase"}]], "/.", "\[VeryThinSpace]", 
+   RowBox[{"k", "\[Rule]", 
+    RowBox[{"2", " ", "\[Pi]"}]}]}], "]"}]], "Input",
+ CellLabel->"In[19]:=",ExpressionUUID->"683d7dd4-dbc5-4900-87b2-401a92647786"],
+
+Cell[BoxData[
+ RowBox[{"-", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    SuperscriptBox["\[Pi]", "2"], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{
+       SuperscriptBox["n", "2"], " ", 
+       SuperscriptBox["t", "2"]}], "+", 
+      SuperscriptBox[
+       RowBox[{"(", 
+        RowBox[{"m", "+", 
+         RowBox[{"n", " ", "u"}]}], ")"}], "2"]}], ")"}]}], "t"]}]], "Output",\
+
+ CellLabel->"Out[19]=",ExpressionUUID->"60e8728e-fe44-4166-8a66-8b2ee82aa9f2"]
+}, Open  ]],
+
+Cell[TextData[{
+ "At ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"k", "\[LongEqual]", 
+    RowBox[{"2", " ", "\[Pi]"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"dd3e2d02-283f-4ef5-997a-33300aeb6281"],
+ " the eigenvalue is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", 
+    RowBox[{"2", " ", 
+     SuperscriptBox["\[Pi]", "2"], " ", "q"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"1f9daa44-73f5-40b7-892a-3506a83587a3"],
+ ". In the massive tower companion the same operator has the eigenvalue ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"-", 
+    RowBox[{"2", " ", 
+     SuperscriptBox["\[Pi]", "2"], " ", "u"}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"5e94cd1b-738e-45ac-a0dd-f90ffb858b13"],
+ " on a character. So ",
+ Cell[BoxData[
+  FormBox["q", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "2e4cd296-92f6-4887-8894-f4e89ebe281e"],
+ " is the norm of that companion, which it calls ",
+ Cell[BoxData[
+  FormBox["u", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "8af1bc8c-fa38-420c-aeed-0c1f35ca5acc"],
+ ", and ",
+ Cell[BoxData[
+  FormBox["h", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "ab97720d-9040-4161-a79b-22f2b5fc0dad"],
+ " stands for its Bessel profile."
+}], "Text",ExpressionUUID->"3213a067-783f-436b-826f-88e9cf8d23a0"],
+
+Cell[TextData[{
+ "Apply the BBG cubic to the whole wave and divide by the phase. Every \
+derivative of ",
+ Cell[BoxData[
+  FormBox["h", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "45fa7dd8-d0d5-4590-b126-952304b1166e"],
+ " cancels:"
+}], "Text",ExpressionUUID->"02ba7061-9377-462f-82ab-84225c8cedc0"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"Expand", "[", 
+    FractionBox[
+     RowBox[{"realBBG", "[", "radialWave", "]"}], "phase"], "]"}], ",", 
+   RowBox[{"Assumptions", "\[Rule]", 
+    RowBox[{
+     RowBox[{"t", ">", "0"}], "&&", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"m", ",", "n", ",", "k", ",", "u", ",", "X", ",", "V"}], "}"}],
+       "\[Element]", 
+      TemplateBox[{},
+       "Reals"]}]}]}]}], "]"}]], "Input",
+ CellLabel->"In[20]:=",ExpressionUUID->"540c3050-463f-4716-93ed-97e24db7173b"],
+
+Cell[BoxData["0"], "Output",
+ CellLabel->"Out[20]=",ExpressionUUID->"f81b0a19-f69e-49b6-9529-6e8a31d965e8"]
+}, Open  ]],
+
+Cell[TextData[{
+ "This is the direct check of the paper: the BBG cubic annihilates every such \
+wave, for any profile. The boundary coefficient does not. To apply it, pass \
+to the PP chart with ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["c", "0"], "\[LongEqual]", 
+    RowBox[{"V", "/", "t"}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"926bd973-9095-4cfc-8111-0434eaac57af"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{"\[Psi]", "\[LongEqual]", 
+    RowBox[{"X", "-", 
+     RowBox[{"u", " ", "V", "/", "t"}]}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"37b6a4a0-88e7-4842-945c-a154b9d25c79"],
+ ", and return afterwards."
+}], "Text",ExpressionUUID->"f70a630f-1755-4ab6-bb4e-83111e2253a1"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"toPP", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"V", "\[Rule]", 
+      RowBox[{"t", " ", "c0"}]}], ",", 
+     RowBox[{"X", "\[Rule]", 
+      RowBox[{"\[Psi]", "+", 
+       RowBox[{"u", " ", "c0"}]}]}]}], "}"}]}], ";", 
+  RowBox[{"fromPP", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"c0", "\[Rule]", 
+      FractionBox["V", "t"]}], ",", 
+     RowBox[{"\[Psi]", "\[Rule]", 
+      RowBox[{"X", "-", 
+       FractionBox[
+        RowBox[{"u", " ", "V"}], "t"]}]}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"FullSimplify", "[", 
+  RowBox[{
+   RowBox[{"Expand", "[", 
+    RowBox[{
+     FractionBox["1", "phase"], 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"boundary", "[", 
+        RowBox[{"radialWave", "/.", "\[VeryThinSpace]", "toPP"}], "]"}], "/.",
+        "\[VeryThinSpace]", "fromPP"}], ")"}]}], "]"}], ",", 
+   RowBox[{"Assumptions", "\[Rule]", 
+    RowBox[{
+     RowBox[{"t", ">", "0"}], "&&", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"m", ",", "n", ",", "k", ",", "u", ",", "X", ",", "V"}], "}"}],
+       "\[Element]", 
+      TemplateBox[{},
+       "Reals"]}]}]}]}], "]"}]}], "Input",
+ CellLabel->"In[21]:=",ExpressionUUID->"a79385e6-1423-416b-9c73-4bcef14ff009"],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["1", 
+   SuperscriptBox["t", "2"]], 
+  RowBox[{
+   SuperscriptBox["k", "2"], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      SuperscriptBox["n", "2"], " ", 
+      SuperscriptBox["t", "2"]}], "+", 
+     SuperscriptBox[
+      RowBox[{"(", 
+       RowBox[{"m", "+", 
+        RowBox[{"n", " ", "u"}]}], ")"}], "2"]}], ")"}], " ", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"t", " ", 
+      RowBox[{"h", "[", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["n", "2"], " ", "t"}], "+", 
+        FractionBox[
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"m", "+", 
+            RowBox[{"n", " ", "u"}]}], ")"}], "2"], "t"]}], "]"}]}], "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["n", "2"], " ", 
+         SuperscriptBox["t", "2"]}], "+", 
+        SuperscriptBox[
+         RowBox[{"(", 
+          RowBox[{"m", "+", 
+           RowBox[{"n", " ", "u"}]}], ")"}], "2"]}], ")"}], " ", 
+      RowBox[{
+       SuperscriptBox["h", "\[Prime]",
+        MultilineFunction->None], "[", 
+       RowBox[{
+        RowBox[{
+         SuperscriptBox["n", "2"], " ", "t"}], "+", 
+        FractionBox[
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"m", "+", 
+            RowBox[{"n", " ", "u"}]}], ")"}], "2"], "t"]}], "]"}]}]}], 
+    ")"}]}]}]], "Output",
+ CellLabel->"Out[21]=",ExpressionUUID->"043d30cf-6673-4caa-a5c5-c9db4a0600bf"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The result contains ",
+ Cell[BoxData[
+  FormBox["h", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "22a1f194-0197-4d88-9691-e902e0661f71"],
+ " and its first derivative and is not zero in general. So the two operators \
+act differently on exactly the functions that make up the lattice sums."
+}], "Text",ExpressionUUID->"8ee444b1-2aef-4670-be70-d211852c4779"],
+
+Cell[TextData[{
+ "As an example take the Bessel profile b of the massive tower companion at \
+order 1/2, where it is elementary. The values of ",
+ Cell[BoxData[
+  FormBox["m", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "667df313-930b-4a79-84b6-c7117623e9f2"],
+ ", ",
+ Cell[BoxData[
+  FormBox["n", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "773322c1-44e8-4a5b-a59e-5e8c1742d665"],
+ ", ",
+ Cell[BoxData[
+  FormBox["k", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "00c034e0-b260-42a7-ba86-e2fd99dd3a4d"],
+ " and of the mass are chosen for the example. The two outputs are the BBG \
+cubic on the wave, and the boundary coefficient on the wave divided by the \
+wave, at one point."
+}], "Text",ExpressionUUID->"1b3eb15e-8637-4039-aaff-c1ce41de4540"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"b", "[", 
+    RowBox[{"order_", ",", "mass_", ",", "norm_"}], "]"}], ":=", 
+   RowBox[{
+    SuperscriptBox[
+     RowBox[{"(", 
+      FractionBox["mass", "norm"], ")"}], 
+     RowBox[{"order", "/", "2"}]], " ", 
+    RowBox[{"BesselK", "[", 
+     RowBox[{"order", ",", 
+      RowBox[{"2", " ", "\[Pi]", " ", 
+       SqrtBox[
+        RowBox[{"mass", " ", "norm"}]]}]}], "]"}]}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"exampleRules", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"m", "\[Rule]", "1"}], ",", 
+     RowBox[{"n", "\[Rule]", "2"}], ",", 
+     RowBox[{"k", "\[Rule]", 
+      RowBox[{"2", " ", "\[Pi]"}]}]}], "}"}]}], ";", 
+  RowBox[{"massValue", "=", 
+   FractionBox["3", "5"]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"exampleWave", "=", 
+   RowBox[{
+    RowBox[{"radialWave", "/.", "\[VeryThinSpace]", 
+     RowBox[{"h", "\[Rule]", 
+      RowBox[{"Function", "[", 
+       RowBox[{"a", ",", 
+        RowBox[{"b", "[", 
+         RowBox[{
+          FractionBox["1", "2"], ",", "massValue", ",", "a"}], "]"}]}], 
+       "]"}]}]}], "/.", "\[VeryThinSpace]", "exampleRules"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"samplePoint", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"u", "\[Rule]", 
+      FractionBox["1", "3"]}], ",", 
+     RowBox[{"t", "\[Rule]", "2"}], ",", 
+     RowBox[{"X", "\[Rule]", 
+      FractionBox["1", "5"]}], ",", 
+     RowBox[{"V", "\[Rule]", 
+      FractionBox["1", "7"]}]}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"FullSimplify", "[", 
+    RowBox[{
+     RowBox[{"realBBG", "[", "exampleWave", "]"}], ",", 
+     RowBox[{"Assumptions", "\[Rule]", 
+      RowBox[{
+       RowBox[{"t", ">", "0"}], "&&", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"u", ",", "X", ",", "V"}], "}"}], "\[Element]", 
+        TemplateBox[{},
+         "Reals"]}]}]}]}], "]"}], ",", 
+   RowBox[{"Chop", "[", 
+    RowBox[{"N", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"boundary", "[", 
+          RowBox[{"exampleWave", "/.", "\[VeryThinSpace]", "toPP"}], "]"}], "/.",
+          "\[VeryThinSpace]", "fromPP"}], ")"}], "/", "exampleWave"}], "/.", 
+      "\[VeryThinSpace]", "samplePoint"}], "]"}], "]"}]}], "}"}]}], "Input",
+ CellLabel->"In[22]:=",ExpressionUUID->"8a70a54c-1b90-4718-93b6-37504c275623"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", 
+   RowBox[{"-", "2578.4702614326106`"}]}], "}"}]], "Output",
+ CellLabel->"Out[22]=",ExpressionUUID->"3e897c01-36e9-4eff-bb24-d27e9772f619"]
+}, Open  ]],
+
+Cell[TextData[{
+ "In summary, the boundary coefficient of the SL(3) cubic Casimir is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubsuperscriptBox["C", "3", "bd"], "\[LongEqual]", 
+    RowBox[{
+     RowBox[{"2", " ", "J"}], "-", 
+     RowBox[{"i", " ", 
+      RowBox[{"(", 
+       RowBox[{"A", "-", 
+        OverscriptBox["A", "_"]}], ")"}]}]}]}], TraditionalForm]], 
+  "InlineFormula",ExpressionUUID->"3b057ddc-2c5d-4157-973e-dfa57f12d5f1"],
+ ", while the BBG cubic is ",
+ Cell[BoxData[
+  FormBox[
+   RowBox[{
+    SubscriptBox["C", 
+     RowBox[{"0", ",", "0"}]], "\[LongEqual]", 
+    RowBox[{"A", "+", 
+     OverscriptBox["A", "_"]}]}], TraditionalForm]], "InlineFormula",
+  ExpressionUUID->"63d476fa-c96e-4cde-aed7-5d04aa2594b2"],
+ ". The first contains the difference of ",
+ Cell[BoxData[
+  FormBox["A", TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "b9f0b2ea-b924-4854-a61c-0c5deb174e0b"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   OverscriptBox["A", "_"], TraditionalForm]], "InlineFormula",ExpressionUUID->
+  "3f7d8513-4901-4b90-832e-b7afa60811ed"],
+ " and the second their sum, so neither is a multiple of the other. The \
+lattice sums satisfy the BBG equation because of their radial form, as \
+section 4 shows directly."
+}], "Text",ExpressionUUID->"9648e8e2-16b6-4076-ad22-1491ae416745"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowTitle->"Appendix B: the cubic Casimir boundary coefficient",
+TaggingRules-><|
+ "Source" -> 
+  "Tentative v24 Appendix B (app:C3); C3full, C3bd-real, C3bd-complex, \
+cubic-comparison; direct radial-profile identity from sec:Jacobi; C-036", 
+  "BuildKernel" -> "15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)"|>,
+Magnification->2,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"01ec0bce-747c-4cc4-b59b-209baabfd778"
+]
+(* End of Notebook Content *)
+
