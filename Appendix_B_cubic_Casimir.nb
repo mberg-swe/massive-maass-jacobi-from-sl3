@@ -38,7 +38,7 @@ on the lattice sums, which section 4 does."
 
 Cell[TextData[{
  "Technical companion to ",
- StyleBox["Massive Eisenstein Series from Higher-Rank Eisenstein Series",
+ StyleBox["Massive Maass\:2013Jacobi Forms from SL(3) Eisenstein Series",
   FontSlant->"Italic"],
  ", Appendix B. In the paper the full cubic is eq. (101), the boundary \
 coefficient (102), its complex form (103) and the comparison (104). The BBG \

@@ -114,7 +114,7 @@ positive imaginary part. The massive order is called order in the inputs and ",
  StyleBox["s'",
   FontSlant->"Italic"],
  ". Companion to the massive Jacobi and primitive-projection sections of ",
- StyleBox["Massive Eisenstein Series from Higher-Rank Eisenstein Series",
+ StyleBox["Massive Maass\:2013Jacobi Forms from SL(3) Eisenstein Series",
   FontSlant->"Italic"],
  "."
 }], "Text",

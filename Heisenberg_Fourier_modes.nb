@@ -165,7 +165,7 @@ section 4 gives their exact profile ",
 
 Cell[TextData[{
  "Companion to ",
- StyleBox["Massive Eisenstein Series from Higher-Rank Eisenstein Series",
+ StyleBox["Massive Maass\:2013Jacobi Forms from SL(3) Eisenstein Series",
   FontSlant->"Italic"],
  ", Section 4. In the paper the group action is eq. (43) and the expansion \
 (44). The equations of section 2 are (50) and (48). The phase, the equation \

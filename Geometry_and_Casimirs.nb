@@ -89,7 +89,7 @@ the two fiber coordinates x\:2082 and x\:2083. \
 
 Cell[TextData[{
  "Companion to ",
- StyleBox["Massive Eisenstein Series from Higher-Rank Eisenstein Series",
+ StyleBox["Massive Maass\:2013Jacobi Forms from SL(3) Eisenstein Series",
   FontSlant->"Italic"],
  ". In the paper the matrix is eq. (13), the lattice sum (15), the operator \
 (16), its eigenvalue (17), the Fourier mode identity (19), the metric (20) \

@@ -164,7 +164,7 @@ of logarithms above is the three-dimensional counterpart of ",
 
 Cell[TextData[{
  "Companion to ",
- StyleBox["Massive Eisenstein Series from Higher-Rank Eisenstein Series",
+ StyleBox["Massive Maass\:2013Jacobi Forms from SL(3) Eisenstein Series",
   FontSlant->"Italic"],
  ", Section 5. In the paper the finite part is eq. (66), the formula with the \
 logarithms (67) and the coefficient of section 2 below (68). The formulas of \
