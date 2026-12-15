@@ -1,6 +1,6 @@
 # Massive Maass–Jacobi Forms from SL(3) Eisenstein Series
 
-This repository accompanies the paper *Massive Maass–Jacobi Forms from SL(3) Eisenstein Series*, arXiv: **[identifier to be added]**.
+This repository accompanies the paper *Massive Maass–Jacobi Forms from SL(3) Eisenstein Series* ([arXiv:2612.22013](https://arxiv.org/abs/2612.22013)).
 
 Four main Mathematica notebooks contain representative calculations from the paper:
 
